@@ -1,0 +1,48 @@
+/**
+ * Admin panel CSS. One entry point; globals.css imports only this file.
+ *
+ * Order is the cascade. A later file wins when two rules share a selector,
+ * so the layers run from the most general to the most specific:
+ *
+ * 1. Type — fonts and the body text defaults.
+ * 2. Shell — layout, the neutral surface tokens, the sidebar.
+ * 3. Controls — button, field, toolbar, segment, dialog, table, badge.
+ * 4. Portals — select, menu and tooltip. They render on <body>, outside
+ * .admin-root, so their rules are html:has(.admin-root) and must come
+ * after the controls they restyle.
+ * 5. The date range. Its popover is portaled onto <body>, so it cannot
+ * read the panel's tokens and restyles React Aria's own calendar
+ * classes. A rule for one screen lives next to that screen, not here.
+ *
+ * Color comes from ../admin-theme/palette.css only. See THEMING.md.
+ */
+
+/* 1 — type */
+@import "./base/fonts";
+@import "./base/typography";
+
+/* 2 — shell */
+@import "./shell/layout-chrome";
+@import "./shell/neutral";
+@import "./shell/sidebar";
+
+/* 3 — controls */
+@import "./controls/buttons";
+@import "./controls/form-fields";
+@import "./controls/filters-search";
+@import "./controls/list-toolbar";
+@import "./controls/segmented-control";
+@import "./controls/dialogs";
+@import "./controls/list-bulk";
+@import "./controls/badges";
+@import "./controls/table-controls";
+@import "./controls/primitives";
+@import "./controls/toasts";
+
+/* 4 — portals */
+@import "./controls/portals";
+@import "./controls/dropdown-menus";
+
+/* 5 — date range. The popover is portaled onto <body>, so it cannot read the
+ panel's tokens and restyles React Aria's own calendar classes. */
+@import "./pages/date-range";

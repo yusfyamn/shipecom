@@ -1,0 +1,63 @@
+/**
+ * The list card, shared by every list page.
+ *
+ * The card, its inner box, the footer, the header cell and the row all live
+ * on their components. What stays cannot: a fixed table has to crop a long cell instead of widening.
+ * Orders-only column widths are orders-list/orders-table.css.
+ */
+/* The list card is a white surface with only its outline. No shadow, so the
+ * rows read as lines inside a box instead of a raised card. */
+.admin-root .admin-list-card--merged-header {
+ background-color: var(--card-bg-outer) !important;
+ border-color: transparent !important;
+ border-radius: 12px;
+ box-shadow: var(--card-edge) !important;
+ /* The corner is round and the rows are not. Without this the row line runs
+ past the curve and the corner reads as a square notch. */
+ overflow: hidden;
+}
+
+/* The shared card rule insets the inner box by 4.5px, which leaves a gap
+ * between the outline and the row lines. The table fills the card instead. */
+.admin-root .admin-list-card--merged-header > .admin-card-inner {
+ width: 100% !important;
+ margin: 0 !important;
+ background-color: var(--card-bg-outer) !important;
+ border: none !important;
+ border-radius: 0 !important;
+ box-shadow: none !important;
+}
+
+.admin-root .admin-list-card--merged-header thead th {
+ box-shadow: inset 0 -1px var(--table-row-divider);
+}
+
+.admin-root .admin-list-card--merged-header thead::after {
+  display: none !important;
+}
+
+/* The cell's color, border and padding live on adminListRowPad. What stays
+ * is the clipping: a fixed table crops a long value instead of widening. */
+.admin-root .admin-list-card--merged-header tbody td {
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+/* The actions cell is the exception: clipping it makes its background color
+ * transition paint late, so the row hover lags behind the cursor on the "…". */
+.admin-root .admin-list-card--merged-header tbody td.admin-list-actions-col {
+ overflow: visible;
+ text-overflow: clip;
+}
+
+.admin-root .admin-list-card--merged-header tbody tr[data-admin-table-empty] > td {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  padding: 0 !important;
+}
+
+.admin-root .admin-list-card--merged-header tbody tr[data-admin-table-empty] > td > .admin-table-empty-inner {
+  width: 100%;
+  min-height: 16rem;
+}
+

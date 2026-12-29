@@ -1,0 +1,33 @@
+node_modules
+.data
+.next
+.env
+.env.*
+!.env.example
+dist
+*.tsbuildinfo
+next-env.d.ts
+/scripts-tmp-*.mjs
+
+# OS / editor (repo kirlenmesin)
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local git hook experiments — hook defs live in .githooks/; core.hooksPath is local config
+
+# Editor / agent local state
+.cursor/
+.astro/
+
+# Local registry credentials, private keys and database exports
+**/.npmrc
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.dump
+**/id_rsa
+**/id_ed25519

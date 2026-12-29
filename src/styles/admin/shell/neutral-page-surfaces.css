@@ -1,0 +1,48 @@
+/**
+ * Page and section titles. The type scale lives here because the title is a
+ * class, not a component. Card and table overrides used to sit above this;
+ * nothing wore those class combinations, and the table look moved onto the
+ * table component.
+ */
+
+/* Section titles. The scale is a CSS variable, not a utility, so the class sets it. */
+.admin-root .admin-section-title {
+ font-size: var(--text-headline-semibold);
+ line-height: var(--text-headline-semibold--line-height);
+ font-weight: var(--text-headline-semibold--font-weight);
+ letter-spacing: var(--text-headline-semibold--letter-spacing);
+ color: var(--fg-base);
+}
+
+/* Headings keep the panel type, not the size globals.css sets. */
+.admin-root h2,
+.admin-root h3,
+.admin-root h4 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.admin-root h2.admin-section-title,
+.admin-root h3.admin-section-title,
+.admin-root h4.admin-section-title {
+  font-size: var(--text-headline-semibold);
+  line-height: var(--text-headline-semibold--line-height);
+  font-weight: var(--text-headline-semibold--font-weight);
+}
+
+/* Admin dialog / sheet headers — Headline Semibold */
+.admin-root [data-slot="dialog-title"] {
+  font-size: var(--text-headline-semibold) !important;
+  line-height: var(--text-headline-semibold--line-height);
+  font-weight: var(--text-headline-semibold--font-weight) !important;
+  letter-spacing: var(--text-headline-semibold--letter-spacing);
+}
+
+.admin-root [data-slot="sheet-title"] {
+  font-size: var(--text-headline-semibold) !important;
+  line-height: var(--text-headline-semibold--line-height);
+  font-weight: var(--text-headline-semibold--font-weight) !important;
+  letter-spacing: var(--text-headline-semibold--letter-spacing);
+  font-family: inherit;
+}

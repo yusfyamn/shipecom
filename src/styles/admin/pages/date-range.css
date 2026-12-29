@@ -1,0 +1,250 @@
+/**
+ * Date range — only what utilities cannot express.
+ *
+ * The popover layout, the preset list and the footer row live on the date
+ * picker components. What stays targets React Aria's calendar internals, the
+ * fixed day grid, and the Apply button, which renders in a portal outside
+ * .admin-root and so cannot see the panel's button tokens.
+ */
+
+/* ── Trigger — the label span carries its own type and would ignore the button ── */
+.admin-root button.admin-date-range-trigger svg {
+ width: 14px;
+ height: 14px;
+ flex-shrink: 0;
+}
+
+.admin-root button.admin-date-range-trigger > span {
+ padding-inline: 0;
+ margin: 0;
+ font-size: var(--text-body-2-medium);
+ font-weight: 500;
+ line-height: var(--text-body-2-medium--line-height);
+ overflow: visible;
+ text-overflow: clip;
+}
+
+/* Selected days follow the panel neutrals. The caps are the solid end of the
+   scale and the days between them are one step above the month. */
+.admin-date-range-popover {
+  --color-date-range-background: var(--palette-neutral-100);
+  --color-date-range-edge-background: var(--palette-neutral-900);
+}
+
+.admin-date-range-popover .date-picker-day-cell:has(.bg-date-range-edge-background.opacity-100) .text-text-primary {
+  color: var(--palette-neutral-0);
+}
+
+html[data-admin-theme="dark"] .admin-date-range-popover {
+  --color-date-range-background: var(--palette-neutral-300);
+  --color-date-range-edge-background: var(--palette-neutral-900);
+}
+
+html[data-admin-theme="dark"] .admin-date-range-popover .date-picker-day-cell:has(.bg-date-range-edge-background.opacity-100) .text-text-primary {
+  color: var(--palette-neutral-0);
+}
+
+/* ── Popover surface. Portaled, so it restates the panel background. ── */
+.admin-date-range-popover {
+ background-color: var(--color-background-secondary-default, #f7f7f7);
+ border: 1px solid rgb(0 0 0 / 0.08);
+ box-shadow:
+ 0 0 0 1px rgb(0 0 0 / 0.04),
+ 0 4px 10px 0 rgb(0 0 0 / 0.08),
+ 0 12px 28px -6px rgb(0 0 0 / 0.14) !important;
+}
+
+/* ── Preset rows — the active mix and the hover cannot be a utility ── */
+.admin-date-range-popover .admin-date-range-quick-item:hover {
+ background-color: color-mix(
+ in srgb,
+ var(--color-background-secondary-hover) 72%,
+ var(--color-background-secondary-default)
+ ) !important;
+ color: var(--color-text-primary) !important;
+}
+
+.admin-date-range-popover .admin-date-range-quick-item--active,
+.admin-date-range-popover .admin-date-range-quick-item--active:hover {
+ background-color: color-mix(
+ in srgb,
+ var(--color-background-secondary-hover) 68%,
+ var(--color-background-secondary-default)
+ ) !important;
+ color: var(--color-neutral-950) !important;
+}
+
+/* ── Month grid. The day size and the column headers belong to Aria. ── */
+.admin-date-range-popover .date-picker-month-panel {
+ width: 284px;
+ max-width: 284px;
+ padding: 8px;
+}
+
+.admin-date-range-popover .date-picker-month-inner {
+ gap: 0.75rem;
+}
+
+.admin-date-range-popover .date-picker-month-inner > .flex.items-center.justify-between .text-body-medium {
+ font-size: 0.8125rem;
+}
+
+.admin-date-range-popover .date-picker-day-cell,
+.admin-date-range-popover .date-picker-day-cell > div {
+ width: 1.625rem;
+ height: 1.625rem;
+}
+
+.admin-date-range-popover .date-picker-day-cell > div,
+.admin-date-range-popover .date-picker-day-cell .text-body-medium {
+ font-size: 0.8125rem;
+}
+
+.admin-date-range-popover [class*="CalendarHeaderCell"],
+.admin-date-range-popover thead th,
+.admin-date-range-popover [role="columnheader"] {
+ width: 1.625rem;
+ height: 1.25rem;
+ font-size: var(--text-caption-2-medium);
+ padding-bottom: 0;
+}
+
+/* ── Footer chips and buttons — fixed heights the row depends on ── */
+.admin-date-range-popover input.date-picker-footer-date-chip {
+ box-sizing: border-box !important;
+ height: 30px !important;
+ padding: 0 3px 0 8px !important;
+ line-height: 1 !important;
+ text-align: center !important;
+ font-size: var(--text-caption-1-medium) !important;
+ font-variant-numeric: tabular-nums !important;
+}
+
+.admin-date-range-popover .date-picker-range-footer .rounded-xl.bg-background-tertiary-default {
+ display: inline-flex !important;
+ align-items: center !important;
+ height: 30px !important;
+ padding: 0 8px !important;
+ font-size: var(--text-caption-1-medium) !important;
+ line-height: 1 !important;
+}
+
+.admin-date-range-popover .date-picker-range-footer-actions button {
+ height: 30px;
+ padding: 0 11px;
+ font-size: var(--text-caption-1-medium);
+ font-weight: 500;
+ line-height: 1;
+ border-radius: 6px;
+}
+
+.admin-date-range-popover .date-picker-range-footer-actions button span {
+ padding-inline: 2px !important;
+ font-size: var(--text-caption-1-medium) !important;
+}
+
+/* Cancel and Clear — a gray pill, since the portal misses the panel chrome. */
+.admin-date-range-popover .date-picker-range-footer-cancel.admin-btn-secondary--sm,
+.admin-date-range-popover .date-picker-range-footer-clear.admin-btn-secondary--sm {
+ border: 1px solid rgb(0 0 0 / 0.1);
+ color: rgb(23 23 23);
+ background-color: rgb(245 245 245);
+ box-shadow: none;
+}
+
+.admin-date-range-popover .date-picker-range-footer-cancel.admin-btn-secondary--sm:hover:not(:disabled),
+.admin-date-range-popover .date-picker-range-footer-clear.admin-btn-secondary--sm:hover:not(:disabled) {
+ background-color: rgb(229 229 229) !important;
+ border-color: rgb(0 0 0 / 0.14) !important;
+}
+
+/* ── Apply. The portal is outside .admin-root, so the primary tokens are
+ restated here and the button wears the same edge as the panel. ── */
+html:has(.admin-root) .admin-date-range-popover {
+ --admin-button-primary: var(--palette-button-primary);
+ --admin-button-primary-hover: var(--palette-button-primary-hover);
+ --admin-button-primary-active: var(--palette-button-primary-active);
+ --gradient-button-primary-default: linear-gradient(180deg, var(--admin-button-primary) 0%, var(--admin-button-primary) 100%);
+ --gradient-button-primary-hover: linear-gradient(180deg, var(--admin-button-primary-hover) 0%, var(--admin-button-primary-hover) 100%);
+ --gradient-button-primary-active: linear-gradient(180deg, var(--admin-button-primary-active) 0%, var(--admin-button-primary-active) 100%);
+ --gradient-button-primary-disabled: linear-gradient(180deg, rgba(244, 244, 245, 1) 0%, rgba(228, 228, 231, 1) 100%);
+ --buttons-primary:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.3) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.22),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5);
+ --buttons-primary-hover:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.38) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.28),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.55);
+ --buttons-primary-active: 0px 0px 0px 1px rgba(0, 0, 0, 0.6);
+ --fg-subtle: rgba(161, 161, 170, 1);
+}
+
+.admin-date-range-popover .date-picker-range-footer-apply.admin-btn-primary {
+ background-color: transparent;
+ background-image: var(--gradient-button-primary-default);
+ color: var(--contrast-fg-primary);
+ border: 1px solid transparent;
+ box-shadow: var(--buttons-primary);
+ transition: transform 0.22s ease;
+}
+
+.admin-date-range-popover .date-picker-range-footer-apply.admin-btn-primary:hover:not(:disabled) {
+ background-image: var(--gradient-button-primary-hover) !important;
+ box-shadow: var(--buttons-primary-hover) !important;
+}
+
+.admin-date-range-popover .date-picker-range-footer-apply.admin-btn-primary:active:not(:disabled) {
+ background-image: var(--gradient-button-primary-active) !important;
+ box-shadow: var(--buttons-primary-active) !important;
+ transform: scale(0.98);
+}
+
+.admin-date-range-popover .date-picker-range-footer-apply.admin-btn-primary:disabled {
+ background-image: var(--gradient-button-primary-disabled) !important;
+ color: var(--fg-subtle) !important;
+ box-shadow: none !important;
+ cursor: not-allowed;
+ opacity: 1;
+}
+
+.admin-date-range-popover .date-picker-range-footer-apply.admin-btn-primary:focus-visible {
+ box-shadow:
+ 0px 0px 0px 2px rgba(255, 255, 255, 1),
+ 0px 0px 0px 4px color-mix(in srgb, hsl(0 0% 9%) 28%, transparent) !important;
+}
+
+/* ── Dark. The popover is portaled onto <body>, outside .admin-root, so it
+ cannot see the panel tokens and the light values above are restated. ── */
+html[data-admin-theme="dark"] .admin-date-range-popover {
+ background-color: var(--palette-neutral-50);
+ border-color: transparent;
+ box-shadow: var(--palette-flyout-shadow) !important;
+ --contrast-fg-primary: var(--palette-neutral-0);
+ --admin-button-primary: var(--palette-button-primary);
+ --admin-button-primary-hover: var(--palette-button-primary-hover);
+ --admin-button-primary-active: var(--palette-button-primary-active);
+ --gradient-button-primary-disabled: linear-gradient(180deg, var(--palette-neutral-200) 0%, var(--palette-neutral-300) 100%);
+ --buttons-primary:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.55) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.4),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5);
+ --buttons-primary-hover:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.65) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.5),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.55);
+ --fg-subtle: var(--palette-neutral-500);
+}
+
+html[data-admin-theme="dark"] .admin-date-range-popover .date-picker-range-footer-cancel.admin-btn-secondary--sm,
+html[data-admin-theme="dark"] .admin-date-range-popover .date-picker-range-footer-clear.admin-btn-secondary--sm {
+ border-color: rgba(255, 255, 255, 0.1);
+ color: var(--palette-neutral-900);
+ background-color: var(--palette-neutral-100);
+}
+
+html[data-admin-theme="dark"] .admin-date-range-popover .date-picker-range-footer-cancel.admin-btn-secondary--sm:hover:not(:disabled),
+html[data-admin-theme="dark"] .admin-date-range-popover .date-picker-range-footer-clear.admin-btn-secondary--sm:hover:not(:disabled) {
+ background-color: var(--palette-neutral-200) !important;
+ border-color: rgba(255, 255, 255, 0.16) !important;
+}

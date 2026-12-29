@@ -1,0 +1,223 @@
+/** admin-card, list merged header, order detail surfaces. */
+/* Gray outer surface + white inner box — all admin-card in panel */
+.admin-root .admin-card:not(.admin-list-card--merged-header) {
+ background-color: var(--admin-card-chrome-shell) !important;
+ border: none !important;
+ box-shadow: none !important;
+}
+
+.admin-root .admin-card:not(.admin-list-card--merged-header) .admin-card-title {
+ border-bottom: none !important;
+}
+
+/* Form cards, and the order detail cards that share the class, sit on the gray
+ canvas, so the chrome reads a step lighter. The content box is now that same
+ stop, which left the card flush with the page. White puts the card one stop
+ above the page. Its edge is its own, not the content box's: that one was
+ thinned on purpose and took the cards with it. The dark theme sets
+ --admin-detail-card-inner-bg: one surface, its color and its edge. */
+/* The edge is the card's own, not the shared elevation, and it is built the
+ way a field's edge is: light along the top, the line, a short drop. A solid
+ border reads as a box, and a wide drop halos a surface this large. */
+.admin-root .admin-form-card.admin-card {
+ background-color: var(--admin-detail-card-inner-bg, var(--palette-neutral-0)) !important;
+ border-color: transparent !important;
+ box-shadow: var(--card-edge) !important;
+}
+
+/* The card is now white, which is the stop every field uses for its resting
+ face, so a field sits flush with the card and only its ring shows. The page
+ gray puts it one stop under the card. Hover takes the next stop down. The
+ dark theme sets its own face below, so this stays light-only. */
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card [data-slot="input"],
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card [data-slot="select-trigger"],
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card textarea,
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card .admin-category-picker {
+ background-color: var(--palette-neutral-50) !important;
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card [data-slot="input"]:hover:not(:focus):not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card [data-slot="select-trigger"]:hover:not(:focus):not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card textarea:hover:not(:focus):not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-form-card .admin-category-picker > button:first-child:hover {
+ background-color: var(--palette-neutral-100) !important;
+}
+
+/* The card took the stop every field uses for its resting face, and the stop
+ above that is only a few points lighter, so a field painted with it sinks
+ back into the card. Two stops clear it; hover takes the one after that.
+ The dark theme is the only one where the card and the field share a stop. */
+html[data-admin-theme="dark"] .admin-root .admin-form-card [data-slot="input"],
+html[data-admin-theme="dark"] .admin-root .admin-form-card [data-slot="select-trigger"],
+html[data-admin-theme="dark"] .admin-root .admin-form-card textarea,
+html[data-admin-theme="dark"] .admin-root .admin-form-card .admin-category-picker {
+ background-color: var(--admin-field-bg);
+}
+
+/* !important, because the shared field rule paints hover and focus with it, and
+ that rule wins on a bare textarea — pulling it back to the card's own color.
+ Focus keeps the resting face, the same way an input does. */
+html[data-admin-theme="dark"] .admin-root .admin-form-card [data-slot="input"]:hover:not(:focus):not(:disabled),
+html[data-admin-theme="dark"] .admin-root .admin-form-card [data-slot="select-trigger"]:hover:not(:focus):not(:disabled),
+html[data-admin-theme="dark"] .admin-root .admin-form-card textarea:hover:not(:focus):not(:disabled),
+html[data-admin-theme="dark"] .admin-root .admin-form-card .admin-category-picker > button:first-child:hover {
+ background-color: var(--admin-field-bg-hover) !important;
+}
+
+html[data-admin-theme="dark"] .admin-root .admin-form-card textarea:focus,
+html[data-admin-theme="dark"] .admin-root .admin-form-card textarea:focus-visible {
+ background-color: var(--admin-field-bg) !important;
+}
+
+/* The option rows hover with --bg-base-hover, which lands on the picker's own
+ color in the dark theme. A stop above it, so a row shows under the pointer.
+ The header button is a direct child; the rows are nested, so this reaches
+ all of them, including the first. */
+html[data-admin-theme="dark"] .admin-root .admin-form-card .admin-category-picker div button:hover {
+ background-color: var(--palette-neutral-300);
+}
+
+/* The shared card-title rule paints every line the same size. The title is the
+ card's name, so it steps up to headline and lightens one stop toward the base
+ text. The description stays a step under it so the two don't read equal. */
+.admin-root .admin-form-card .admin-card-title > div > h2,
+.admin-root .admin-form-card .admin-card-title > h2 {
+ font-size: var(--text-headline-medium) !important;
+ font-weight: var(--text-headline-medium--font-weight) !important;
+ line-height: var(--text-headline-medium--line-height) !important;
+ color: var(--admin-order-detail-title, var(--palette-neutral-800)) !important;
+}
+
+/* The shared title padding centers the heading in its band. Push it down a
+ little by moving the space from below the heading to above it. */
+.admin-root .admin-form-card > .admin-card-title {
+ padding-top: calc(var(--card-header-py) + 4px);
+ padding-bottom: calc(var(--card-header-py) - 4px);
+}
+
+
+.admin-root .admin-card:not(.admin-list-card--merged-header) > .admin-card-inner {
+ width: calc(100% - 6px) !important;
+ margin: 3px !important;
+ border: 1px solid var(--admin-card-inset-edge) !important;
+ box-shadow: none !important;
+ border-radius: 13px !important;
+}
+
+/* ── Outer gray wrapper ── */
+.admin-root.admin-card,
+.admin-root .admin-card {
+  background-color: var(--card-bg-outer);
+  border-radius: var(--card-corner, var(--card-radius));
+}
+
+/* The dashboard rounds its cards a step past the detail pages. A card there
+ sits in a grid of them, so the sharper corner that frames a form reads as a
+ box. The variable is set on the page, and only that page. The stat card's
+ own corner and edge live with the stat card, since it heads every list. */
+.admin-root .admin-dashboard .admin-card {
+ border-radius: 16px !important;
+ border: var(--card-shell-border);
+ box-shadow: var(--elevation-card-rest);
+ overflow: hidden;
+}
+
+/* ── Card header — gray header area, header + right action ── */
+.admin-root .admin-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: var(--card-header-py) var(--card-header-px);
+}
+
+/* A vertical header stacks the title over its description. */
+.admin-root .admin-card-title.flex-col {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.125rem;
+}
+
+.admin-root .admin-card-title > p,
+.admin-root .admin-card-title > h2,
+.admin-root .admin-card-title > div:first-child > p:first-of-type {
+ font-size: var(--text-body-medium);
+ font-weight: var(--text-body-medium--font-weight);
+ line-height: var(--text-body-medium--line-height);
+ letter-spacing: var(--text-body-medium--letter-spacing);
+ color: var(--fg-muted);
+}
+
+/* Form cards opt out: the shared rule above would paint the description at
+   the title's size. */
+.admin-root .admin-form-card .admin-card-title > div:first-child > p {
+ font-size: var(--text-caption-1-regular) !important;
+ font-weight: var(--text-caption-1-regular--font-weight) !important;
+ line-height: var(--text-caption-1-regular--line-height) !important;
+ letter-spacing: var(--text-caption-1-regular--letter-spacing) !important;
+ color: var(--fg-muted) !important;
+}
+
+/* ── White inner area — inset raised box (same language as stat card) ── */
+.admin-root .admin-card-inner {
+  background-color: var(--card-bg-inner);
+  box-sizing: border-box;
+  width: calc(100% - 9px);
+  margin: 0 4.5px 4.5px;
+  min-width: 0;
+  border: none;
+  border-radius: var(--card-inner-radius);
+  box-shadow: var(--card-inset-shadow);
+}
+
+/* Headless + no inner box: raised white on canvas */
+.admin-root .admin-card:not(:has(.admin-card-title)):not(:has(> .admin-card-inner)) {
+  background-color: var(--card-bg-inner);
+  border: var(--card-shell-border);
+  box-shadow: var(--card-inset-shadow);
+}
+
+/* With header + no inset: single white surface */
+.admin-root .admin-card:has(.admin-card-title):not(:has(.admin-card-inner)) {
+  background-color: var(--card-bg-inner);
+}
+
+/* Headless + inner box: gray chrome, inner inset */
+.admin-root .admin-card:not(:has(.admin-card-title)):has(> .admin-card-inner) {
+  background-color: var(--card-bg-outer);
+}
+
+.admin-root .admin-card:not(:has(.admin-card-title)) > .admin-card-inner {
+  width: calc(100% - 9px);
+  margin: 4.5px;
+  border: none;
+  border-radius: var(--card-inner-radius);
+  box-shadow: var(--card-inset-shadow);
+}
+
+/* Nested sub-cards — do not inherit main card full-width rule */
+.admin-root .admin-card-inner .admin-card-inner {
+  width: calc(100% - 16px);
+  margin: 8px;
+  border: none;
+  border-radius: var(--card-inner-radius);
+}
+
+/* The inner box after a title gets no overflow rule on purpose: a dropdown
+ * inside it has to escape, and the table wrapper already clips the scroll.
+ * The shell clips too, and a portaled menu still stretches the card by its
+ * height. The order detail cards hold a select, so they let it out. The
+ * header and the body clip their own corners. */
+.admin-root .admin-order-detail-card.admin-card {
+ overflow: visible;
+}
+
+/* Inner + footer: no bottom inset spacing/shadow — avoid dark band on last row */
+.admin-root .admin-card-inner:has(+ .admin-card-footer) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+

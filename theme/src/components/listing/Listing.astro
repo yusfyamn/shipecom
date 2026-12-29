@@ -1,0 +1,236 @@
+---
+/**
+ * One shell for every product list: breadcrumb, title, subcategory pills,
+ * a filter sidebar, sorting, the grid, and pagination. Category, collection,
+ * and the shop page all render through it.
+ */
+import ProductCard from "@/components/ProductCard.astro"
+import { SortMenu } from "@/islands/shop/SortMenu"
+import { PAGE_SIZE, SORTS, priceBands, withParam } from "@/lib/listing"
+import { siteContainer } from "@/lib/layout"
+import type { Product } from "@/lib/types"
+
+interface Crumb {
+  label: string
+  href?: string
+}
+
+interface Pill {
+  label: string
+  href: string
+  active: boolean
+}
+
+interface Props {
+  crumbs: Crumb[]
+  title: string
+  intro?: string
+  pills?: Pill[]
+  products: Product[]
+  total: number
+  page: number
+ colors: string[]
+ activeColors: string[]
+ sizes: string[]
+ activeSizes: string[]
+ activePrice: number | null
+  activeSort: string
+}
+
+const {
+  crumbs,
+  title,
+  intro,
+  pills = [],
+  products,
+  total,
+  page,
+ colors,
+ activeColors,
+ sizes,
+ activeSizes,
+ activePrice,
+  activeSort,
+} = Astro.props
+
+const url = Astro.url
+const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
+const bands = priceBands()
+
+function toggle(key: "colors" | "sizes", value: string, selected: string[]): string {
+  const next = selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value]
+  return withParam(url, key, next.length ? next.join(",") : null)
+}
+
+const tick = `<svg viewBox="0 0 16 16" class="h-2.5 w-2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>`
+const row = "flex items-center gap-3 py-1.5 text-[13px] uppercase tracking-wide text-[#737373] transition-colors hover:text-[#111]"
+const rowActive = "flex items-center gap-3 py-1.5 text-[13px] font-medium uppercase tracking-wide text-[#111]"
+const box = "h-4 w-4 shrink-0 rounded-full border border-[#d4d4d4]"
+const boxActive = "flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#171717] text-white"
+const mark = (on: boolean) => `<span class="${on ? boxActive : box}">${on ? tick : ""}</span>`
+---
+
+<div class={`${siteContainer} pb-3 pt-6`}>
+  <nav class="mb-4 flex items-center gap-1.5 text-[13px] text-[#a3a3a3]" aria-label="Breadcrumb">
+    {crumbs.map((crumb, index) => (
+      <>
+        {index > 0 && <span class="text-[#d4d4d4]">/</span>}
+        {crumb.href ? (
+          <a href={crumb.href} class="transition-colors hover:text-[#0a0a0a]">{crumb.label}</a>
+        ) : (
+          <span class="text-[#111]">{crumb.label}</span>
+        )}
+      </>
+    ))}
+  </nav>
+
+  <div class="py-8 text-center sm:py-10">
+    <h1 data-store-listing class="font-display text-3xl font-medium tracking-tight sm:text-4xl">{title}</h1>
+    {intro && <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#737373] sm:text-base">{intro}</p>}
+    {pills.length > 0 && (
+      <div class="mt-5 flex flex-wrap justify-center gap-2 sm:gap-3">
+        {pills.map((pill) => (
+          <a
+            href={pill.href}
+            class:list={[
+              "rounded-full px-3.5 py-1.5 text-[13px] font-medium leading-snug sm:px-4 sm:py-2 sm:text-[14px]",
+              pill.active
+                ? "bg-[#0a0a0a] text-white"
+                : "bg-[#f7f7f7] text-[#525252] transition-colors hover:bg-[#ececec] hover:text-[#0a0a0a]",
+            ]}
+          >
+ {pill.label}
+ </a>
+ ))}
+ </div>
+ )}
+ </div>
+ <div class="border-b border-[#f0f0f0]"></div>
+</div>
+
+<div class={`${siteContainer} flex flex-col gap-8 pb-8 pt-8 lg:flex-row lg:gap-10`}>
+ <aside class="hidden w-56 shrink-0 lg:block">
+ <div class="divide-y divide-[#f0f0f0]">
+ <div class="pb-6">
+ <div class="mb-3 flex items-baseline justify-between">
+ <p class="text-[13px] font-semibold uppercase tracking-wide text-[#171717]">Price</p>
+ <p class="text-[11px] text-[#a3a3a3]">{total}</p>
+ </div>
+ <ul>
+ <li><a href={withParam(url, "price", null)} class={activePrice === null ? rowActive : row}><Fragment set:html={mark(activePrice === null)} />All</a></li>
+ {bands.map((band, index) => (
+ <li>
+ <a href={withParam(url, "price", String(index))} class={activePrice === index ? rowActive : row}>
+ <Fragment set:html={mark(activePrice === index)} />{band.label}
+ </a>
+ </li>
+ ))}
+ </ul>
+ </div>
+
+ {colors.length > 0 && (
+ <div class="py-6">
+ <p class="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#171717]">Color</p>
+ <ul>
+ {colors.map((color) => (
+ <li>
+ <a href={toggle("colors", color, activeColors)} class={activeColors.includes(color) ? rowActive : row}>
+ <Fragment set:html={mark(activeColors.includes(color))} />{color}
+ </a>
+ </li>
+ ))}
+ </ul>
+ </div>
+ )}
+
+ {sizes.length > 0 && (
+ <div class="py-6">
+ <p class="mb-3 text-[13px] font-semibold uppercase tracking-wide text-[#171717]">Size</p>
+ <ul>
+ {sizes.map((size) => (
+ <li>
+ <a href={toggle("sizes", size, activeSizes)} class={activeSizes.includes(size) ? rowActive : row}>
+ <Fragment set:html={mark(activeSizes.includes(size))} />{size}
+ </a>
+ </li>
+ ))}
+ </ul>
+ </div>
+ )}
+ </div>
+ </aside>
+
+ <div class="min-w-0 flex-1">
+ <div class="mb-4 flex items-center gap-2">
+ <SortMenu
+ client:load
+ active={activeSort}
+ options={SORTS.map((option) => ({
+ value: option.value,
+ label: option.label,
+ href: withParam(url, "sort", option.value || null),
+ }))}
+ />
+ </div>
+
+ <details class="mb-6 rounded-lg border border-[#f0f0f0] px-4 py-3 lg:hidden">
+ <summary class="cursor-pointer text-sm font-medium">Filters</summary>
+ <div class="mt-3 space-y-5 pb-2">
+ <div>
+ <p class="mb-2 text-[13px] font-semibold uppercase tracking-wide">Price</p>
+ <ul>
+ <li><a href={withParam(url, "price", null)} class={activePrice === null ? rowActive : row}><Fragment set:html={mark(activePrice === null)} />All</a></li>
+ {bands.map((band, index) => (
+ <li><a href={withParam(url, "price", String(index))} class={activePrice === index ? rowActive : row}><Fragment set:html={mark(activePrice === index)} />{band.label}</a></li>
+ ))}
+ </ul>
+ </div>
+ {colors.length > 0 && (
+ <div>
+ <p class="mb-2 text-[13px] font-semibold uppercase tracking-wide">Color</p>
+ <ul>
+ {colors.map((color) => (
+ <li><a href={toggle("colors", color, activeColors)} class={activeColors.includes(color) ? rowActive : row}><Fragment set:html={mark(activeColors.includes(color))} />{color}</a></li>
+ ))}
+ </ul>
+ </div>
+ )}
+ {sizes.length > 0 && (
+ <div>
+ <p class="mb-2 text-[13px] font-semibold uppercase tracking-wide">Size</p>
+ <ul>
+ {sizes.map((size) => (
+ <li><a href={toggle("sizes", size, activeSizes)} class={activeSizes.includes(size) ? rowActive : row}><Fragment set:html={mark(activeSizes.includes(size))} />{size}</a></li>
+ ))}
+ </ul>
+ </div>
+ )}
+ </div>
+ </details>
+
+ {products.length > 0 ? (
+ <>
+ <div id="product-grid" class="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3">
+          {products.map((product) => <ProductCard product={product} />)}
+        </div>
+        {pages > 1 && (
+          <nav class="mt-14 flex items-center justify-between" aria-label="Pagination">
+            {page > 1 ? (
+              <a href={withParam(url, "page", page > 2 ? String(page - 1) : null)} class="text-sm hover:underline">← Previous</a>
+            ) : <span class="text-sm text-[#d4d4d4]">← Previous</span>}
+            <span class="text-sm text-[#737373]">{page} of {pages}</span>
+            {page < pages ? (
+              <a href={withParam(url, "page", String(page + 1))} class="text-sm hover:underline">Next →</a>
+            ) : <span class="text-sm text-[#d4d4d4]">Next →</span>}
+          </nav>
+        )}
+      </>
+    ) : (
+      <div class="py-24 text-center">
+        <p class="font-medium text-[#525252]">No products</p>
+        <p class="mt-1 text-sm text-[#737373]">Try clearing the filters.</p>
+        <a href={url.pathname} class="mt-6 inline-flex text-sm font-medium hover:underline">Clear filters</a>
+      </div>
+    )}
+  </div>
+</div>

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a setup, panel, API, or storefront problem
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or panel route and the first relevant error. Remove credentials and customer data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: ShipEcom revision, OS, and whether you used Docker or source development.

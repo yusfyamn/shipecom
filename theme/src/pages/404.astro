@@ -1,0 +1,14 @@
+---
+import Base from "@/layouts/Base.astro"
+import { siteContainer } from "@/lib/layout"
+---
+
+<Base title="Not found">
+  <section class={`${siteContainer} py-24 text-center`}>
+    <h1 class="text-3xl font-medium">Nothing here</h1>
+    <p class="mt-3 text-sm text-mute">That page moved or never existed.</p>
+    <a href="/shop" class="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white">
+      Browse products
+    </a>
+  </section>
+</Base>

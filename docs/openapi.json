@@ -1,0 +1,3306 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "shipecom Store API",
+    "version": "1.0.0",
+    "description": "Storefront HTTP API. Monetary amounts use integer minor units. Admin Server Actions are separate.",
+    "x-shipecom": {
+      "engine": "1.0.0",
+      "storefront": "0.1.0",
+      "contractId": "3239d5f9752d4ce5"
+    }
+  },
+  "servers": [
+    {
+      "url": "/api/store",
+      "description": "Relative to your storefront or engine origin. Override the host when using this file from the docs site."
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "listProducts",
+        "summary": "List published products",
+        "description": "Use items[].variants[].id for cart operations. Replace example IDs with values from your store.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Category handle"
+          },
+          {
+            "name": "collection",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Collection handle"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search text"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "default": 24
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List published products",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "prod_example",
+                      "handle": "heavyweight-tee",
+                      "title": "Heavyweight tee",
+                      "description": "Heavy cotton jersey.",
+                      "shortDescription": null,
+                      "thumbnail": null,
+                      "images": [],
+                      "variants": [
+                        {
+                          "id": "replace-with-variant-id",
+                          "title": "Black / M",
+                          "sku": "TEE-BLK-M",
+                          "inventory_quantity": 8,
+                          "prices": [
+                            {
+                              "id": "price_example",
+                              "amount": 4800,
+                              "currency_code": "usd"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "value": "Black",
+                              "option": {
+                                "title": "Color"
+                              }
+                            },
+                            {
+                              "value": "M",
+                              "option": {
+                                "title": "Size"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "categories": [
+                        {
+                          "id": "cat_tees",
+                          "name": "Tees",
+                          "handle": "tees"
+                        }
+                      ],
+                      "collectionHandles": [
+                        "new-arrivals"
+                      ],
+                      "seoTitle": null,
+                      "seoDescription": null
+                    }
+                  ],
+                  "count": 1,
+                  "page": 1,
+                  "limit": 24
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/handles": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "listHandles",
+        "summary": "List product handles",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List product handles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "handles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "handles"
+                  ]
+                },
+                "example": {
+                  "handles": [
+                    "heavyweight-tee"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{handle}": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "getProduct",
+        "summary": "Read a product and its variants",
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read a product and its variants",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "$ref": "#/components/schemas/Product"
+                    }
+                  },
+                  "required": [
+                    "product"
+                  ]
+                },
+                "example": {
+                  "product": {
+                    "id": "prod_example",
+                    "handle": "heavyweight-tee",
+                    "title": "Heavyweight tee",
+                    "description": "Heavy cotton jersey.",
+                    "shortDescription": null,
+                    "thumbnail": null,
+                    "images": [],
+                    "variants": [
+                      {
+                        "id": "replace-with-variant-id",
+                        "title": "Black / M",
+                        "sku": "TEE-BLK-M",
+                        "inventory_quantity": 8,
+                        "prices": [
+                          {
+                            "id": "price_example",
+                            "amount": 4800,
+                            "currency_code": "usd"
+                          }
+                        ],
+                        "options": [
+                          {
+                            "value": "Black",
+                            "option": {
+                              "title": "Color"
+                            }
+                          },
+                          {
+                            "value": "M",
+                            "option": {
+                              "title": "Size"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "categories": [
+                      {
+                        "id": "cat_tees",
+                        "name": "Tees",
+                        "handle": "tees"
+                      }
+                    ],
+                    "collectionHandles": [
+                      "new-arrivals"
+                    ],
+                    "seoTitle": null,
+                    "seoDescription": null,
+                    "related": []
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "product": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "product"
+                  ]
+                },
+                "example": {
+                  "product": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "listCategories",
+        "summary": "Read the category tree",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read the category tree",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Category"
+                      }
+                    }
+                  },
+                  "required": [
+                    "categories"
+                  ]
+                },
+                "example": {
+                  "categories": [
+                    {
+                      "id": "cat_tees",
+                      "name": "Tees",
+                      "handle": "tees",
+                      "description": null,
+                      "category_children": [],
+                      "rank": 0,
+                      "parent_category_id": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories/{handle}": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "getCategory",
+        "summary": "Read a category",
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read a category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "handle": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "ogImageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "parent_category": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "category_children": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Category"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "handle",
+                        "description",
+                        "ogImageUrl",
+                        "parent_category",
+                        "category_children"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "category"
+                  ]
+                },
+                "example": {
+                  "category": {
+                    "id": "cat_tees",
+                    "name": "Tees",
+                    "handle": "tees",
+                    "description": null,
+                    "category_children": [],
+                    "ogImageUrl": null,
+                    "parent_category": null
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "category"
+                  ]
+                },
+                "example": {
+                  "category": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/collections/{handle}": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "getCollection",
+        "summary": "List collection products",
+        "description": "An unknown handle returns 200 with a null title, no handle and an empty products array.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "default": 24
+            }
+          },
+          {
+            "name": "handle",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "List collection products",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                },
+                "example": {
+                  "title": "New arrivals",
+                  "handle": "new-arrivals",
+                  "products": [
+                    {
+                      "id": "prod_example",
+                      "handle": "heavyweight-tee",
+                      "title": "Heavyweight tee",
+                      "description": "Heavy cotton jersey.",
+                      "shortDescription": null,
+                      "thumbnail": null,
+                      "images": [],
+                      "variants": [
+                        {
+                          "id": "replace-with-variant-id",
+                          "title": "Black / M",
+                          "sku": "TEE-BLK-M",
+                          "inventory_quantity": 8,
+                          "prices": [
+                            {
+                              "id": "price_example",
+                              "amount": 4800,
+                              "currency_code": "usd"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "value": "Black",
+                              "option": {
+                                "title": "Color"
+                              }
+                            },
+                            {
+                              "value": "M",
+                              "option": {
+                                "title": "Size"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "categories": [
+                        {
+                          "id": "cat_tees",
+                          "name": "Tees",
+                          "handle": "tees"
+                        }
+                      ],
+                      "collectionHandles": [
+                        "new-arrivals"
+                      ],
+                      "seoTitle": null,
+                      "seoDescription": null
+                    }
+                  ],
+                  "page": 1,
+                  "count": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "operationId": "getSettings",
+        "summary": "Read public store settings",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read public store settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "settings": {
+                      "$ref": "#/components/schemas/Settings"
+                    }
+                  },
+                  "required": [
+                    "settings"
+                  ]
+                },
+                "example": {
+                  "settings": {
+                    "name": "VÄRN Studio",
+                    "locale": "en-US",
+                    "currency": "usd",
+                    "announcement": "Free shipping",
+                    "featuredCollection": "new-arrivals",
+                    "shippingDetail": "Free shipping",
+                    "returnsDetail": "Returns within 14 days.",
+                    "email": "store@example.com",
+                    "shippingAmountMinor": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cart/reprice": {
+      "post": {
+        "tags": [
+          "Checkout"
+        ],
+        "operationId": "repriceCart",
+        "summary": "Refresh variant prices",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Refresh variant prices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prices"
+                },
+                "example": {
+                  "prices": {
+                    "replace-with-variant-id": {
+                      "priceAmount": 4800,
+                      "productId": "prod_example"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "variantIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "variantIds"
+                ]
+              },
+              "example": {
+                "variantIds": [
+                  "replace-with-variant-id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/promotions": {
+      "post": {
+        "tags": [
+          "Checkout"
+        ],
+        "operationId": "previewPromotion",
+        "summary": "Preview a discount",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Preview a discount",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Promotion"
+                },
+                "example": {
+                  "merchandiseDiscountMinor": 0,
+                  "totalDiscountMinor": 0,
+                  "applied": [],
+                  "rejectedCode": {
+                    "code": "WELCOME",
+                    "reason": "invalid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CartLine"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "lines"
+                ]
+              },
+              "example": {
+                "code": "WELCOME",
+                "lines": [
+                  {
+                    "variantId": "replace-with-variant-id",
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/checkout": {
+      "put": {
+        "tags": [
+          "Checkout"
+        ],
+        "operationId": "rememberCart",
+        "summary": "Remember an unfinished cart",
+        "description": "Best effort. An acknowledgement does not guarantee persistence or create an order.",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Remember an unfinished cart",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Too many requests. Try again in a minute."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CartLine"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "email",
+                  "items"
+                ]
+              },
+              "example": {
+                "email": "sam@example.com",
+                "items": [
+                  {
+                    "variantId": "replace-with-variant-id",
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Checkout"
+        ],
+        "operationId": "startCheckout",
+        "summary": "Reserve stock and start Stripe Checkout",
+        "description": "Supply a name and email for guest checkout. A signed-in customer can supply identity through the session. Never retry blindly. A session URL does not confirm payment.",
+        "parameters": [],
+        "security": [
+          {},
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reserve stock and start Stripe Checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResult"
+                },
+                "example": {
+                  "orderId": "ord_example",
+                  "displayId": 1048,
+                  "totalAmount": 4800,
+                  "url": "https://example.com/checkout",
+                  "reason": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Payment is not set up yet, so checkout is closed."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Too many requests. Try again in a minute."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Checkout"
+              },
+              "example": {
+                "items": [
+                  {
+                    "variantId": "replace-with-variant-id",
+                    "quantity": 1
+                  }
+                ],
+                "shippingAddress": {
+                  "firstName": "Sam",
+                  "lastName": "Lee",
+                  "email": "sam@example.com",
+                  "address1": "1 Example St",
+                  "city": "New York",
+                  "postalCode": "10001",
+                  "countryCode": "US"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviews": {
+      "get": {
+        "tags": [
+          "Reviews"
+        ],
+        "operationId": "listReviews",
+        "summary": "Read approved reviews",
+        "parameters": [
+          {
+            "name": "product",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Product ID. Omission returns an empty result."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "default": 10
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Read approved reviews",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "reviews": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Review"
+                      }
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "avgRating": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "reviews",
+                    "count",
+                    "avgRating"
+                  ]
+                },
+                "example": {
+                  "reviews": [
+                    {
+                      "id": "rev_example",
+                      "rating": 5,
+                      "content": "Fits well.",
+                      "reviewerName": "Sam",
+                      "photoUrls": [],
+                      "adminReply": null,
+                      "createdAt": "2026-01-14T12:30:00Z"
+                    }
+                  ],
+                  "count": 1,
+                  "avgRating": 5
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Reviews"
+        ],
+        "operationId": "submitReview",
+        "summary": "Submit a review for moderation",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Submit a review for moderation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "A name, email and review are required."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Too many requests. Try again in a minute."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "productId",
+                  "name",
+                  "email",
+                  "rating",
+                  "content"
+                ]
+              },
+              "example": {
+                "productId": "replace-with-product-id",
+                "name": "Sam",
+                "email": "sam@example.com",
+                "rating": 5,
+                "content": "Fits well."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "register",
+        "summary": "Create a customer session and account",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Create a customer session and account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "customer": {
+                      "$ref": "#/components/schemas/Customer"
+                    }
+                  },
+                  "required": [
+                    "customer"
+                  ]
+                },
+                "example": {
+                  "customer": {
+                    "id": "cust_example",
+                    "email": "sam@example.com",
+                    "firstName": "Sam",
+                    "lastName": "Lee",
+                    "phone": null,
+                    "marketingOptIn": false
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sets or clears the HttpOnly customer session",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Enter a valid email."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email already registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "An account with this email already exists."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Too many requests. Try again in a minute."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Session creation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Could not start the session."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8
+                  },
+                  "first_name": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "password",
+                  "first_name",
+                  "last_name"
+                ]
+              },
+              "example": {
+                "email": "sam@example.com",
+                "password": "replace-with-password",
+                "first_name": "Sam",
+                "last_name": "Lee"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "login",
+        "summary": "Sign in",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Sign in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "customer": {
+                      "$ref": "#/components/schemas/Customer"
+                    }
+                  },
+                  "required": [
+                    "customer"
+                  ]
+                },
+                "example": {
+                  "customer": {
+                    "id": "cust_example",
+                    "email": "sam@example.com",
+                    "firstName": "Sam",
+                    "lastName": "Lee",
+                    "phone": null,
+                    "marketingOptIn": false
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sets or clears the HttpOnly customer session",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Email or password is incorrect."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Too many requests. Try again in a minute."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Session creation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Could not start the session."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              },
+              "example": {
+                "email": "sam@example.com",
+                "password": "replace-with-password"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "logout",
+        "summary": "Clear the customer session",
+        "parameters": [],
+        "security": [
+          {},
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Clear the customer session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sets or clears the HttpOnly customer session",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "currentCustomer",
+        "summary": "Read the current customer",
+        "parameters": [],
+        "security": [
+          {},
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read the current customer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "customer": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/Customer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "customer"
+                  ]
+                },
+                "example": {
+                  "customer": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/update-profile": {
+      "patch": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "updateProfile",
+        "summary": "Update a customer profile",
+        "parameters": [],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Update a customer profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "customer": {
+                      "$ref": "#/components/schemas/Customer"
+                    }
+                  },
+                  "required": [
+                    "customer"
+                  ]
+                },
+                "example": {
+                  "customer": {
+                    "id": "cust_example",
+                    "email": "sam@example.com",
+                    "firstName": "Sam",
+                    "lastName": "Lee",
+                    "phone": null,
+                    "marketingOptIn": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "A first and last name are required."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "first_name",
+                  "last_name"
+                ]
+              },
+              "example": {
+                "first_name": "Sam",
+                "last_name": "Lee"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "changePassword",
+        "summary": "Change a customer password",
+        "parameters": [],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Change a customer password",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Password must be at least 8 characters."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Too many requests. Try again in a minute."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "old_password": {
+                    "type": "string"
+                  },
+                  "new_password": {
+                    "type": "string",
+                    "minLength": 8
+                  }
+                },
+                "required": [
+                  "old_password",
+                  "new_password"
+                ]
+              },
+              "example": {
+                "old_password": "current-password",
+                "new_password": "new-password"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "operationId": "listOrders",
+        "summary": "List the signed-in customer’s orders",
+        "parameters": [],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List the signed-in customer’s orders",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "orders": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Order"
+                      }
+                    }
+                  },
+                  "required": [
+                    "orders"
+                  ]
+                },
+                "example": {
+                  "orders": [
+                    {
+                      "id": "ord_example",
+                      "display_id": 1048,
+                      "status": "pending",
+                      "payment_status": "pending",
+                      "created_at": "2026-01-12T12:30:00Z",
+                      "total": 4800,
+                      "subtotal": 4800,
+                      "shipping_total": null,
+                      "discount_total": null,
+                      "promo_discount_total": null,
+                      "promo_code": null,
+                      "currency_code": "usd",
+                      "items": [
+                        {
+                          "id": "item_example",
+                          "variant_id": "replace-with-variant-id",
+                          "sku": "TEE-BLK-M",
+                          "title": "Heavyweight tee",
+                          "quantity": 1,
+                          "unit_price": 4800
+                        }
+                      ],
+                      "shipping_address": {
+                        "first_name": "Sam",
+                        "last_name": "Lee",
+                        "email": "sam@example.com",
+                        "phone": null,
+                        "address_1": "1 Example St",
+                        "city": "New York",
+                        "province": null,
+                        "postal_code": "10001",
+                        "country_code": "US"
+                      },
+                      "tracking_number": null,
+                      "cargo_company": null,
+                      "tracking_url": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/addresses": {
+      "get": {
+        "tags": [
+          "Addresses"
+        ],
+        "operationId": "listAddresses",
+        "summary": "List saved addresses",
+        "parameters": [],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List saved addresses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "addresses": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Address"
+                      }
+                    }
+                  },
+                  "required": [
+                    "addresses"
+                  ]
+                },
+                "example": {
+                  "addresses": [
+                    {
+                      "id": "addr_example",
+                      "first_name": "Sam",
+                      "last_name": "Lee",
+                      "address_1": "1 Example St",
+                      "address_2": null,
+                      "city": "New York",
+                      "province": null,
+                      "postal_code": "10001",
+                      "country_code": "US",
+                      "phone": null,
+                      "is_default_shipping": false,
+                      "is_default_billing": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Addresses"
+        ],
+        "operationId": "createAddress",
+        "summary": "Save an address",
+        "parameters": [],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Save an address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "$ref": "#/components/schemas/Address"
+                    }
+                  },
+                  "required": [
+                    "address"
+                  ]
+                },
+                "example": {
+                  "address": {
+                    "id": "addr_example",
+                    "first_name": "Sam",
+                    "last_name": "Lee",
+                    "address_1": "1 Example St",
+                    "address_2": null,
+                    "city": "New York",
+                    "province": null,
+                    "postal_code": "10001",
+                    "country_code": "US",
+                    "phone": null,
+                    "is_default_shipping": false,
+                    "is_default_billing": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Name, street, and city are required."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressInput"
+              },
+              "example": {
+                "first_name": "Sam",
+                "last_name": "Lee",
+                "address_1": "1 Example St",
+                "city": "New York",
+                "postal_code": "10001",
+                "country_code": "US"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/addresses/{id}": {
+      "patch": {
+        "tags": [
+          "Addresses"
+        ],
+        "operationId": "updateAddress",
+        "summary": "Replace address fields",
+        "description": "Resend both names, street and city. Omitted optional fields reset.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replace address fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "$ref": "#/components/schemas/Address"
+                    }
+                  },
+                  "required": [
+                    "address"
+                  ]
+                },
+                "example": {
+                  "address": {
+                    "id": "addr_example",
+                    "first_name": "Sam",
+                    "last_name": "Lee",
+                    "address_1": "1 Example St",
+                    "address_2": null,
+                    "city": "New York",
+                    "province": null,
+                    "postal_code": "10001",
+                    "country_code": "US",
+                    "phone": null,
+                    "is_default_shipping": false,
+                    "is_default_billing": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Name, street, and city are required."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Address not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Address not found."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressInput"
+              },
+              "example": {
+                "first_name": "Sam",
+                "last_name": "Lee",
+                "address_1": "1 Example St",
+                "city": "New York",
+                "postal_code": "10001",
+                "country_code": "US"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Addresses"
+        ],
+        "operationId": "deleteAddress",
+        "summary": "Remove an address",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "customerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Remove an address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                },
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing session or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Sign in required."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Address not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Address not found."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stripe/webhook": {
+      "post": {
+        "tags": [
+          "Stripe"
+        ],
+        "operationId": "stripeWebhook",
+        "summary": "Receive signed Stripe events",
+        "description": "Provider only. The storefront proxy forwards the original signed body and signature to the engine. Only checkout.session.completed with paid status can capture. Receipt does not prove capture.",
+        "parameters": [],
+        "security": [
+          {
+            "stripeSignature": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Receive signed Stripe events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "received": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "received"
+                  ]
+                },
+                "example": {
+                  "received": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or unavailable checkout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "invalid signature"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StripeEvent"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shortDescription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          },
+          "variants": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Variant"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "handle": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "handle"
+              ]
+            }
+          },
+          "collectionHandles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seoTitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seoDescription": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "handle",
+          "title",
+          "description",
+          "shortDescription",
+          "thumbnail",
+          "images",
+          "variants",
+          "categories",
+          "collectionHandles",
+          "seoTitle",
+          "seoDescription"
+        ]
+      },
+      "Variant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "sku": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prices": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "currency_code": {
+                  "type": "string",
+                  "pattern": "^[a-z]{3}$"
+                }
+              },
+              "required": [
+                "id",
+                "amount",
+                "currency_code"
+              ]
+            }
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "option": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              "required": [
+                "value"
+              ]
+            }
+          },
+          "inventory_quantity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "compare_at_price": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "sku",
+          "prices",
+          "options",
+          "inventory_quantity"
+        ]
+      },
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "page": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "items",
+          "count",
+          "page",
+          "limit"
+        ]
+      },
+      "Collection": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "handle": {
+            "default": "",
+            "type": "string"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "title",
+          "products",
+          "page",
+          "count"
+        ]
+      },
+      "Prices": {
+        "type": "object",
+        "properties": {
+          "prices": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "priceAmount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "productId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "priceAmount",
+                "productId"
+              ]
+            }
+          }
+        },
+        "required": [
+          "prices"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "OK": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rank": {
+            "type": "integer"
+          },
+          "parent_category_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category_children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "handle",
+          "description",
+          "rank",
+          "parent_category_id",
+          "category_children"
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "announcement": {
+            "type": "string"
+          },
+          "featuredCollection": {
+            "type": "string"
+          },
+          "shippingDetail": {
+            "type": "string"
+          },
+          "returnsDetail": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "shippingAmountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minor currency units"
+          }
+        },
+        "required": [
+          "name",
+          "locale",
+          "currency",
+          "announcement",
+          "featuredCollection",
+          "shippingDetail",
+          "returnsDetail",
+          "email",
+          "shippingAmountMinor"
+        ]
+      },
+      "CartLine": {
+        "type": "object",
+        "properties": {
+          "variantId": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "variantId",
+          "quantity"
+        ]
+      },
+      "Promotion": {
+        "type": "object",
+        "properties": {
+          "merchandiseDiscountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minor currency units"
+          },
+          "totalDiscountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minor currency units"
+          },
+          "applied": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "promotionId": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "class": {
+                  "type": "string"
+                },
+                "application": {
+                  "type": "string"
+                },
+                "discountMinor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Minor currency units"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "promotionId",
+                "code",
+                "name",
+                "kind",
+                "class",
+                "application",
+                "discountMinor",
+                "label"
+              ]
+            }
+          },
+          "rejectedCode": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "reason"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "merchandiseDiscountMinor",
+          "totalDiscountMinor",
+          "applied",
+          "rejectedCode"
+        ]
+      },
+      "Checkout": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CartLine"
+            },
+            "minItems": 1
+          },
+          "shippingAddress": {
+            "type": "object",
+            "properties": {
+              "firstName": {
+                "type": "string"
+              },
+              "lastName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "address1": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "province": {
+                "type": "string"
+              },
+              "postalCode": {
+                "type": "string"
+              },
+              "countryCode": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "promoCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "CheckoutResult": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "displayId": {
+            "type": "integer"
+          },
+          "totalAmount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minor currency units"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "orderId",
+          "displayId",
+          "totalAmount",
+          "url",
+          "reason"
+        ]
+      },
+      "Customer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "marketingOptIn": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "firstName",
+          "lastName",
+          "phone",
+          "marketingOptIn"
+        ]
+      },
+      "AddressInput": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "address_1": {
+            "type": "string"
+          },
+          "address_2": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "city": {
+            "type": "string"
+          },
+          "province": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postal_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country_code": {
+            "type": "string"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "first_name",
+          "last_name",
+          "address_1",
+          "city"
+        ]
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "address_1": {
+            "type": "string"
+          },
+          "address_2": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "city": {
+            "type": "string"
+          },
+          "province": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postal_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country_code": {
+            "type": "string"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_default_shipping": {
+            "type": "boolean"
+          },
+          "is_default_billing": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "first_name",
+          "last_name",
+          "address_1",
+          "address_2",
+          "city",
+          "province",
+          "postal_code",
+          "country_code",
+          "phone",
+          "is_default_shipping",
+          "is_default_billing"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "content": {
+            "type": "string"
+          },
+          "reviewerName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "photoUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "adminReply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rating",
+          "content",
+          "reviewerName",
+          "photoUrls",
+          "adminReply",
+          "createdAt"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "display_id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "payment_status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "subtotal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shipping_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "discount_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "promo_discount_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "promo_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency_code": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "variant_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sku": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "variant_id",
+                "sku",
+                "title",
+                "quantity",
+                "unit_price"
+              ]
+            }
+          },
+          "shipping_address": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "last_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "phone": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "address_1": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "province": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postal_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "country_code": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "first_name",
+                  "last_name",
+                  "email",
+                  "phone",
+                  "address_1",
+                  "city",
+                  "province",
+                  "postal_code",
+                  "country_code"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tracking_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cargo_company": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tracking_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "display_id",
+          "status",
+          "payment_status",
+          "created_at",
+          "total",
+          "subtotal",
+          "shipping_total",
+          "discount_total",
+          "promo_discount_total",
+          "promo_code",
+          "currency_code",
+          "items",
+          "shipping_address",
+          "tracking_number",
+          "cargo_company",
+          "tracking_url"
+        ]
+      },
+      "StripeEvent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "object": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "payment_status": {
+                    "type": "string"
+                  },
+                  "amount_total": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "client_reference_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "orderId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "required": []
+              }
+            },
+            "required": [
+              "object"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "data"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "customerSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "shipecom_customer"
+      },
+      "stripeSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Stripe-Signature",
+        "description": "Stripe signature over the original request body"
+      }
+    }
+  }
+}

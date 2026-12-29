@@ -1,0 +1,53 @@
+---
+import { formatPrice, priceOf } from "@/lib/money"
+import type { Product } from "@/lib/types"
+
+interface Props {
+  product: Product
+}
+
+const { product } = Astro.props
+const price = priceOf(product)
+const compareAt = product.variants[0]?.compare_at_price
+const soldOut = product.variants.every((variant) => (variant.inventory_quantity ?? 0) === 0)
+const hover = product.images.find((image) => image.url !== product.thumbnail)?.url ?? null
+---
+
+<a href={`/product/${product.handle}`} class="group flex flex-col">
+ <div class="relative aspect-[3/4] overflow-hidden rounded-md bg-[#fafafa]">
+ {product.thumbnail ? (
+ <img
+ src={product.thumbnail}
+ alt={product.title}
+ class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+ loading="lazy"
+ />
+ ) : (
+ <div class="flex h-full items-center justify-center text-xs text-mute">No image</div>
+ )}
+ {hover && (
+ <img
+ src={hover}
+ alt=""
+ class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+ loading="lazy"
+ />
+ )}
+    {soldOut && (
+      <span class="absolute left-2 top-2 rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+        Sold out
+      </span>
+    )}
+  </div>
+  <div class="mt-3 flex items-baseline justify-between gap-3">
+    <h3 class="truncate text-sm font-medium">{product.title}</h3>
+    {price !== null && (
+      <p class="shrink-0 text-sm">
+        {compareAt && compareAt > price && (
+          <span class="mr-1.5 text-mute line-through">{formatPrice(compareAt)}</span>
+        )}
+        {formatPrice(price)}
+      </p>
+    )}
+  </div>
+</a>

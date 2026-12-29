@@ -1,0 +1,55 @@
+/**
+ * Toasts. Sonner portals them onto <body>, outside .admin-root, so the rules
+ * hang off html:has(.admin-root) the way the menus do. The fill is the card's
+ * color and the edge is the card's own shadow, so a toast reads as one more
+ * card in either theme. The icon stays; only its color follows the type.
+ */
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast] {
+ background: var(--palette-neutral-0) !important;
+ color: var(--fg-base) !important;
+ border: none !important;
+ border-radius: 12px !important;
+ box-shadow: var(--elevation-flyout) !important;
+ font-size: 0.8125rem !important;
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast] [data-title] {
+ color: var(--fg-base) !important;
+ font-weight: 500 !important;
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast] [data-description] {
+ color: var(--fg-muted) !important;
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast] [data-icon] {
+ color: var(--fg-muted);
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-icon] {
+ color: var(--color-lime-600, #65a30d);
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] {
+ color: var(--color-rose-600, #e11d48);
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] {
+ color: var(--color-amber-600, #d97706);
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-icon] {
+ color: var(--color-blue-600, #2563eb);
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+ background: var(--palette-neutral-0) !important;
+ border-color: var(--border-base) !important;
+ color: var(--fg-muted) !important;
+}
+
+html:has(.admin-root) [data-sonner-toaster] [data-sonner-toast] [data-button] {
+ background: var(--palette-neutral-100) !important;
+ color: var(--fg-base) !important;
+}

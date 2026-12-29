@@ -1,0 +1,48 @@
+/**
+ * Admin kabuk — html/body scroll, kontrol sizes
+ */
+html:has(.admin-root) {
+  --admin-hover-bg: var(--palette-hover-chrome);
+  scrollbar-gutter: stable;
+  overflow: hidden;
+  height: 100%;
+}
+
+html:has(.admin-root) body {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+html:has(.admin-root[data-layout="inset"]) {
+  overflow: visible;
+  height: auto;
+  min-height: 100%;
+}
+
+/* A modal sits on the page. The page behind it does not scroll, and the
+   gutter stays so the content does not jump sideways. */
+html:has([aria-modal="true"]),
+html:has([aria-modal="true"]) body {
+  overflow: hidden !important;
+  scrollbar-gutter: stable;
+}
+
+html:has(.admin-root[data-layout="inset"]) body {
+  overflow: visible !important;
+  height: auto;
+  min-height: 100%;
+  overscroll-behavior: auto;
+}
+
+.admin-root .admin-main-scroll {
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.admin-root {
+  --admin-control-radius: 6px;
+  --admin-control-height: 32px;
+  --admin-hover-bg: var(--card-bg-outer);
+}

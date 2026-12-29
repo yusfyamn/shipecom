@@ -1,0 +1,296 @@
+/**
+ * Dark theme — the tokens the palette reversal cannot reach.
+ *
+ * The light values in neutral-base.css and neutral-card-tokens.css are light
+ * itself, not color: a white sheen on a button edge, a black shadow on a
+ * white card. Reversing the neutral scale does not flip them, and on a dark
+ * surface a black shadow disappears while a white sheen turns into a glare.
+ * So they are restated here, on the same selector the palette uses.
+ *
+ * Status chips are the other half. Their light pastels (theme.css) would
+ * glow against the dark canvas, so each one becomes a dim tint with light
+ * text. The muted chip already follows the palette and needs nothing.
+ */
+
+html[data-admin-theme="dark"],
+html[data-admin-theme="dark"] .admin-root {
+ /* The user menu is portaled onto <body>, so it reads the sidebar tokens
+ from here rather than from .admin-root. */
+ --admin-sidebar-bg: var(--palette-shell-bg);
+ --admin-sidebar-border: var(--palette-neutral-200);
+ --admin-sidebar-fg-base: var(--palette-neutral-900);
+ --admin-sidebar-fg-muted: var(--palette-neutral-500);
+ --admin-sidebar-nav-hover-bg: var(--palette-neutral-100);
+ /* Hover sits a hair above the sidebar and a stop under the selected row,
+ so the two don't share a shade. The box's own color is darker than the
+ sidebar and a row on it disappears. */
+ --admin-sidebar-nav-pill-hover: color-mix(in srgb, white 5%, var(--palette-shell-bg));
+ /* A hair above the card stop. The card color on the sidebar is only one
+ step off the rail, so the selected row barely reads. */
+ --admin-sidebar-nav-pill-active: color-mix(in srgb, white 7%, var(--palette-neutral-0));
+ /* The selected row reads as a button: the same light around every edge and
+ the same short drop the neutral buttons carry. */
+
+ /* A black shadow vanishes on a near-black surface, so the edge is a faint
+ white hairline and the drop is deeper than the light theme's. */
+ /* The menu shares the canvas color in the light theme, where the shadow
+ does the lifting. Here the card's own stop sits on the card and the edge
+ disappears into it. One stop above the card, so a menu reads as raised
+ over whatever it opens from. Hover takes the stop after that. */
+ --palette-popover-bg: var(--palette-neutral-200);
+ --palette-popover-hover: var(--palette-neutral-300);
+ --palette-flyout-shadow:
+ 0 0 0 1px rgba(255, 255, 255, 0.08),
+ 0 4px 12px rgba(0, 0, 0, 0.45),
+ 0 16px 40px rgba(0, 0, 0, 0.55);
+ /* The tray sits on the content box, so it takes the sidebar's stop, one
+ above the box, the way the light tray sits one stop under its page. The
+ track stays on the box: it is the pill's surface inside a tray. */
+ --admin-seg-tray-bg: var(--palette-shell-bg);
+ --admin-seg-track: var(--palette-inset-bg);
+ /* The tray now sits on the sidebar's stop, so a pill one stop above the
+ panel lands on the tray and disappears into it. One more stop lifts it
+ clear, the way the light pill is white on a gray tray. */
+ --admin-seg-pill-raised: var(--palette-neutral-200);
+ --admin-seg-edge:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.3),
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
+ --card-shadow-hover:
+ 0 0 0 1px rgba(255, 255, 255, 0.08),
+ 0 8px 24px rgba(0, 0, 0, 0.5);
+ /* The list search sits on the content box. A hair under the card's fill,
+ not a stop: a stop lands on the sidebar and reads as a hole. Hover comes
+ back up to the card. */
+ --search-field-bg: color-mix(in srgb, white 3%, var(--palette-neutral-0));
+ --search-field-bg-active: color-mix(in srgb, white 6%, var(--palette-neutral-0));
+ /* A hair above the card, not a stop. Medusa's field is four percent white
+ over the card, so the edge does the separating and the fill barely moves.
+ A whole stop reads as a lighter slab. Hover leans the same way. */
+ --admin-field-bg: color-mix(in srgb, white 6%, var(--palette-neutral-0));
+ --admin-field-bg-hover: color-mix(in srgb, white 9%, var(--palette-neutral-0));
+
+}
+
+html[data-admin-theme="dark"] .admin-root {
+ /* The cards. The content box stays on the darkest stop and the sidebar one
+ above it, so the cards take the next, the way a white card sits above the
+ gray sidebar in the light theme. The panel itself keeps the box's color. */
+ --palette-neutral-0: #232326;
+
+ /* The stat cards sit inside the content box and share the sidebar's color,
+ which used to be the box's own. The sidebar is now a stop lighter, so the
+ cards follow the box instead. */
+ --admin-shell-bg: var(--palette-inset-bg);
+
+ /* The primary button is light now, so its label and the destructive label
+ on it have to be dark. */
+ --contrast-fg-primary: var(--palette-neutral-0);
+ --destructive-foreground: var(--palette-neutral-0);
+
+ /* A disabled primary button fades toward the panel instead of toward
+ white, so it stays quiet until there is something to apply. */
+ --gradient-button-primary-disabled: linear-gradient(
+ 180deg,
+ var(--palette-neutral-200) 0%,
+ var(--palette-neutral-300) 100%
+ );
+
+ /* The danger button is mixed toward white in the light theme, which turns
+ it into a pale pink slab here. A dim rose tint with light text instead. */
+ --admin-danger-bg: rgba(225, 29, 72, 0.16);
+ --admin-danger-bg-hover: rgba(225, 29, 72, 0.26);
+ --admin-danger-text: #fda4af;
+ --admin-danger-edge: rgba(244, 63, 94, 0.4);
+ /* The neutral button's light, tinted rose, so the two read as one shape. */
+ --admin-danger-sheen: rgba(255, 196, 206, 0.14);
+ --admin-danger-shadow:
+ 0px 1px 0px 0px var(--admin-danger-sheen) inset,
+ 0px -1px 0px 0px rgba(255, 196, 206, 0.07) inset,
+ 1px 0px 0px 0px var(--admin-danger-sheen) inset,
+ -1px 0px 0px 0px var(--admin-danger-sheen) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.6),
+ 0px 0px 0px 1px var(--admin-danger-edge);
+
+ /* The white top sheen becomes a faint dark edge; the drop shadow lifts off
+ a dark surface only if it is darker than the canvas. */
+ --buttons-primary:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.55) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.4),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5);
+ --buttons-primary-hover:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.65) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.5),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.55);
+ --buttons-primary-active:
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.6);
+ --buttons-primary-focus:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.55) inset,
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5),
+ 0px 0px 0px 2px var(--palette-neutral-0),
+ 0px 0px 0px 4px rgba(255, 255, 255, 0.35);
+
+ /* One stop above the card, so a button reads lighter than what it sits on.
+ The card took the panel's old stop, and the light theme paints a button
+ the same color as the card. */
+ --button-neutral-bg: var(--palette-neutral-200);
+ /* A button inside a form card shares the card's color, so it sinks into
+ it. The fields sit two stops above the card; the button takes the same,
+ and its hover the stop after that. */
+ --button-in-card-bg: var(--palette-neutral-300);
+ --button-in-card-hover: var(--palette-neutral-400);
+ --button-tab: var(--palette-neutral-200);
+ /* A stop above the resting face, so hover and the held state show. */
+ --button-tab-hover: var(--palette-neutral-300);
+ --button-tab-pressed: var(--palette-neutral-300);
+ --button-on-panel-hover: var(--palette-neutral-200);
+ /* A thin line of light around every edge, so it runs unbroken around the
+ corners, and a short dense drop under the button. */
+ --buttons-neutral:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.03) inset,
+ 1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ -1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.6),
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.07);
+ --buttons-neutral-hover:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.08) inset,
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 1px 0px 0px 0px rgba(255, 255, 255, 0.08) inset,
+ -1px 0px 0px 0px rgba(255, 255, 255, 0.08) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.7),
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.1);
+ --buttons-neutral-focus:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.3),
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+ 0px 0px 0px 2px var(--palette-neutral-0),
+ 0px 0px 0px 4px rgba(255, 255, 255, 0.28);
+
+ /* The ring every field wears when it is in use: a soft band outside the
+ edge. The search box and the inputs share it. */
+ --admin-field-ring-focus:
+ 0 0 0 3px color-mix(in srgb, var(--palette-neutral-950) 8%, transparent),
+ 0 0 0 1px color-mix(in srgb, var(--palette-neutral-950) 55%, transparent);
+ /* The edge is three layers, the way Medusa builds it. A hair of light along
+ the top, a line around the whole field, and a short drop under it. The
+ line is darker than the card, which is what holds a field that is only a
+ hair lighter than what it sits on. */
+ --admin-field-ring:
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.06) inset,
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.06),
+ 0px 0px 0px 1px var(--palette-neutral-200),
+ 0px 0px 1px 1.5px rgba(0, 0, 0, 0.45),
+ 0px 2px 2px 0px rgba(0, 0, 0, 0.5);
+ --admin-field-ring-hover:
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.09) inset,
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.09),
+ 0px 0px 0px 1px var(--palette-neutral-200),
+ 0px 0px 1px 1.5px rgba(0, 0, 0, 0.5),
+ 0px 2px 2px 0px rgba(0, 0, 0, 0.55);
+
+ /* The card's edge, the same three layers a field wears: light along the top,
+ the line, and a short drop. The line has to be darker than the card or a
+ surface this close to the canvas disappears into it. */
+ --card-edge:
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.06) inset,
+ 0px 0px 0px 1px var(--palette-neutral-200),
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+
+ /* Elevation reads as a hairline edge plus a deep drop. The light theme's
+ white inset highlight would outline every card in white. Five percent of
+ white disappears into the dark canvas, so the ring is lifted until a card
+ reads apart from the page. */
+ --elevation-card-rest:
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+ 0px 1px 2px -1px rgba(0, 0, 0, 0.5),
+ 0px 2px 4px 0px rgba(0, 0, 0, 0.35);
+ --elevation-flyout:
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.08),
+ 0px 4px 8px 0px rgba(0, 0, 0, 0.4),
+ 0px 8px 16px 0px rgba(0, 0, 0, 0.45);
+ --elevation-modal:
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.06) inset,
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5),
+ 0px 8px 16px 0px rgba(0, 0, 0, 0.45),
+ 0px 16px 32px 0px rgba(0, 0, 0, 0.5);
+ --borders-focus:
+ 0px 0px 0px 1px var(--palette-neutral-0),
+ 0px 0px 0px 3px color-mix(in srgb, var(--color-accent-500) 45%, transparent);
+
+ /* The form card's title, shared with the order detail cards. One stop under
+ the body text, so it reads as the card's name without falling behind the
+ fields it introduces. */
+ --admin-order-detail-title: var(--palette-neutral-800);
+
+ /* The form card's fill, shared with the order detail cards. The card's own
+ stop, one above the sidebar, so it reads as raised off the box. */
+ --admin-detail-card-inner-bg: var(--palette-neutral-0);
+
+ /* —— Cards. The right-hand shell sits one stop above the canvas, and its
+ edge is half of what the light mix produces, so it stays quiet. —— */
+ --admin-card-chrome-shell: var(--palette-neutral-200);
+ --card-shell-border-color: color-mix(in srgb, var(--border-base) 16%, transparent);
+ /* The form card's inner edge. The light mix of 9% vanishes on the dark
+ panel, so it is lifted until the card reads as its own surface. */
+ --admin-card-inset-edge: color-mix(in srgb, var(--palette-neutral-900) 7%, transparent);
+ /* The status chip sits on the row, which is already the panel color, so it
+ needs a stop of its own or it disappears into the line. That stop is the
+ one the toolbar buttons use, so a chip reads as one of them. */
+ --admin-status-chip-bg: var(--palette-neutral-100);
+ --admin-status-chip-bg-hover: var(--palette-neutral-200);
+
+ /* The list card outlines itself with the row divider, not the card edge.
+ Strong enough to separate a row from the next one. */
+ --admin-table-row-divider: color-mix(in srgb, var(--palette-neutral-200) 85%, transparent);
+ /* No line under the column names. The header is already a stop darker
+ than the rows, so the color change is the divider. */
+ --table-header-divider: transparent;
+ /* Halfway between the card the row sits on and the next stop, so a
+ hovered row reads as lifted without jumping a whole shade. */
+ --admin-list-row-hover-bg: color-mix(in srgb, var(--palette-neutral-200) 45%, var(--palette-neutral-0));
+ /* The column header sits a stop under the rows, so it reads as the table's
+ frame rather than as another row. The content box, not the sidebar: the
+ sidebar is now a stop lighter and the header lives inside the box. */
+ --table-header-bg: var(--palette-inset-bg);
+ --card-border: rgba(255, 255, 255, 0.08);
+ --card-inset-shadow:
+ 0 1px 2px rgba(0, 0, 0, 0.4),
+ 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+ --card-shadow-hover:
+ 0 0 0 1px rgba(255, 255, 255, 0.08),
+ 0 1px 2px rgba(0, 0, 0, 0.4),
+ 0 4px 12px rgba(0, 0, 0, 0.45);
+
+ /* —— Status chips. A thin wash of the 950 stop with light text, so a pill
+ sits on the dark row instead of glowing. Same hues as the light chips. —— */
+ --color-status-lime-text: var(--color-lime-500);
+ --color-status-lime-background: color-mix(in srgb, var(--color-lime-950) 45%, transparent);
+ --color-status-lime-border: color-mix(in srgb, var(--color-lime-500) 26%, transparent);
+ --color-status-yellow-text: var(--color-yellow-500);
+ --color-status-yellow-background: color-mix(in srgb, var(--color-yellow-950) 45%, transparent);
+ --color-status-yellow-border: color-mix(in srgb, var(--color-yellow-500) 26%, transparent);
+ --color-status-rose-text: var(--color-rose-500);
+ --color-status-rose-background: color-mix(in srgb, var(--color-rose-950) 45%, transparent);
+ --color-status-rose-border: color-mix(in srgb, var(--color-rose-500) 26%, transparent);
+ --color-status-blue-text: var(--color-blue-300);
+ --color-status-blue-background: color-mix(in srgb, var(--color-blue-950) 45%, transparent);
+ --color-status-blue-border: color-mix(in srgb, var(--color-blue-300) 26%, transparent);
+ --color-status-purple-text: var(--color-purple-300);
+ --color-status-purple-background: color-mix(in srgb, var(--color-purple-900) 38%, transparent);
+ --color-status-purple-border: color-mix(in srgb, var(--color-purple-300) 26%, transparent);
+ --color-status-orange-text: var(--color-orange-500);
+ --color-status-orange-background: color-mix(in srgb, var(--color-orange-950) 45%, transparent);
+ --color-status-orange-border: color-mix(in srgb, var(--color-orange-500) 26%, transparent);
+ --color-status-cyan-text: var(--color-cyan-400);
+ --color-status-cyan-background: color-mix(in srgb, var(--color-cyan-950) 45%, transparent);
+ --color-status-cyan-border: color-mix(in srgb, var(--color-cyan-400) 26%, transparent);
+ /* The gray badge follows the palette, which puts it on the row's own color
+ in the dark theme, so it disappears. A stop above the row, with the text
+ and edge one stop above that. Its edge stays the quieter mix: the light
+ theme raises the share so a pastel edge shows, and that is too much here. */
+ --color-status-muted-text: var(--palette-neutral-700);
+ --color-status-muted-background: var(--palette-neutral-200);
+ --color-status-muted-border: var(--palette-neutral-300);
+ --tag-neutral-border: color-mix(in srgb, var(--palette-neutral-200) 30%, var(--palette-neutral-100));
+}

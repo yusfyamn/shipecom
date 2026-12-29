@@ -1,0 +1,199 @@
+/**
+ * Sidebar nav — only what utilities cannot express.
+ *
+ * Flat layout (row size, padding, type, icon box, badge, spacing) lives on the
+ * components as Tailwind. What stays here needs pseudo-elements or states a
+ * utility string cannot target:
+ * - the hover and active pills, which bleed past the row via ::before
+ * - the collapsed rail, where the pill is pinned to a square around the icon
+ * - the submenu guide, a vertical line threaded through rows via ::after
+ * - the category height transition, driven by Base UI's --collapsible-panel-height
+ */
+
+/* ── Zone divider — a mixed-tone hairline between quick links and modules ── */
+.admin-nav-zone-divider__line {
+ height: 1px;
+ opacity: 1;
+ background: color-mix(in srgb, var(--border-strong) 38%, var(--border-base) 62%);
+}
+
+/* ── Hover pill. The row itself stays transparent; the halo sits behind it. ── */
+.admin-nav-link:not(.admin-nav-link--active) {
+ position: relative;
+}
+
+.admin-nav-link:hover:not(.admin-nav-link--active) {
+ background-color: transparent;
+ color: var(--fg-base);
+}
+
+.admin-nav-link:hover:not(.admin-nav-link--active)::before {
+ content: "";
+ position: absolute;
+ z-index: 0;
+ /* The row's own padding is 10px, and the scrollbar used to hold another
+ 8px on the right, so the pill sat closer to the left edge. It now runs
+ past the row on both sides by the same amount. */
+ left: -2px;
+ right: -2px;
+ top: 50%;
+ height: 2rem;
+ transform: translateY(-50%);
+ border-radius: 0.5rem;
+ background-color: var(
+ --admin-sidebar-nav-pill-hover,
+ color-mix(in srgb, var(--bg-component-hover) 96%, var(--palette-neutral-200))
+ );
+ pointer-events: none;
+}
+
+.admin-nav-link:hover:not(.admin-nav-link--active) > * {
+ position: relative;
+ z-index: 1;
+}
+
+.admin-nav-link:hover:not(.admin-nav-link--active) .admin-nav-link__icon {
+ color: var(--admin-sidebar-fg-base);
+}
+
+.admin-nav-link:focus-visible {
+ box-shadow: var(--admin-shadow-borders-focus);
+}
+
+/* ── Active pill — same shape, a shade darker than hover ── */
+.admin-root .admin-nav-link.admin-nav-link--active {
+ position: relative;
+ background-color: transparent;
+ color: var(--fg-base);
+ border: none;
+ box-shadow: none;
+}
+
+.admin-root .admin-nav-link.admin-nav-link--active::before {
+ content: "";
+ position: absolute;
+ z-index: 0;
+ left: -2px;
+ right: -2px;
+ top: 50%;
+ height: 2rem;
+ transform: translateY(-50%);
+ border-radius: var(--admin-control-radius, 6px);
+ background-color: var(
+ --admin-sidebar-nav-pill-active,
+ color-mix(in srgb, var(--bg-component-hover) 90%, var(--palette-neutral-300))
+ );
+ box-shadow: var(--admin-sidebar-nav-pill-active-shadow, none);
+ pointer-events: none;
+}
+
+.admin-root .admin-nav-link.admin-nav-link--active > * {
+ position: relative;
+ z-index: 1;
+}
+
+.admin-nav-link--active .admin-nav-link__icon,
+.admin-nav-link--active .admin-nav-category-trigger__icons,
+.admin-nav-link--active .admin-nav-category-chevron {
+ color: var(--admin-sidebar-nav-active-fg, var(--fg-base));
+ opacity: 1;
+}
+
+/* ── Collapsed rail. The pill would be clipped, so pin it to the icon. The
+ row keeps the open menu's padding and its start alignment: the shared menu
+ button recenters and repads itself the moment the rail collapses, which
+ throws the icon across the row and back. Held here, it never moves. ── */
+.group[data-collapsible="icon"] .admin-nav-link--collapsed {
+ width: 100%;
+ justify-content: flex-start;
+ padding: 0 8px;
+}
+
+/* The screen-reader label is a flex item and would pull the icon off center. */
+.group[data-collapsible="icon"] .admin-nav-link--collapsed .sr-only {
+ position: absolute;
+}
+
+.group[data-collapsible="icon"] .admin-nav-link--collapsed::before,
+.admin-root .group[data-collapsible="icon"] .admin-nav-link.admin-nav-link--collapsed.admin-nav-link--active::before,
+.group[data-collapsible="icon"] .admin-nav-link:hover:not(.admin-nav-link--active).admin-nav-link--collapsed::before,
+.admin-root .group[data-collapsible="icon"] .admin-nav-category-items .admin-nav-link:hover::before {
+ /* The open menu's pill is taller than the row and runs to the row's edges,
+ which on the narrow rail spills past it. Hold it to the row itself, so the
+ selected and hovered state matches the row on every side. */
+ left: 0;
+ right: auto;
+ top: 0;
+ height: 100%;
+ transform: none;
+ width: 100%;
+ border-radius: inherit;
+}
+
+/* ── Category expand/collapse — Base UI drives the height variable ── */
+.admin-nav-category-panel {
+ height: var(--collapsible-panel-height);
+ overflow: hidden;
+ transition:
+ height var(--nav-category-duration, 260ms) var(--nav-category-ease, cubic-bezier(0.33, 1, 0.68, 1)),
+ opacity calc(var(--nav-category-duration, 260ms) * 0.85) ease-out;
+ opacity: 1;
+}
+
+.admin-nav-category-panel[data-starting-style],
+.admin-nav-category-panel[data-ending-style] {
+ height: 0;
+ opacity: 0;
+}
+
+.admin-nav-category-panel[hidden]:not([hidden="until-found"]) {
+ display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .admin-nav-category-panel {
+ transition: none;
+ opacity: 1;
+ }
+
+ .admin-nav-category-panel[data-starting-style],
+ .admin-nav-category-panel[data-ending-style] {
+ opacity: 1;
+ }
+
+ .admin-nav-category-chevron {
+ transition: none;
+ }
+}
+
+/* Link each child to its parent, stopping at the last branch. */
+.admin-nav-category-items .admin-nav-row-wrap {
+ position: relative;
+}
+
+.admin-nav-category-items .admin-nav-row-wrap::after {
+ content: "";
+ position: absolute;
+ pointer-events: none;
+ left: calc(var(--nav-outer-x) + var(--nav-row-px) + var(--nav-icon-box) / 2);
+ top: calc(-1 * var(--nav-nest-stack-gap));
+ bottom: 50%;
+ width: 0.875rem;
+ border-left: 1px solid var(--border-strong);
+ border-bottom: 1px solid var(--border-strong);
+ border-bottom-left-radius: 0.5rem;
+}
+
+.admin-nav-category-items .admin-nav-row-wrap:not(:last-child)::before {
+ content: "";
+ position: absolute;
+ left: calc(var(--nav-outer-x) + var(--nav-row-px) + var(--nav-icon-box) / 2);
+ top: 25%;
+ bottom: 0;
+ border-left: 1px solid var(--border-strong);
+}
+
+.admin-root .admin-nav-category-items .admin-nav-link:hover::before,
+.admin-root .admin-nav-category-items .admin-nav-link.admin-nav-link--active::before {
+ left: 1.875rem;
+}

@@ -1,0 +1,309 @@
+/**
+ * Search and filter chrome that a utility string cannot express: the
+ * header-search open/close animation, and the focus ring that has to beat
+ * the ui Input's own styles. Labels and the ⌘K chips live on the components.
+ */
+
+.admin-root .admin-search-field {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ height: var(--admin-control-height);
+ padding: 0 12px;
+ border-radius: 8px;
+ border: none !important;
+ background-color: var(--search-field-bg, var(--bg-base));
+ box-shadow: var(--admin-field-ring);
+}
+
+.admin-root .admin-header-search {
+  border-radius: var(--admin-control-radius);
+  border: none;
+  background-color: var(--bg-base);
+  box-shadow: var(--buttons-neutral);
+}
+
+.admin-root [data-sidebar="sidebar"] .admin-header-search {
+ background-color: var(--bg-base) !important;
+ border: none !important;
+ border-radius: 8px !important;
+ box-shadow: var(--admin-field-ring) !important;
+ transition:
+ background-color 0.15s ease,
+ box-shadow 0.15s ease;
+}
+
+.admin-root [data-sidebar="sidebar"] .admin-header-search:hover {
+ background-color: var(--bg-base) !important;
+ box-shadow: var(--admin-field-ring-hover) !important;
+}
+
+.admin-root .admin-search-field:hover,
+.admin-root .admin-header-search:not(.admin-header-search--site):hover {
+ background-color: var(--search-field-bg-active, var(--bg-base)) !important;
+ box-shadow: var(--admin-field-ring-hover) !important;
+}
+
+.admin-root .admin-search-field:focus-within,
+.admin-root .admin-header-search:focus-visible {
+ background-color: var(--search-field-bg, var(--bg-base)) !important;
+ box-shadow: var(--admin-field-ring-focus) !important;
+}
+
+/* Top band search — KPI card top band with same shell color; rounding matches admin-search-field */
+.admin-root .admin-site-header .admin-header-search.admin-header-search--site {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 8px;
+  background-color: var(--admin-shell-bg);
+}
+
+.admin-root .admin-site-header .admin-header-search.admin-header-search--site:hover,
+.admin-root .admin-site-header .admin-header-search.admin-header-search--site:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: var(--admin-shell-bg) !important;
+}
+
+
+/* Top band — fixed width; click opens results panel below only */
+.admin-root .admin-header-search-combo {
+  --admin-header-search-w: 24rem;
+  --admin-header-search-slot-w: min(100%, var(--admin-header-search-w));
+  position: relative;
+  z-index: 1;
+  width: var(--admin-header-search-slot-w);
+  max-width: 100%;
+  height: 2rem;
+  min-height: 2rem;
+  max-height: 2rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .admin-root .admin-header-search-combo {
+    --admin-header-search-slot-w: min(calc(100vw - 2rem), var(--admin-header-search-w));
+    width: var(--admin-header-search-slot-w);
+  }
+}
+
+.admin-root .admin-header-search-combo[data-open="true"] {
+  z-index: 300;
+}
+
+.admin-root .admin-header-search-combo__shell {
+  --admin-header-search-open-max: min(60vh, var(--admin-header-search-w));
+  --admin-header-search-panel-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  max-height: 2rem;
+  border-radius: 8px;
+  background-color: var(--admin-shell-bg);
+  box-shadow: none;
+  transition:
+    max-height 0.3s var(--admin-header-search-panel-ease),
+    box-shadow 0.22s ease;
+}
+
+.admin-root .admin-header-search-combo[data-open="true"] .admin-header-search-combo__shell {
+  z-index: 300;
+  max-height: var(--admin-header-search-open-max);
+  transition:
+    max-height 0.34s var(--admin-header-search-panel-ease),
+    box-shadow 0.24s ease 0.04s;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--nx-900) 8%, transparent),
+    0 4px 6px -2px rgb(0 0 0 / 0.06),
+    0 12px 28px -6px rgb(0 0 0 / 0.12),
+    0 24px 48px -12px rgb(0 0 0 / 0.08);
+}
+
+.admin-root.admin-search-popup .admin-search-popup__body {
+  background-color: var(--card-bg-inner);
+  border: 1px solid var(--admin-card-inset-edge);
+  border-radius: var(--card-inner-radius, 12px);
+  overflow: hidden;
+}
+
+.admin-root.admin-search-popup .admin-search-field,
+.admin-root.admin-search-popup .admin-search-field:hover,
+.admin-root.admin-search-popup .admin-search-field:focus-within {
+  border: none;
+  border-radius: 0;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  /* Match the result-row icon: list padding + option padding + slot centering. */
+  padding-left: calc(0.375rem + 0.625rem + (1.75rem - 1.0625rem) / 2);
+}
+
+.admin-root.admin-search-popup .admin-search-popup__option:hover,
+.admin-root.admin-search-popup .admin-search-popup__option.is-active {
+  background-color: var(--palette-neutral-100);
+}
+
+html[data-admin-theme="dark"] .admin-root.admin-search-popup .admin-search-popup__option:hover,
+html[data-admin-theme="dark"] .admin-root.admin-search-popup .admin-search-popup__option.is-active {
+  background-color: var(--palette-neutral-200);
+}
+
+.admin-root.admin-search-popup .admin-search-field input {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+}
+
+.admin-search-layer[data-open="true"] .admin-search-layer__backdrop {
+  animation: admin-search-fade-in 140ms ease;
+}
+
+.admin-search-layer[data-open="false"] .admin-search-layer__backdrop {
+  animation: admin-search-fade-out 120ms ease forwards;
+}
+
+.admin-search-layer[data-open="true"] .admin-search-popup {
+  animation: admin-search-popup-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-search-layer[data-open="false"] .admin-search-popup {
+  animation: admin-search-popup-out 110ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes admin-search-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@keyframes admin-search-popup-out {
+  45% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes admin-search-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes admin-search-fade-out {
+  to { opacity: 0; }
+}
+
+.admin-root .admin-sidebar-search {
+  border-radius: 0.5rem;
+  background-color: transparent;
+}
+
+.admin-root .admin-sidebar-search:hover {
+  background-color: var(
+    --admin-sidebar-nav-pill-hover,
+    color-mix(in srgb, var(--bg-component-hover) 96%, var(--palette-neutral-200))
+  );
+  color: var(--fg-base);
+}
+
+.admin-root .admin-sidebar-search.admin-header-search-combo {
+  --admin-header-search-w: 100%;
+  width: 100%;
+  height: 2rem;
+}
+
+.admin-root [data-sidebar="sidebar"] .admin-sidebar-search .admin-header-search-combo__shell,
+.admin-root [data-sidebar="sidebar"] .admin-sidebar-search .admin-header-search,
+.admin-root [data-sidebar="sidebar"] .admin-sidebar-search .admin-header-search:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.admin-root .admin-header-search-combo__row.admin-header-search--site {
+  height: 2rem;
+  min-height: 2rem;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.admin-root .admin-header-search-combo:not([data-open="true"]) .admin-header-search-combo__row:hover {
+  background-color: transparent !important;
+}
+
+.admin-root .admin-header-search-combo__results {
+  max-height: calc(var(--admin-header-search-open-max) - 2rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.admin-root .admin-header-search-combo[data-open="true"] .admin-header-search-combo__results {
+  pointer-events: auto;
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.admin-root .admin-header-search-combo__results .admin-modal-body--compact {
+  padding-top: 0.25rem;
+}
+
+.admin-root .admin-header-search-combo:not([data-open="true"]) .admin-header-search-combo__row input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.admin-root .admin-header-search-combo__row input::placeholder {
+  opacity: 0.7;
+}
+
+.admin-root .admin-header-search-combo__results a[role="option"]:hover {
+  background-color: color-mix(in srgb, var(--admin-shell-bg) 78%, var(--nx-300)) !important;
+  box-shadow: none;
+}
+
+.admin-root .admin-header-search-combo__results a[role="option"][aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--admin-shell-bg) 78%, var(--nx-300));
+  box-shadow: none;
+}
+
+.admin-root .admin-shell-header.admin-site-header {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-root .admin-header-search-combo__shell,
+  .admin-root .admin-header-search-combo__results {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+.admin-root .admin-modal-header.admin-card-title:has(.admin-search-field) {
+ align-items: stretch;
+}
+
+/* Filter collapsibles (Status) slide open and shut instead of snapping. The
+ panel reports its own height, so the motion tracks the content exactly. */
+.admin-root .admin-filter-collapsible-panel {
+ height: var(--collapsible-panel-height);
+ overflow: hidden;
+ transition: height 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.admin-root .admin-filter-collapsible-panel[data-starting-style],
+.admin-root .admin-filter-collapsible-panel[data-ending-style] {
+ height: 0;
+}

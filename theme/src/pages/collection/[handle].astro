@@ -1,0 +1,31 @@
+---
+import Base from "@/layouts/Base.astro"
+import Listing from "@/components/listing/Listing.astro"
+import { getCollection } from "@/lib/api"
+import { applyListing, optionsIn, PAGE_SIZE, readListingQuery } from "@/lib/listing"
+
+const handle = Astro.params.handle ?? ""
+const query = readListingQuery(Astro.url.searchParams)
+const collection = await getCollection(handle).catch(() => undefined)
+if (collection === undefined) return new Response("Collection temporarily unavailable.", { status: 503 })
+if (!collection) return new Response(null, { status: 404 })
+
+const filtered = applyListing(collection.products, query)
+const start = (query.page - 1) * PAGE_SIZE
+---
+
+<Base title={collection.title ?? "Collection"}>
+  <Listing
+    crumbs={[{ label: "Home", href: "/" }, { label: collection.title ?? "Collection" }]}
+    title={collection.title ?? "Collection"}
+    products={filtered.slice(start, start + PAGE_SIZE)}
+    total={filtered.length}
+    page={query.page}
+ colors={optionsIn(collection.products, "color")}
+ activeColors={query.colors}
+ sizes={optionsIn(collection.products, "size")}
+ activeSizes={query.sizes}
+    activePrice={query.price}
+    activeSort={query.sort}
+  />
+</Base>

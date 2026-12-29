@@ -1,0 +1,64 @@
+/** The store mark in the sidebar. One store per deployment, so there is no menu. */
+
+ /* Sidebar small icon/avatar — outer white frame, inner field. The inner
+ size stays even, so the leftover pixel of the frame splits to both sides
+ instead of landing on the right and shifting the picture off center. */
+.admin-root .admin-sidebar-avatar-frame {
+ --admin-sidebar-avatar-size-outer: 1.4375rem;
+ --admin-sidebar-avatar-size-inner: 1.125rem;
+ --admin-sidebar-avatar-radius-outer: var(--admin-control-radius, 6px);
+ --admin-sidebar-avatar-radius-inner: calc(var(--admin-sidebar-avatar-radius-outer) - 2px);
+ width: var(--admin-sidebar-avatar-size-outer);
+ height: var(--admin-sidebar-avatar-size-outer);
+ flex-shrink: 0;
+ border-radius: var(--admin-sidebar-avatar-radius-outer);
+ box-shadow: var(--borders-base, var(--buttons-neutral));
+ background-color: var(--bg-base);
+}
+
+.admin-root .admin-sidebar-avatar-frame__inner {
+ width: var(--admin-sidebar-avatar-size-inner);
+ height: var(--admin-sidebar-avatar-size-inner);
+ flex-shrink: 0;
+ background-color: var(--bg-component);
+}
+
+.admin-root .admin-sidebar-avatar-frame__inner,
+.admin-root .admin-sidebar-avatar-frame__img,
+.admin-root .admin-sidebar-avatar-frame [data-slot="avatar"] {
+ border-radius: var(--admin-sidebar-avatar-radius-inner);
+}
+
+.admin-root .admin-sidebar-avatar-frame__img,
+.admin-root .admin-sidebar-avatar-frame [data-slot="avatar-image"],
+.admin-root .admin-sidebar-avatar-frame [data-slot="avatar-fallback"] {
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+
+.admin-root .admin-sidebar-avatar-frame [data-slot="avatar"] {
+ width: 100%;
+ height: 100%;
+}
+
+.admin-root .admin-sidebar-avatar-frame--plain {
+ border-radius: 999px;
+ box-shadow: none;
+ background-color: transparent;
+}
+
+.admin-root .admin-sidebar-avatar-frame--plain .admin-sidebar-avatar-frame__inner {
+ width: 100%;
+ height: 100%;
+ background-color: transparent;
+}
+
+.admin-root .admin-sidebar-avatar-frame--plain .admin-sidebar-avatar-frame__inner,
+.admin-root .admin-sidebar-avatar-frame--plain .admin-sidebar-avatar-frame__img,
+.admin-root .admin-sidebar-avatar-frame--plain [data-slot="avatar"],
+.admin-root .admin-sidebar-avatar-frame--plain [data-slot="avatar-image"],
+.admin-root .admin-sidebar-avatar-frame--plain [data-slot="avatar-fallback"] {
+ border-radius: 999px;
+}

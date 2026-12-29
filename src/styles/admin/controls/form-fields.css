@@ -1,0 +1,85 @@
+/**
+ * Field chrome for the bare <input> and the textarea.
+ *
+ * <Input> and <SelectTrigger> carry this look themselves now, so neither is
+ * listed here. The bare controls have no classes of their own, which is why
+ * these rules still set it. The open select menu renders in a portal, so
+ * portals.css owns it.
+ */
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="search"]):not([data-sidebar-search]):not([data-workspace-search]):not([data-admin-search-input]):not([data-sheet-value]):not([data-slot="input"]),
+.admin-root textarea {
+ border-radius: 8px;
+ border: none !important;
+ background-color: var(--admin-field-bg, var(--bg-base));
+ color: var(--fg-base);
+ box-shadow: var(--admin-field-ring);
+ outline: none;
+ transition:
+ background-color 0.15s ease,
+ box-shadow 0.15s ease !important;
+ caret-color: var(--fg-base);
+}
+
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="search"]):not([data-sidebar-search]):not([data-workspace-search]):not([data-admin-search-input]):not([data-sheet-value]):not([data-slot="input"]):not([aria-hidden="true"]) {
+ height: 32px !important;
+ padding: 6px 8px !important;
+ font-size: var(--text-body-regular);
+ line-height: 1.5;
+}
+
+.admin-root input:not([data-slot="input"])::placeholder,
+.admin-root textarea::placeholder {
+ color: color-mix(in srgb, var(--fg-muted) 62%, transparent) !important;
+}
+
+/* Hover keeps the resting ring. :not(:focus) matters: the hover selector is
+ * more specific than :focus, so without it a hovered field would lose its ring. */
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="search"]):not([data-sidebar-search]):not([data-workspace-search]):not([data-admin-search-input]):not([data-sheet-value]):not([data-slot="input"]):hover:not(:focus):not(:disabled),
+.admin-root textarea:hover:not(:focus):not(:disabled) {
+ background-color: var(--admin-field-bg-hover, var(--bg-base)) !important;
+ box-shadow: var(--admin-field-ring-hover) !important;
+}
+
+/* Date / time / number — browser default blue disable outline */
+.admin-root input[type="date"],
+.admin-root input[type="datetime-local"],
+.admin-root input[type="time"],
+.admin-root input[type="number"] {
+  -webkit-appearance: none;
+  appearance: none;
+  color-scheme: light dark;
+}
+
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([data-slot="input"]):disabled,
+.admin-root textarea:disabled {
+ background-color: var(--bg-disabled) !important;
+ color: var(--fg-disabled) !important;
+ cursor: not-allowed !important;
+}
+
+/* TEXTAREA — shared chrome above; only what differs from the input. */
+.admin-root textarea {
+ padding: 6px 8px !important;
+ font-size: var(--text-body-regular) !important;
+ line-height: 1.5 !important;
+ height: auto;
+ min-height: 5rem;
+ max-height: none;
+ resize: vertical !important;
+}
+
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="search"]):not([data-sidebar-search]):not([data-workspace-search]):not([data-admin-search-input]):not([data-sheet-value]):not([data-slot="input"]):focus,
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="search"]):not([data-sidebar-search]):not([data-workspace-search]):not([data-admin-search-input]):not([data-sheet-value]):not([data-slot="input"]):focus-visible,
+.admin-root textarea:focus,
+.admin-root textarea:focus-visible {
+  border: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+ --ring: var(--nx-900);
+ box-shadow: var(--admin-field-ring-focus) !important;
+ background-color: var(--admin-field-bg, var(--bg-base)) !important;
+ outline: none !important;
+}
+
+/* The open menu is portaled to <body>, outside .admin-root, so a rule scoped
+ * here can never reach it. Its chrome lives in portals.css. */

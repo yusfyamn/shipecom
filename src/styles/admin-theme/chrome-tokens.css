@@ -1,0 +1,35 @@
+/**
+ * Portal / input chrome — palette’ten; portal CSS uses this
+ */
+:root,
+.admin-root {
+ /* Segmented control. On :root, not .admin-root, because the user menu is
+ portaled onto <body> and the theme switch inside it must read these too.
+ Both follow the palette, so the dark theme flips them on its own. */
+ --admin-seg-track: color-mix(in srgb, var(--palette-neutral-100) 72%, var(--palette-neutral-200));
+ /* The shell's color, so a step switcher reads as a tray instead of
+ disappearing into the white panel it sits on. */
+ --admin-seg-tray-bg: var(--palette-shell-bg);
+ --admin-seg-ink: var(--palette-neutral-900);
+ --admin-seg-text-muted: var(--palette-neutral-500);
+ --admin-seg-count-bg: color-mix(in srgb, var(--palette-neutral-100) 70%, var(--palette-neutral-0));
+ --admin-seg-focus-ring: color-mix(in srgb, var(--palette-neutral-900) 22%, transparent);
+ --admin-seg-edge:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.9) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+  --palette-popover-bg: var(--palette-neutral-0);
+  --palette-popover-fg: var(--palette-neutral-900);
+  --palette-popover-hover: var(--palette-neutral-100);
+ --palette-popover-ring: color-mix(in srgb, var(--palette-neutral-950) 6%, transparent);
+ /* A flyout reads as a hairline edge plus a soft drop. Both layers stay
+ black: the numbered neutral stops reverse in the dark theme, so a shadow
+ built from one of them would turn white. The dark theme restates this. */
+ --palette-flyout-shadow:
+ 0 0 0 1px var(--palette-popover-ring),
+ 0 4px 12px rgba(0, 0, 0, 0.1),
+ 0 12px 32px rgba(0, 0, 0, 0.12);
+
+ --palette-hover-chrome: var(--palette-neutral-100);
+}
+

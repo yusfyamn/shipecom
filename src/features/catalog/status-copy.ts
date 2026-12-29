@@ -1,0 +1,21 @@
+/** Shared labels for catalog, review, and abandoned cart status badges. */
+export const statusCopy = {
+  published: "Published",
+  draft: "Draft",
+  archived: "Archived",
+  active: "Active",
+  inactive: "Inactive",
+  pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
+  scheduled: "Scheduled",
+  expired: "Expired",
+  disabled: "Disabled",
+  registered: "Registered",
+  guest: "Guest",
+  anonymous: "Anonymous",
+  awaiting: "Awaiting",
+  sent: "Sent",
+  code: "Code",
+  automatic: "Automatic",
+} as const

@@ -1,0 +1,263 @@
+/**
+ * List toolbar — only the chrome utilities cannot express.
+ *
+ * Row layout, the 32px size, padding, type and the icon-only square live on
+ * the components. What stays needs the layered edge shadows, the hover and
+ * pressed state matrix, and the gradient sheen, none of which a utility
+ * string can carry:
+ * - the resting tab: white face, neutral edge
+ * - the toolbar tab: the same white face, since it sits on the white panel and the edge is what separates it
+ * - the selected tab: the same gray as the hover, held so it reads as on
+ */
+
+/* Toolbar actions sit in one row, and a tab group must not add its own box. */
+.admin-root .admin-list-toolbar-actions .admin-tabs {
+ display: contents;
+}
+
+.admin-root .admin-list-toolbar-actions .admin-tab,
+.admin-root .admin-list-toolbar-actions .admin-btn-primary,
+.admin-root .admin-list-toolbar-actions .admin-btn-primary--sm,
+.admin-root .admin-list-toolbar-actions .admin-btn-outline,
+.admin-root .admin-list-toolbar-actions .admin-btn-outline--sm,
+.admin-root .admin-list-toolbar-actions [data-slot="button"],
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger,
+.admin-root .admin-dashboard .admin-tab,
+.admin-root .admin-dashboard button.admin-date-range-trigger {
+ box-sizing: border-box;
+ height: 32px;
+ min-height: 32px;
+ max-height: 32px;
+ flex-shrink: 0;
+}
+
+/* ── Resting tab — white face, neutral edge ── */
+.admin-root .admin-tab,
+.admin-root button.admin-date-range-trigger {
+ border: none;
+ border-radius: var(--button-primary-radius-sm);
+ cursor: pointer;
+ color: var(--fg-base);
+ background-color: var(--button-neutral-bg, var(--palette-neutral-0));
+ box-shadow: var(--buttons-neutral);
+ transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.admin-root .admin-tab:hover:not(:disabled):not(.admin-tab--active),
+.admin-root button.admin-date-range-trigger:hover:not(:disabled) {
+ color: var(--fg-base) !important;
+ background-color: var(--button-tab-hover) !important;
+ box-shadow: var(--buttons-neutral-hover) !important;
+}
+
+/* Inside a form card the tab shares the card's color in the dark theme, so it
+ sinks into it. The card button's face sits two stops above the card, and the
+ dark theme is the only one that sets it. In the light theme the card is white
+ and so is the button, so the shared 8% edge vanishes. The line the toolbar
+ buttons use on the gray box holds it. */
+.admin-root .admin-card .admin-tab {
+ background-color: var(--button-in-card-bg, var(--palette-neutral-0));
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.14);
+}
+
+html[data-admin-theme="dark"] .admin-root .admin-card .admin-tab {
+ box-shadow: var(--buttons-neutral);
+}
+
+.admin-root .admin-card .admin-tab:hover:not(:disabled):not(.admin-tab--active) {
+ background-color: var(--button-in-card-hover, var(--button-tab-hover)) !important;
+}
+
+.admin-root .admin-tab:disabled,
+.admin-root button.admin-date-range-trigger:disabled {
+ opacity: 0.45 !important;
+ cursor: not-allowed !important;
+ pointer-events: none !important;
+}
+
+/* ── Selected tab — the hover gray, held. Dark text, the neutral edge stays. ── */
+.admin-root .admin-tab--active,
+.admin-root button.admin-date-range-trigger.admin-tab--active {
+ color: var(--fg-base) !important;
+ background-color: var(--button-tab-hover) !important;
+ background-image: none !important;
+ border-color: transparent !important;
+ box-shadow: var(--buttons-tab) !important;
+}
+
+.admin-root .admin-tab--active:hover:not(:disabled),
+.admin-root button.admin-date-range-trigger.admin-tab--active:hover:not(:disabled),
+.admin-root .admin-tab--active:active:not(:disabled),
+.admin-root button.admin-date-range-trigger.admin-tab--active:active:not(:disabled) {
+ color: var(--fg-base) !important;
+ background-color: var(--button-tab-hover) !important;
+ background-image: none !important;
+ box-shadow: var(--buttons-tab-hover) !important;
+}
+
+.admin-root .admin-tab--active svg,
+.admin-root button.admin-date-range-trigger.admin-tab--active svg,
+.admin-root button.admin-date-range-trigger.admin-tab--active > span {
+ color: var(--fg-base) !important;
+}
+
+/* ── Toolbar face — white. These sit on the white panel, so a gray fill is the
+ * loud part; the neutral edge is what separates the button from the panel. ── */
+.admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active),
+.admin-root .admin-list-toolbar-row .admin-tab--icon-only:not(.admin-tab--active),
+.admin-root .admin-dashboard .admin-tab--list-toolbar:not(.admin-tab--active),
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger:not(.admin-tab--active),
+.admin-root .admin-dashboard button.admin-date-range-trigger:not(.admin-tab--active),
+.admin-root .admin-list-toolbar-row .admin-list-toolbar-actions [data-slot="button"][data-variant="secondary"]:not(.admin-btn-primary) {
+ position: relative;
+ isolation: isolate;
+ overflow: hidden;
+ border: none !important;
+ background-color: var(--button-neutral-bg, var(--palette-neutral-0));
+ background-image: none;
+ /* These sit on the gray content box, not on a white card, so the shared
+ neutral edge disappears into it. One step darker and they read as buttons.
+ The dark theme's rim is a hair of light, and a solid white line on top of
+ it reads as a stripe, so it keeps its own edge. */
+ box-shadow: var(--buttons-neutral);
+ --tw-shadow: 0 0 #0000;
+ --tw-ring-shadow: 0 0 #0000;
+ --tw-ring-offset-shadow: 0 0 #0000;
+ transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+/* The sheen sits above the face and below the label. */
+.admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active)::after,
+.admin-root .admin-list-toolbar-row .admin-tab--icon-only:not(.admin-tab--active)::after,
+.admin-root .admin-dashboard .admin-tab--list-toolbar:not(.admin-tab--active)::after,
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger:not(.admin-tab--active)::after,
+.admin-root .admin-dashboard button.admin-date-range-trigger:not(.admin-tab--active)::after {
+ content: "" !important;
+ display: block !important;
+ position: absolute;
+ inset: 0;
+ z-index: 0;
+ pointer-events: none;
+ border-radius: inherit;
+ opacity: 0;
+ background: linear-gradient(
+ 180deg,
+ rgba(255, 255, 255, 0.58) 0%,
+ rgba(255, 255, 255, 0.16) 44%,
+ transparent 72%
+ );
+}
+
+.admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active) > *,
+.admin-root .admin-list-toolbar-row .admin-tab--icon-only:not(.admin-tab--active) > *,
+.admin-root .admin-dashboard .admin-tab--list-toolbar:not(.admin-tab--active) > *,
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger:not(.admin-tab--active) > *,
+.admin-root .admin-dashboard button.admin-date-range-trigger:not(.admin-tab--active) > * {
+ position: relative;
+ z-index: 1;
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active),
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row .admin-tab--icon-only:not(.admin-tab--active),
+html:not([data-admin-theme="dark"]) .admin-root .admin-dashboard .admin-tab--list-toolbar:not(.admin-tab--active),
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row button.admin-date-range-trigger:not(.admin-tab--active),
+html:not([data-admin-theme="dark"]) .admin-root .admin-dashboard button.admin-date-range-trigger:not(.admin-tab--active),
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row .admin-list-toolbar-actions [data-slot="button"][data-variant="secondary"]:not(.admin-btn-primary) {
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.14);
+}
+
+.admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active):hover:not(:disabled),
+.admin-root .admin-list-toolbar-row .admin-tab--icon-only:not(.admin-tab--active):hover:not(:disabled),
+.admin-root .admin-dashboard .admin-tab--list-toolbar:not(.admin-tab--active):hover:not(:disabled),
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger:not(.admin-tab--active):hover:not(:disabled),
+.admin-root .admin-dashboard button.admin-date-range-trigger:not(.admin-tab--active):hover:not(:disabled),
+.admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active)[data-popup-open]:not(:disabled),
+.admin-root .admin-list-toolbar-row .admin-tab--list-toolbar:not(.admin-tab--active)[data-open]:not(:disabled),
+.admin-root .admin-list-toolbar-row .admin-list-toolbar-actions [data-slot="button"][data-variant="secondary"]:not(.admin-btn-primary):hover:not(:disabled) {
+ background-color: var(--button-tab-hover) !important;
+ background-image: none !important;
+ box-shadow: var(--buttons-tab-hover) !important;
+}
+
+/* Pressed stays on the hover gray. A darker step read as a black flash. */
+.admin-root .admin-list-toolbar-row .admin-tab:not(.admin-tab--active):active:not(:disabled),
+.admin-root .admin-dashboard .admin-tab:not(.admin-tab--active):active:not(:disabled),
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger:not(.admin-tab--active):active:not(:disabled),
+.admin-root .admin-dashboard button.admin-date-range-trigger:not(.admin-tab--active):active:not(:disabled) {
+ background-color: var(--button-tab-pressed) !important;
+ background-image: none !important;
+ box-shadow: var(--buttons-tab-hover) !important;
+}
+
+/* Same corner as the outline buttons at this height. */
+/* The shared toolbar rule paints this the panel color. One stop lighter, so
+ the field reads apart from it the way the buttons do. */
+.admin-root .admin-list-toolbar-row .admin-search-field {
+ background-color: var(--search-field-bg, var(--bg-base));
+}
+
+/* The field's edge, the same two layers an input wears: the line and a short
+ drop under it. It sits on the gray box, so the line is a step past the
+ input's or it sinks into the page. Dark keeps its own rim. */
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row .admin-search-field {
+ box-shadow:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.08),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row .admin-search-field:hover {
+ box-shadow:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.12),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* The stronger resting line above lands later in the cascade than the focus
+ ring, so it painted over the black frame. The same line, with the focus
+ ring on top of it. */
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-toolbar-row .admin-search-field:focus-within {
+ box-shadow:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.08),
+ 0 0 0 3px color-mix(in srgb, var(--nx-900) 8%, transparent),
+ 0 0 0 1px color-mix(in srgb, var(--nx-900) 55%, transparent) !important;
+}
+
+/* The list search sits on the content box, already a stop lighter than it.
+ The field ring is built for an input inside a card: a line, a white rim,
+ and a 1.5px spread. Stacked here it reads as a thick frame. A hairline
+ and a short drop is enough. */
+html[data-admin-theme="dark"] .admin-root .admin-list-toolbar-row .admin-search-field {
+ box-shadow:
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.04) inset,
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.07),
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-admin-theme="dark"] .admin-root .admin-list-toolbar-row .admin-search-field:hover {
+ box-shadow:
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.06) inset,
+ 0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-admin-theme="dark"] .admin-root .admin-list-toolbar-row .admin-search-field:focus-within {
+ box-shadow:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.35),
+ 0 0 0 3px color-mix(in srgb, var(--palette-neutral-950) 8%, transparent),
+ 0 0 0 1px color-mix(in srgb, var(--palette-neutral-950) 40%, transparent) !important;
+}
+
+.admin-root .admin-list-toolbar-row .admin-search-field,
+.admin-root .admin-list-toolbar-row .admin-tab,
+.admin-root .admin-list-toolbar-row button.admin-date-range-trigger,
+.admin-root .admin-dashboard .admin-tab,
+.admin-root .admin-dashboard button.admin-date-range-trigger,
+.admin-root .admin-list-toolbar-row button {
+ border-radius: var(--button-primary-radius-sm);
+}
+

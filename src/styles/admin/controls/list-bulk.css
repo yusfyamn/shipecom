@@ -1,0 +1,89 @@
+/**
+ * Bulk bar controls.
+ *
+ * The bar wants 30px buttons with a hairline edge, a step off the shared
+ * button, so it restyles the slot by selector. The bar's own layout and the
+ * row "…" trigger live on the components.
+ */
+
+/* The size lives on the sm variant. The face used to be a gray mix with a
+ flat border, which sat apart from every other button in the panel. Same
+ white face and the same edge the toolbar buttons wear. */
+.admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="outline"]:not(.admin-btn-outline--danger),
+.admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="secondary"] {
+ border: none;
+ background-color: var(--button-neutral-bg, var(--palette-neutral-0));
+ box-shadow: var(--buttons-neutral);
+}
+
+.admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="outline"]:not(.admin-btn-outline--danger):hover:not(:disabled),
+.admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="secondary"]:hover:not(:disabled) {
+ border-color: transparent !important;
+ background-color: var(--button-on-panel-hover, var(--palette-neutral-100)) !important;
+ box-shadow: var(--buttons-neutral-hover) !important;
+}
+
+.admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="outline"]:not(.admin-btn-outline--danger):active:not(:disabled),
+.admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="secondary"]:active:not(:disabled) {
+ border-color: transparent !important;
+ background-color: var(--button-tab-pressed) !important;
+}
+
+/* The card is white, so the shared 8% line disappears. The same step the
+ toolbar buttons take on the gray box. Dark keeps its own rim. */
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="outline"]:not(.admin-btn-outline--danger),
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="secondary"] {
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.14);
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="outline"]:not(.admin-btn-outline--danger):hover:not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-list-bulk-actions [data-slot="button"][data-variant="secondary"]:hover:not(:disabled) {
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.06),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.18) !important;
+}
+
+.admin-root .admin-list-bulk-actions [data-slot="dropdown-menu-trigger"] {
+ width: auto !important;
+ min-width: 0 !important;
+ max-width: min(100%, 18rem) !important;
+ height: 30px !important;
+ min-height: 30px !important;
+ max-height: 30px !important;
+ padding: 0 8px !important;
+ font-size: var(--text-body-2-medium) !important;
+ line-height: var(--text-body-2-medium--line-height) !important;
+ border-radius: 6px !important;
+ border: 1px solid color-mix(in srgb, var(--border-base) 88%, var(--card-border)) !important;
+ background-color: color-mix(in srgb, var(--button-tab) 62%, var(--card-bg-inner)) !important;
+ box-shadow: none !important;
+}
+
+.admin-root .admin-list-bulk-actions [data-slot="dropdown-menu-trigger"]:hover:not(:disabled) {
+ border-color: var(--border-strong) !important;
+ background-color: color-mix(in srgb, var(--button-tab-hover) 72%, var(--card-bg-inner)) !important;
+}
+
+.admin-root .admin-list-bulk-actions .admin-btn-primary--sm,
+.admin-root .admin-list-bulk-actions .admin-btn-outline--sm:not(.admin-btn-outline--icon),
+.admin-root .admin-list-bulk-actions button.admin-btn-primary,
+.admin-root .admin-list-bulk-actions button.admin-btn-outline:not(.admin-btn-outline--danger):not(.admin-btn-outline--icon) {
+ width: auto !important;
+ min-width: 0 !important;
+ flex-shrink: 0;
+}
+
+.admin-root .admin-list-bulk-actions [data-slot="button"]:not(.admin-btn-outline--icon):not(.admin-tab--icon-only) {
+ width: auto;
+ min-width: 0;
+}
+
+.admin-root .admin-list-bulk-actions [data-slot="input"]:not([type="search"]) {
+ width: 4.75rem !important;
+ min-width: 0 !important;
+ flex-shrink: 0;
+}

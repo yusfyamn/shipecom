@@ -1,0 +1,401 @@
+/**
+ * Button chrome — the rules Tailwind utilities cannot express honestly.
+ *
+ * The variant, size, and state live on the component: `button.tsx` sets
+ * `data-admin-button` and `buttonVariants` carries the flat parts (size,
+ * color, radius). What stays here is what a utility string would only fake:
+ *
+ * - Multi-layer `box-shadow` edges (`--buttons-*` tokens are 3–5 layers).
+ * - The `:hover:not(:disabled)` / `:active` / `:focus-visible` / `:disabled`
+ *   state matrix. Keyboard focus must not flash on click, so the ring is
+ *   `:focus-visible` only.
+ * - `::before` / `::after` overlays on the primary fill.
+ *
+ * Selectors key off `data-admin-button`, which only `<Button>` sets, plus
+ * the `admin-btn-*` classes. Those classes are the same contract for plain
+ * `<button>` / `<a>` elements, which cannot carry the data attribute; the
+ * class names are the single source in `adminSurface` (`surface-classes.ts`).
+ *
+ * Two scopes: `.admin-root` (the panel) and `[data-admin-auth="1"]` (the
+ * login page, which has no `.admin-root`).
+ */
+
+/* ── Primary — charcoal fill, inset top sheen ─────────────────────────── */
+
+.admin-root [data-admin-button="primary"],
+.admin-root .admin-btn-primary,
+[data-admin-auth="1"] [data-admin-button="primary"],
+[data-admin-auth="1"] .admin-btn-primary {
+ position: relative;
+ isolation: isolate;
+ overflow: hidden;
+ background-color: transparent;
+ background-image: var(--gradient-button-primary-default);
+ box-shadow: var(--buttons-primary);
+ /* The fill needs contrasting text: white on the charcoal button, dark on the
+ light button the dark theme uses. A utility cannot say it — --color-white
+ is not a theme token, so `text-white` never generates. */
+ color: var(--contrast-fg-primary);
+}
+
+/* Keep children above the sheen overlays. */
+.admin-root [data-admin-button="primary"] > *,
+.admin-root .admin-btn-primary > * {
+ position: relative;
+ z-index: 1;
+}
+
+.admin-root [data-admin-button="primary"]::before,
+.admin-root .admin-btn-primary::before,
+[data-admin-auth="1"] [data-admin-button="primary"]::before,
+[data-admin-auth="1"] .admin-btn-primary::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ z-index: -1;
+ pointer-events: none;
+ border-radius: inherit;
+ background-image: var(--gradient-button-primary-hover);
+ opacity: 0;
+ transition: opacity 150ms ease;
+}
+
+/* Soft top sheen. Currently never shown (opacity stays 0) — kept because
+ removing the overlay changes the stacking context the fill relies on. */
+.admin-root [data-admin-button="primary"]::after,
+.admin-root .admin-btn-primary::after,
+[data-admin-auth="1"] [data-admin-button="primary"]::after,
+[data-admin-auth="1"] .admin-btn-primary::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ z-index: 0;
+ pointer-events: none;
+ border-radius: inherit;
+ opacity: 0;
+ transition: opacity 150ms ease;
+ background: linear-gradient(
+ 180deg,
+ rgba(255, 255, 255, 0.42) 0%,
+ rgba(255, 255, 255, 0.14) 42%,
+ transparent 68%
+ );
+}
+
+.admin-root [data-admin-button="primary"]:hover:not(:disabled),
+.admin-root .admin-btn-primary:hover:not(:disabled) {
+ background-image: var(--gradient-button-primary-hover);
+ box-shadow: var(--buttons-primary-hover);
+}
+
+.admin-root [data-admin-button="primary"]:active:not(:disabled),
+.admin-root .admin-btn-primary:active:not(:disabled),
+[data-admin-auth="1"] [data-admin-button="primary"]:active:not(:disabled),
+[data-admin-auth="1"] .admin-btn-primary:active:not(:disabled) {
+ background-image: var(--gradient-button-primary-active);
+ box-shadow: var(--buttons-primary-active);
+ transform: scale(0.98);
+}
+
+/* Keyboard focus only. :focus would fire on click and flash the ring. */
+.admin-root [data-admin-button="primary"]:focus-visible,
+.admin-root .admin-btn-primary:focus-visible,
+[data-admin-auth="1"] [data-admin-button="primary"]:focus-visible,
+[data-admin-auth="1"] .admin-btn-primary:focus-visible {
+ outline: none;
+ --tw-ring-shadow: 0 0 #0000;
+ box-shadow: var(--buttons-primary-focus);
+}
+
+.admin-root [data-admin-button="primary"]:disabled,
+.admin-root .admin-btn-primary:disabled,
+[data-admin-auth="1"] [data-admin-button="primary"]:disabled,
+[data-admin-auth="1"] .admin-btn-primary:disabled {
+ background-color: var(--bg-component) !important;
+ background-image: var(--gradient-button-primary-disabled);
+ color: var(--fg-subtle) !important;
+ box-shadow: none;
+ cursor: not-allowed;
+ pointer-events: none;
+ transform: none;
+ opacity: 1;
+}
+
+.admin-root [data-admin-button="primary"]:disabled::before,
+.admin-root [data-admin-button="primary"]:disabled::after,
+.admin-root .admin-btn-primary:disabled::before,
+.admin-root .admin-btn-primary:disabled::after,
+[data-admin-auth="1"] [data-admin-button="primary"]:disabled::before,
+[data-admin-auth="1"] [data-admin-button="primary"]:disabled::after,
+[data-admin-auth="1"] .admin-btn-primary:disabled::before,
+[data-admin-auth="1"] .admin-btn-primary:disabled::after {
+ opacity: 0 !important;
+ visibility: hidden;
+}
+
+/* Registration just succeeded — green instead of charcoal. */
+.admin-root [data-admin-button="primary"].admin-btn-primary--success,
+.admin-root .admin-btn-primary--success {
+ background-color: var(--palette-success-500) !important;
+ background-image: none;
+ border-color: var(--palette-success-600);
+ box-shadow: none;
+}
+
+.admin-root [data-admin-button="primary"].admin-btn-primary--success:hover:not(:disabled),
+.admin-root .admin-btn-primary--success:hover:not(:disabled) {
+ background-color: var(--palette-success-600) !important;
+ background-image: none;
+ box-shadow: none;
+}
+
+/* ── Neutral — outline, secondary, and the compact card actions ──────── */
+
+.admin-root [data-admin-button="neutral"],
+.admin-root .admin-btn-outline:not(.admin-btn-outline--danger),
+.admin-root .admin-btn-secondary {
+  /* White, not the gray page ground. The hairline and soft drop are what
+     separate the button from a white card; gray made it disappear into it. */
+ background-color: var(--button-neutral-bg, var(--palette-neutral-0));
+ box-shadow: var(--buttons-neutral);
+}
+
+.admin-root [data-admin-button="neutral"]:hover:not(:disabled),
+.admin-root .admin-btn-outline:not(.admin-btn-outline--danger):hover:not(:disabled),
+.admin-root .admin-btn-secondary:hover:not(:disabled) {
+ background-color: var(--button-tab-hover);
+ box-shadow: var(--buttons-neutral-hover);
+}
+
+/* On a white surface the darker hover reads as a gray block. Use the same
+ light gray the list toolbar tabs use, and only there — buttons inside the
+ gray cards keep the darker step, which is what separates them. */
+.admin-root .admin-inset-panel [data-admin-button="neutral"]:hover:not(:disabled),
+.admin-root .admin-inset-panel .admin-btn-outline:not(.admin-btn-outline--danger):hover:not(:disabled),
+.admin-root .admin-inset-panel .admin-btn-secondary:hover:not(:disabled),
+.admin-root .admin-site-header [data-admin-button="neutral"]:hover:not(:disabled) {
+ /* The list toolbar's hover. The dark theme sets it, because
+ --palette-neutral-100 is the panel itself there and a button on it would
+ not move. */
+ background-color: var(--button-on-panel-hover, var(--palette-neutral-100));
+}
+
+.admin-root .admin-inset-panel .admin-card [data-admin-button="neutral"]:hover:not(:disabled),
+.admin-root .admin-inset-panel .admin-card .admin-btn-outline:not(.admin-btn-outline--danger):hover:not(:disabled),
+.admin-root .admin-inset-panel .admin-card .admin-btn-secondary:hover:not(:disabled) {
+ background-color: var(--button-in-card-hover, var(--button-tab-hover));
+}
+
+/* The dark theme only. A card button shares the card's color there, so it
+ needs its own face, a stop above the card. */
+.admin-root .admin-inset-panel .admin-card [data-admin-button="neutral"],
+.admin-root .admin-inset-panel .admin-card .admin-btn-outline:not(.admin-btn-outline--danger),
+.admin-root .admin-inset-panel .admin-card .admin-btn-secondary {
+ background-color: var(--button-in-card-bg, var(--button-neutral-bg, var(--palette-neutral-0)));
+}
+
+/* Eight percent black holds on a white card and disappears on the gray page.
+ The toolbar buttons already take this step. The same line, for the outline
+ buttons that sit on the page itself. Cards keep the lighter edge, and the
+ dark theme keeps its own rim. */
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel [data-admin-button="neutral"],
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-btn-outline:not(.admin-btn-outline--danger),
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-btn-secondary {
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.14);
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel [data-admin-button="neutral"]:hover:not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-btn-outline:not(.admin-btn-outline--danger):hover:not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-btn-secondary:hover:not(:disabled) {
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.06),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.18);
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-card [data-admin-button="neutral"],
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-card .admin-btn-outline:not(.admin-btn-outline--danger),
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-card .admin-btn-secondary {
+ box-shadow: var(--buttons-neutral);
+}
+
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-card [data-admin-button="neutral"]:hover:not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-card .admin-btn-outline:not(.admin-btn-outline--danger):hover:not(:disabled),
+html:not([data-admin-theme="dark"]) .admin-root .admin-inset-panel .admin-card .admin-btn-secondary:hover:not(:disabled) {
+ box-shadow: var(--buttons-neutral-hover);
+}
+
+.admin-root [data-admin-button="neutral"]:active:not(:disabled),
+.admin-root .admin-btn-outline:not(.admin-btn-outline--danger):active:not(:disabled),
+.admin-root .admin-btn-secondary:active:not(:disabled) {
+ background-color: var(--button-tab-pressed);
+ box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.14);
+}
+
+.admin-root [data-admin-button="neutral"]:focus-visible,
+.admin-root .admin-btn-outline:not(.admin-btn-outline--danger):focus-visible,
+.admin-root .admin-btn-secondary:focus-visible {
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.9) inset,
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.1),
+ 0px 0px 0px 2px rgba(255, 255, 255, 1),
+ 0px 0px 0px 4px rgba(161, 161, 170, 0.35);
+}
+
+/* ── Danger — same shape as neutral, tinted rose ─────────────────────── */
+
+.admin-root [data-admin-button="danger"],
+.admin-root .admin-btn-outline.admin-btn-outline--danger,
+.admin-root .admin-btn-outline--danger {
+ /* A step lighter than --tag-red-bg, which the status chips share. The dark
+ theme restates all three, so the white mix below never reaches it. */
+ background-color: var(--admin-danger-bg, color-mix(in srgb, var(--tag-red-bg) 55%, white));
+ color: var(--admin-danger-text, color-mix(in srgb, var(--tag-red-text) 80%, var(--tag-red-border)));
+ box-shadow: var(--admin-danger-shadow, 0px 1px 0px 0px var(--admin-danger-sheen, rgba(255, 255, 255, 0.7)) inset, 0px 1px 1px 0px rgba(190, 18, 60, 0.06), 0px 0px 0px 1px var(--admin-danger-edge, color-mix(in srgb, var(--tag-red-border) 45%, white)));
+}
+
+.admin-root [data-admin-button="danger"]:hover:not(:disabled),
+.admin-root .admin-btn-outline.admin-btn-outline--danger:hover:not(:disabled),
+.admin-root .admin-btn-outline--danger:hover:not(:disabled) {
+ background-color: var(--admin-danger-bg-hover, var(--tag-red-bg));
+ color: var(--admin-danger-text, var(--tag-red-text));
+ box-shadow:
+ 0px 1px 0px 0px var(--admin-danger-sheen, rgba(255, 255, 255, 0.7)) inset,
+ 0px 1px 2px 0px rgba(190, 18, 60, 0.1),
+ 0px 0px 0px 1px var(--admin-danger-edge, var(--tag-red-border));
+}
+
+/* ── Ghost ────────────────────────────────────────────────────────────── */
+
+.admin-root [data-admin-button="ghost"] {
+ background-color: transparent;
+ box-shadow: none;
+}
+
+.admin-root [data-admin-button="ghost"]:hover:not(:disabled) {
+ background-color: var(--button-transparent-hover);
+}
+
+/* ── Warning — confirm dialog only ────────────────────────────────────── */
+
+.admin-root [data-admin-button="warning"] {
+ background-color: var(--color-amber-500, rgb(245 158 11));
+ background-image: none;
+ color: rgba(255, 255, 255, 1);
+ box-shadow: var(--buttons-danger);
+}
+
+.admin-root [data-admin-button="warning"]:hover:not(:disabled) {
+ background-color: var(--color-amber-600, rgb(217 119 6));
+ background-image: none;
+}
+
+/* ── Disabled, every variant except primary (handled above) ──────────── */
+
+.admin-root [data-admin-button]:disabled,
+.admin-root .admin-btn-outline:disabled,
+.admin-root .admin-btn-secondary:disabled {
+ background-color: var(--bg-disabled);
+ background-image: none;
+ color: var(--fg-disabled);
+ box-shadow: var(--buttons-neutral);
+ cursor: not-allowed;
+ pointer-events: none;
+}
+
+.admin-root [data-admin-button="primary"]:disabled,
+.admin-root .admin-btn-primary:disabled {
+ background-image: var(--gradient-button-primary-disabled);
+ box-shadow: none;
+}
+
+/* ── Plain <button> / <a> anatomy ─────────────────────────────────────── */
+/* <Button> gets this from buttonVariants. Elements that only wear the
+ admin-btn-* class (see adminSurface) need it spelled out, including the
+ size modifiers, which buttonVariants expresses as data-size. */
+
+.admin-root .admin-btn-primary,
+.admin-root .admin-btn-outline,
+.admin-root .admin-btn-secondary,
+[data-admin-auth="1"] .admin-btn-primary {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ height: 36px;
+ padding: 0 14px;
+ border: none;
+ border-radius: var(--button-primary-radius);
+ font-size: var(--text-body-2-medium);
+ font-weight: 500;
+ line-height: var(--text-body-2-medium--line-height);
+ color: var(--fg-base);
+ outline: none;
+ cursor: pointer;
+ white-space: nowrap;
+ transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-root .admin-btn-primary,
+[data-admin-auth="1"] .admin-btn-primary {
+ color: var(--contrast-fg-primary);
+}
+
+.admin-root .admin-btn-primary--sm,
+.admin-root .admin-btn-outline--sm,
+.admin-root .admin-btn-secondary--sm {
+ height: 32px;
+ min-height: 32px;
+ max-height: 32px;
+ padding: 0 12px;
+ /* Same size as the default button. The smaller size only changes height
+ and padding, not the type, so labels read the same across the panel. */
+ font-size: var(--text-body-2-medium);
+ line-height: var(--text-body-2-medium--line-height);
+ border-radius: var(--button-primary-radius-sm);
+}
+
+.admin-root .admin-btn-outline--icon {
+ width: 36px;
+ min-width: 36px;
+ height: 36px;
+ padding: 0;
+ border-radius: var(--button-primary-radius-sm);
+}
+
+/* ── Context tweaks ───────────────────────────────────────────────────── */
+
+/* Product form step buttons — same tone as the form cards. */
+.admin-root .admin-form-step-btn[data-admin-button="neutral"] {
+ background-color: var(--palette-neutral-50);
+}
+
+.admin-root .admin-form-step-btn[data-admin-button="neutral"]:hover:not(:disabled) {
+ background-color: var(--palette-neutral-100);
+}
+
+/* Header store link — same size as the old switcher, ghost face. */
+.admin-root .admin-header-store-btn[data-admin-button="ghost"] {
+ height: 28px;
+ min-height: 28px;
+ max-height: 28px;
+ padding: 0 10px;
+ gap: 4px;
+ border-radius: 8px;
+}
+
+/* Sheet footer primary stretches to the full row. */
+html:has(.admin-root) .admin-sheet-float-footer .admin-btn-primary {
+ min-height: 40px;
+ height: 40px;
+ width: 100%;
+}
+
+/* Ghost buttons inside the panel pick up the panel hover, not the ui Button's
+ * accent. Lived in table-controls.css, which it has nothing to do with. */
+.admin-root [data-slot="sidebar-inset"] [data-slot="button"][data-variant="ghost"]:hover:not(:disabled) {
+ background-color: var(--admin-hover-bg) !important;
+}

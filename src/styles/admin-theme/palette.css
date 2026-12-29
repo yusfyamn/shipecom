@@ -1,0 +1,51 @@
+/**
+ * Admin panel — raw color palette (customization entry point)
+ *
+ * Customize only --palette-* values in this file.
+ * Do not edit component CSS for colors. See: docs/THEMING.md
+ */
+
+:root,
+.admin-root {
+ /* —— Neutral gray. Tailwind's zinc, the same cool family as the dark theme,
+ so switching themes does not shift the hue. —— */
+ --palette-neutral-0: #ffffff;
+ --palette-neutral-50: #fafafa;
+ --palette-neutral-100: #f4f4f5;
+ --palette-neutral-200: #e4e4e7;
+ --palette-neutral-300: #d4d4d8;
+ --palette-neutral-400: #a1a1aa;
+ --palette-neutral-500: #71717a;
+ --palette-neutral-600: #52525b;
+ --palette-neutral-700: #3f3f46;
+ --palette-neutral-800: #27272a;
+ --palette-neutral-900: #18181b;
+ --palette-neutral-950: #09090b;
+
+ /* —— Shell (sidebar + canvas background). One stop under the page, the step
+ Medusa's light theme takes, so the canvas sits close to the panel. —— */
+ --palette-shell-bg: var(--palette-neutral-100);
+ /* The content box sits one stop under the white cards, so a table and a
+ button come forward instead of sitting on the same white as the page. */
+ --palette-inset-bg: var(--palette-neutral-50);
+
+  /* —— Brand accent (links, focus, blue primary CTA — auth etc.) —— */
+  --palette-brand-400: #3392ff;
+  --palette-brand-500: #3080ff;
+  --palette-brand-600: #1f6ef0;
+  --palette-brand-700: #1a62d9;
+
+ /* —— Admin primary button. A soft charcoal, not black, so it stays the
+ loudest button without reading as a solid slab. —— */
+ --palette-button-primary: #0a0a0a;
+ --palette-button-primary-hover: #18181b;
+ --palette-button-primary-active: #000000;
+
+ /* —— Avatar fallback color —— */
+  --palette-avatar-fallback: #e3000b;
+
+ /* —— Status (optional fine tuning) —— */
+ --palette-danger-border: #be123c;
+ --palette-success-500: #16a34a;
+ --palette-success-600: #15803d;
+}

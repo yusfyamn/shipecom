@@ -1,0 +1,35 @@
+---
+import Base from "@/layouts/Base.astro"
+import Listing from "@/components/listing/Listing.astro"
+import { listAllProducts, listCategories } from "@/lib/api"
+import { applyListing, optionsIn, PAGE_SIZE, readListingQuery } from "@/lib/listing"
+
+const query = readListingQuery(Astro.url.searchParams)
+const [products, categories] = await Promise.all([listAllProducts().catch(() => null), listCategories()])
+if (!products || !categories) return new Response("Store temporarily unavailable. Please try again.", { status: 503 })
+const all = products
+const filtered = applyListing(all, query)
+const start = (query.page - 1) * PAGE_SIZE
+const roots = (categories?.categories ?? []).filter((category) => !category.parent_category_id)
+---
+
+<Base title="All products">
+  <Listing
+    crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
+    title="All products"
+    intro="Everything currently in the shop."
+    pills={[
+      { label: "All", href: "/shop", active: true },
+      ...roots.map((category) => ({ label: category.name, href: `/shop/${category.handle}`, active: false })),
+    ]}
+    products={filtered.slice(start, start + PAGE_SIZE)}
+    total={filtered.length}
+    page={query.page}
+ colors={optionsIn(all, "color")}
+ activeColors={query.colors}
+ sizes={optionsIn(all, "size")}
+ activeSizes={query.sizes}
+    activePrice={query.price}
+    activeSort={query.sort}
+  />
+</Base>

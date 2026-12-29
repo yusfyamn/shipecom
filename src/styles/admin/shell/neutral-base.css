@@ -1,0 +1,189 @@
+/**
+ * Design tokens for the panel, scoped to .admin-root.
+ *
+ * The login page has no .admin-root, so [data-admin-auth="1"] repeats just
+ * the primary button tokens.
+ */
+
+/* Login surface — same tokens as panel primary button (button tokens only so glass form is not overridden) */
+[data-admin-auth="1"] {
+ --button-inverted: var(--color-accent-500, #3080ff);
+ --button-primary-radius: 8px;
+ --bg-disabled: rgba(244, 244, 245, 1);
+ --fg-disabled: var(--palette-neutral-400);
+ --buttons-neutral:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.12),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.08);
+}
+
+/* Gray scale + brand: admin-theme/palette.css (+ compat.css) */
+
+.admin-root {
+ /* Arka planlar — background/full · secondary · tertiary */
+ --bg-base: var(--palette-neutral-0);
+ --bg-subtle: var(--palette-neutral-100);
+ --bg-component: var(--palette-neutral-200);
+ --bg-field: var(--palette-neutral-100);
+ /* Hover / pressed: admin-theme/surfaces.css */
+
+ /* Borders — border/button + error */
+ --border-base: var(--palette-neutral-200);
+ --border-strong: var(--palette-neutral-300);
+ --border-interactive: var(--palette-brand-500);
+
+ /* Text — text/primary · secondary · tertiary · disabled */
+ --fg-base: var(--palette-neutral-900);
+ --fg-subtle: var(--palette-neutral-600);
+ --fg-muted: var(--palette-neutral-500);
+ --fg-disabled: var(--palette-neutral-400);
+
+ /* Contrast */
+ --contrast-fg-primary: rgba(255, 255, 255, 0.88);
+
+ /* Brand + primary button: admin-theme/palette.css */
+ --gradient-button-primary-default: linear-gradient(
+ 180deg,
+ var(--admin-button-primary) 0%,
+ var(--admin-button-primary) 100%
+ );
+ --gradient-button-primary-hover: linear-gradient(
+ 180deg,
+ var(--admin-button-primary-hover) 0%,
+ var(--admin-button-primary-hover) 100%
+ );
+ --gradient-button-primary-active: linear-gradient(
+ 180deg,
+ var(--admin-button-primary-active) 0%,
+ var(--admin-button-primary-active) 100%
+ );
+ --button-inverted: var(--admin-button-primary);
+ /* Shared anatomy with the neutral buttons: one top sheen, one soft drop,
+ one hairline edge. The edge sits close to the charcoal fill so it reads
+ as the button's own edge rather than a second outline. */
+ --buttons-primary:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.3) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.22),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5);
+ --buttons-primary-hover:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.38) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.28),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.55);
+ --buttons-primary-active:
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.6);
+ --buttons-primary-focus:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.32) inset,
+ 0px -1px 0px 0px rgba(0, 0, 0, 0.25) inset,
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.5),
+ 0px 0px 0px 2px rgba(255, 255, 255, 1),
+ 0px 0px 0px 4px rgba(0, 0, 0, 0.35);
+ --button-primary-radius: 8px;
+ --button-primary-radius-sm: 7px;
+ /* Tag + tab/danger button: admin-theme/tags-buttons.css */
+ --button-tab: var(--palette-neutral-100);
+ /* White, so a field reads as its own surface on the gray canvas and inside
+ a gray card. The dark theme sets its own face. */
+ --admin-field-bg: var(--palette-neutral-0);
+ --admin-field-bg-hover: var(--palette-neutral-50);
+ /* One stop under the old hover, so it lifts toward the white panel instead
+ of sinking into it. Pressed keeps the darker step. */
+ --button-tab-hover: var(--palette-neutral-100);
+ --button-tab-pressed: var(--palette-neutral-300);
+
+ /* Elevation / Shadows — DevTools verify in DevTools */
+ --elevation-card-rest:
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.05),
+ 0px 1px 2px -1px rgba(0, 0, 0, 0.08),
+ 0px 2px 4px 0px rgba(0, 0, 0, 0.04);
+ --elevation-flyout:
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.08),
+ 0px 4px 8px 0px rgba(0, 0, 0, 0.08),
+ 0px 8px 16px 0px rgba(0, 0, 0, 0.08);
+ --elevation-modal:
+ 0px 0px 0px 1px rgba(255, 255, 255, 1) inset,
+ 0px 0px 0px 1.5px rgba(228, 228, 231, 0.6) inset,
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.08),
+ 0px 8px 16px 0px rgba(0, 0, 0, 0.08),
+ 0px 16px 32px 0px rgba(0, 0, 0, 0.08);
+ --borders-focus:
+ 0px 0px 0px 1px rgba(255, 255, 255, 1),
+ 0px 0px 0px 3px color-mix(in srgb, var(--color-accent-500) 35%, transparent);
+ /* A light button only needs three things: a hair of light on the top edge,
+ a one-pixel drop, and one line. The dark theme's rim runs around every
+ side because that rim is light. Here it would be shade, and shade on all
+ four sides stacks into a second border. */
+ --buttons-neutral:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.04),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.08);
+ --buttons-neutral-hover:
+ 0px 1px 0px 0px rgba(255, 255, 255, 1) inset,
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.06),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.1);
+ /* The line, and a short drop under it. The drop is what turns a flat
+ outline into an edge, the same two layers the dark field wears. */
+ --admin-field-ring:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.12),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.08);
+ --admin-field-ring-focus:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.9) inset,
+ 0 0 0 3px color-mix(in srgb, var(--nx-900) 8%, transparent),
+ 0 0 0 1px color-mix(in srgb, var(--nx-900) 55%, transparent);
+ --admin-field-ring-hover:
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.16),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.12);
+ --buttons-neutral-focus:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.9) inset,
+ 0px 1px 1px 0px rgba(0, 0, 0, 0.05),
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.1),
+ 0px 0px 0px 2px rgba(255, 255, 255, 1),
+ 0px 0px 0px 4px rgba(161, 161, 170, 0.35);
+
+ /* shadcn token map */
+ --background: var(--bg-subtle);
+ --foreground: var(--fg-base);
+ --card: var(--bg-base);
+ --card-foreground: var(--fg-base);
+ --popover: var(--bg-base);
+ --popover-foreground: var(--fg-base);
+ --primary: var(--button-inverted);
+ --primary-foreground: var(--contrast-fg-primary);
+ --secondary: var(--bg-subtle);
+ --secondary-foreground: var(--fg-base);
+ --muted: var(--bg-subtle);
+ --muted-foreground: var(--fg-muted);
+ --accent: var(--bg-base-hover);
+ --accent-foreground: var(--fg-base);
+ --destructive: var(--button-danger);
+ --destructive-foreground: rgba(255, 255, 255, 1);
+ --border: var(--border-base);
+ --input: var(--border-strong);
+ --ring: var(--border-interactive);
+
+ /* Tailwind v4 --color-* aliases */
+ --color-background: var(--bg-subtle);
+ --color-foreground: var(--fg-base);
+ --color-card: var(--bg-base);
+ --color-card-foreground: var(--fg-base);
+ --color-primary: var(--button-inverted);
+ --color-primary-foreground: var(--contrast-fg-primary);
+ --color-secondary: var(--bg-subtle);
+ --color-muted: var(--bg-subtle);
+ --color-muted-foreground: var(--fg-muted);
+ --color-border: var(--border-base);
+ --color-input: var(--border-strong);
+ --color-ring: var(--border-interactive);
+
+ /* Sidebar */
+ --sidebar: var(--admin-shell-bg);
+ --sidebar-foreground: var(--fg-base);
+ --sidebar-primary: var(--button-inverted);
+ --sidebar-primary-foreground: var(--contrast-fg-primary);
+ --sidebar-accent: var(--bg-base-hover);
+ --sidebar-accent-foreground: var(--fg-base);
+ --admin-chrome-separator: var(--border-base);
+ --sidebar-border: var(--admin-chrome-separator);
+ --sidebar-ring: var(--border-interactive);
+
+ background-color: var(--bg-subtle);
+ color: var(--fg-base);
+}

@@ -1,0 +1,33 @@
+/**
+ * Surface / hover — palette’ten derived (repeated rgba blocks in one place)
+ */
+.admin-root {
+  color-scheme: light;
+
+ --bg-base-hover: color-mix(in srgb, var(--palette-neutral-200) 85%, var(--palette-neutral-100));
+ --bg-subtle-hover: color-mix(in srgb, var(--palette-neutral-200) 75%, var(--palette-neutral-100));
+ --bg-component-hover: var(--bg-subtle-hover);
+ --bg-disabled: color-mix(in srgb, var(--palette-neutral-100) 92%, var(--palette-neutral-200));
+ --bg-switch-off: color-mix(in srgb, var(--palette-neutral-200) 90%, var(--palette-neutral-300));
+
+ --button-neutral-hover: var(--bg-base-hover);
+
+ /* Card chrome (component CSS do not use hex) */
+ --admin-card-chrome-shell: var(--palette-neutral-100);
+ /* A real line. Nine percent of the ink vanished once the card and the page
+ sat a stop apart, and a drop shadow would only stack a second edge on it. */
+ --admin-card-inset-edge: var(--palette-neutral-200);
+
+ /* List / orders (no raw hex in component CSS) */
+  --admin-list-row-hover-bg: var(--palette-neutral-50);
+  --admin-filter-choice-selected: color-mix(in srgb, var(--palette-neutral-100) 68%, var(--palette-neutral-200));
+  --admin-filter-choice-selected-highlight: color-mix(
+    in srgb,
+    var(--palette-neutral-100) 52%,
+    var(--palette-neutral-200)
+ );
+
+ /* Table row separator (card tokens reference this). A stop stronger than the
+ near-invisible mix, so a row reads apart from the next one. */
+ --admin-table-row-divider: color-mix(in srgb, var(--palette-neutral-200) 70%, var(--palette-neutral-100));
+}

@@ -1,0 +1,62 @@
+/**
+ * Select menu and tooltip. Both render in a portal on <body>, outside
+ * .admin-root, so every rule here is html:has(.admin-root). The dropdown menu
+ * is dropdown-menus.css.
+ */
+html:has(.admin-root) [data-slot="select-content"] {
+  z-index: 300;
+  border-radius: 8px;
+  background-color: var(--palette-popover-bg);
+  border: none !important;
+ box-shadow: var(--palette-flyout-shadow) !important;
+  padding: 4px;
+  color: var(--palette-popover-fg);
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+html:has(.admin-root) [data-slot="select-content"] [data-slot="select-item"] {
+  font-size: var(--text-body-regular, 0.875rem);
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  border-radius: 6px;
+  padding: 6px 28px 6px 8px;
+  color: var(--palette-popover-fg);
+  cursor: pointer;
+}
+
+html:has(.admin-root) [data-slot="select-content"] [data-slot="select-item"][data-highlighted],
+html:has(.admin-root) [data-slot="select-content"] [data-slot="select-item"]:hover {
+  background-color: var(--palette-popover-hover) !important;
+  color: var(--palette-popover-fg) !important;
+}
+
+html:has(.admin-root) {
+  --popover: var(--palette-popover-bg);
+  --popover-foreground: var(--palette-popover-fg);
+  --background: var(--palette-neutral-50);
+  --foreground: var(--palette-popover-fg);
+  --border: var(--palette-neutral-200);
+  --accent: var(--palette-popover-hover);
+  --accent-foreground: var(--palette-popover-fg);
+}
+
+/* Tooltips (portal — same language as select / filter flyouts) */
+html:has(.admin-root) [data-slot="tooltip-content"] {
+  z-index: 400 !important;
+  background-color: var(--palette-popover-bg) !important;
+  color: var(--palette-popover-fg) !important;
+  border: none !important;
+ box-shadow: var(--palette-flyout-shadow) !important;
+  font-size: var(--text-caption-1-medium) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+html:has(.admin-root) [data-slot="tooltip-arrow"] {
+  display: none !important;
+}
+

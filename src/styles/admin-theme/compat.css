@@ -1,0 +1,25 @@
+/**
+ * Short aliases for the palette. Component CSS reads these names
+ * (--nx-*, --admin-shell-bg, --admin-button-primary*) instead of the raw
+ * palette variables, so a palette change lands in one place.
+ */
+.admin-root {
+ --nx-100: var(--palette-neutral-100);
+  --nx-200: var(--palette-neutral-200);
+ --nx-300: var(--palette-neutral-300);
+ --nx-500: var(--palette-neutral-500);
+  --nx-600: var(--palette-neutral-600);
+ --nx-700: var(--palette-neutral-700);
+ --nx-900: var(--palette-neutral-900);
+
+  --admin-shell-bg: var(--palette-shell-bg);
+
+  --color-accent-400: var(--palette-brand-400);
+  --color-accent-500: var(--palette-brand-500);
+  --color-accent-600: var(--palette-brand-600);
+  --color-accent-700: var(--palette-brand-700);
+
+ --admin-button-primary: var(--palette-button-primary);
+ --admin-button-primary-hover: var(--palette-button-primary-hover);
+ --admin-button-primary-active: var(--palette-button-primary-active);
+}

@@ -1,0 +1,143 @@
+/**
+ * Badge chrome that utilities cannot express, plus the non-badge chips
+ * that historically lived next to it.
+ *
+ * Flat badge colors (neutral / outline / destructive) are variants on
+ * `badge.tsx`. What stays here:
+ *
+ * - Status pills. Their fill is `color-mix(...)` against the status token,
+ *   keyed by `data-order-status` or the tone utility class, and the pill
+ *   frame resets whatever variant the badge carries.
+ * - The fulfillment, category, and cart-kind modifiers, which override the
+ *   pill per context.
+ * - Customer auth chips (`admin-customer-auth-badge`) — plain spans, not
+ *   badges. They move with the customers list (Track B).
+ */
+
+/* ── Status pill ──────────────────────────────────────────────────────── */
+
+.admin-root [data-slot="badge"].admin-status-badge:not([class*="rounded-md"]) {
+ display: inline-flex;
+ align-items: center;
+ height: 28px;
+ padding: 4px 12px;
+ border-radius: 9999px;
+ /* Arbitrary size: text-caption-2-medium never generates a utility here. */
+ font-size: 0.6875rem;
+ font-weight: 500;
+ line-height: var(--text-caption-2-medium--line-height);
+ gap: 6px;
+}
+
+/* The tone classes carry the fill. These only map an order status onto one,
+ so a pill keyed by data-order-status lands on the same palette. The edge is
+ a share of the status color over the fill, so it reads as a hairline of the
+ pill's own color instead of a second, darker outline. The share is higher in
+ the light theme: the pastel fills swallow a thin edge, while the dark tints
+ keep one visible at a quarter. The border shorthand has to carry the mix
+ itself: a later border-color loses to it. */
+.admin-root {
+ --status-pill-edge-share: 45%;
+}
+
+html[data-admin-theme="dark"] .admin-root {
+ --status-pill-edge-share: 25%;
+}
+/* The same hairline for the pills that carry a tone class instead of
+ data-order-status — payment and catalog badges. The attribute selector ties
+ the tone utility's border class and wins by source order. */
+.admin-root [data-slot="badge"].admin-status-badge[class*="border-status-"] {
+ border-color: color-mix(in srgb, var(--status-pill-edge, currentcolor) var(--status-pill-edge-share), var(--status-pill-fill, transparent));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="processing"] {
+ background-color: var(--color-status-cyan-background);
+ color: var(--color-status-cyan-text);
+ border: 1px solid color-mix(in srgb, var(--color-status-cyan-border) var(--status-pill-edge-share), var(--color-status-cyan-background));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="delivered"],
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="completed"] {
+ background-color: var(--color-status-lime-background);
+ color: var(--color-status-lime-text);
+ border: 1px solid color-mix(in srgb, var(--color-status-lime-border) var(--status-pill-edge-share), var(--color-status-lime-background));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="pending"] {
+ background-color: var(--color-status-yellow-background);
+ color: var(--color-status-yellow-text);
+ border: 1px solid color-mix(in srgb, var(--color-status-yellow-border) var(--status-pill-edge-share), var(--color-status-yellow-background));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="cancelled"] {
+ background-color: var(--color-status-rose-background);
+ color: var(--color-status-rose-text);
+ border: 1px solid color-mix(in srgb, var(--color-status-rose-border) var(--status-pill-edge-share), var(--color-status-rose-background));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="refunded"] {
+ background-color: var(--color-status-orange-background);
+ color: var(--color-status-orange-text);
+ border: 1px solid color-mix(in srgb, var(--color-status-orange-border) var(--status-pill-edge-share), var(--color-status-orange-background));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge[data-order-status="shipped"] {
+ background-color: var(--color-status-purple-background);
+ color: var(--color-status-purple-text);
+ border: 1px solid color-mix(in srgb, var(--color-status-purple-border) var(--status-pill-edge-share), var(--color-status-purple-background));
+}
+
+.admin-root [data-slot="badge"].admin-status-badge svg {
+ width: 14px;
+ height: 14px;
+}
+
+/* Dashboard / compact list. */
+.admin-root [data-slot="badge"].admin-status-badge.admin-status-badge--sm {
+ height: auto;
+ min-height: 18px;
+ padding: 2px 8px;
+ font-size: var(--text-caption-2-medium);
+ line-height: var(--text-caption-2-medium--line-height);
+ gap: 0;
+}
+
+/* Product list — category name, flat light gray pill. */
+.admin-root [data-slot="badge"].admin-status-badge.admin-category-badge {
+ background-color: var(--palette-neutral-100);
+ color: var(--fg-subtle);
+ border: none;
+ box-shadow: none;
+}
+
+/* The row is the card color, and in the dark theme that stop is the one
+ the pill takes, so it vanishes into the row. One stop lighter. */
+html[data-admin-theme="dark"] .admin-root [data-slot="badge"].admin-status-badge.admin-category-badge {
+ background-color: var(--palette-neutral-200);
+ color: var(--fg-base);
+}
+
+/* ── Customer auth chips — not badges; move with the customers list ──── */
+
+.admin-root .admin-customer-auth-badge {
+ display: inline-flex;
+ flex-shrink: 0;
+ align-items: center;
+ gap: 0.25rem;
+ border-radius: 9999px;
+ border: 1px solid transparent;
+ padding: 2px 7px;
+ font-size: 0.6875rem;
+ font-weight: 500;
+ line-height: 1.25;
+ letter-spacing: 0.01em;
+ white-space: nowrap;
+}
+
+/* Same palette as the status badges: guest reads as pending, registered as
+ the neutral chip. */
+.admin-root .admin-customer-auth-badge--guest {
+ border-color: var(--color-status-yellow-border);
+ background-color: var(--color-status-yellow-background);
+ color: var(--color-status-yellow-text);
+}

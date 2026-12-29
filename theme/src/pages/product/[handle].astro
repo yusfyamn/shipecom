@@ -1,0 +1,139 @@
+---
+import Base from "@/layouts/Base.astro"
+import ProductCard from "@/components/ProductCard.astro"
+import { Icon } from "@/components/Icon"
+import { Accordion } from "@/islands/shop/Accordion"
+import { Gallery } from "@/islands/shop/Gallery"
+import { GoesWith } from "@/islands/shop/GoesWith"
+import { ProductBuy } from "@/islands/shop/ProductBuy"
+import { ProductReviews } from "@/islands/shop/ProductReviews"
+import { getProduct, getSettings, listProducts } from "@/lib/api"
+import { resolveStore } from "@/lib/settings"
+import { siteContainer } from "@/lib/layout"
+import { priceDecimal } from "@/lib/money"
+
+const { handle } = Astro.params
+const product = handle ? await getProduct(handle).catch(() => undefined) : null
+
+if (product === undefined) return new Response("Product temporarily unavailable.", { status: 503 })
+if (!product) return new Response(null, { status: 404 })
+
+const store = resolveStore(await getSettings())
+const category = product.categories[0] ?? null
+const images = [...new Set([product.thumbnail, ...product.images.map((image) => image.url)].filter(Boolean))] as string[]
+
+const sameCategory = category
+ ? ((await listProducts({ category: category.handle, limit: 8 }).catch(() => null))?.items ?? []).filter(
+ (item) => item.id !== product.id,
+ )
+ : []
+// Same category first, then fill up to four with the rest of the catalog.
+const fill = sameCategory.length < 4
+ ? ((await listProducts({ limit: 12 }).catch(() => null))?.items ?? []).filter(
+ (item) => item.id !== product.id && !sameCategory.some((entry) => entry.id === item.id),
+ )
+ : []
+const related = [...sameCategory, ...fill].slice(0, 4)
+
+const crumbs = [
+ { label: "Home", href: "/" },
+ { label: "Shop", href: "/shop" },
+ ...(category ? [{ label: category.name, href: `/shop/${category.handle}` }] : []),
+ { label: product.title },
+]
+
+const trust = [
+ { icon: "truck" as const, label: store.policies.shippingShort },
+ { icon: "returns" as const, label: store.policies.returnsShort },
+ { icon: "shield" as const, label: store.policies.paymentShort },
+]
+
+const firstPrice = product.variants[0]?.prices[0]?.amount ?? null
+const jsonLd = {
+ "@context": "https://schema.org",
+ "@type": "Product",
+ name: product.seoTitle || product.title,
+ description: product.seoDescription || product.shortDescription || product.description || undefined,
+ image: images,
+ offers: {
+ "@type": "Offer",
+ priceCurrency: store.currency,
+ ...(firstPrice !== null ? { price: priceDecimal(firstPrice) } : {}),
+ availability: product.variants.some((variant) => (variant.inventory_quantity ?? 0) > 0)
+ ? "https://schema.org/InStock"
+ : "https://schema.org/OutOfStock",
+ },
+}
+---
+
+<Base title={product.seoTitle || product.title} description={product.seoDescription || product.shortDescription || undefined} image={product.thumbnail ?? undefined}>
+ <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+ <article class={`${siteContainer} pb-16 pt-6`}>
+ <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-[13px] text-[#a3a3a3]" aria-label="Breadcrumb">
+ {crumbs.map((crumb, index) => (
+ <>
+ {index > 0 && <span class="text-[#d4d4d4]">/</span>}
+ {"href" in crumb ? (
+ <a href={crumb.href} class="transition-colors hover:text-[#0a0a0a]">{crumb.label}</a>
+ ) : (
+ <span class="text-[#111]">{crumb.label}</span>
+ )}
+ </>
+ ))}
+ </nav>
+
+ <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+ <Gallery client:load images={images} title={product.title} />
+
+ <div class="lg:sticky lg:top-24 lg:self-start">
+ {category && (
+ <a href={`/shop/${category.handle}`} class="text-[11px] font-medium uppercase tracking-wide text-[#a3a3a3] transition-colors hover:text-[#0a0a0a]">
+ {category.name}
+ </a>
+ )}
+ <h1 class="mt-1.5 font-display text-[1.7rem] font-medium leading-tight tracking-tight sm:text-[1.9rem]">{product.title}</h1>
+ {product.shortDescription && <p class="mt-3 text-[15px] leading-relaxed text-[#404040]">{product.shortDescription}</p>}
+
+ <ProductBuy client:load product={product} />
+
+ <div class="mt-5 grid grid-cols-3 gap-2">
+ {trust.map((item) => (
+ <div class="flex flex-col items-center gap-1.5 rounded-xl bg-[#fafafa] px-2 py-3 text-center">
+ <Icon name={item.icon} className="h-[18px] w-[18px] text-[#737373]" stroke={1.5} />
+ <p class="text-[11px] font-medium leading-tight text-[#525252]">{item.label}</p>
+ </div>
+ ))}
+ </div>
+
+ <Accordion
+ client:load
+ items={[
+ {
+ title: "Shipping & returns",
+ body: [store.policies.shippingDetail, store.policies.returnsDetail],
+ },
+ {
+ title: "Details",
+ body: [product.description ?? product.shortDescription ?? "A short run, made to be worn across seasons."],
+ },
+ ]}
+ />
+
+ <GoesWith client:load products={product.related ?? []} />
+ </div>
+ </div>
+
+ <ProductReviews client:load productId={product.id} />
+ </article>
+
+ {related.length > 0 && (
+ <section class={siteContainer}>
+ <div class="border-t border-[#f0f0f0] py-14">
+ <h2 class="mb-8 text-center font-display text-2xl font-medium tracking-tight">You may also like</h2>
+ <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4">
+ {related.map((item) => <ProductCard product={item} />)}
+ </div>
+ </div>
+ </section>
+ )}
+</Base>

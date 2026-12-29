@@ -1,0 +1,33 @@
+---
+import Base from "@/layouts/Base.astro"
+import ProductCard from "@/components/ProductCard.astro"
+import { listProducts } from "@/lib/api"
+import { siteContainer } from "@/lib/layout"
+
+const term = Astro.url.searchParams.get("q")?.trim() ?? ""
+const page = term ? await listProducts({ search: term, limit: 24 }).catch(() => null) : null
+if (term && !page) return new Response("Search temporarily unavailable.", { status: 503 })
+---
+
+<Base title="Search">
+  <section class={`${siteContainer} py-12`}>
+    <form class="flex max-w-md gap-2">
+      <input
+        type="search"
+        name="q"
+        value={term}
+        placeholder="Search products"
+        class="w-full rounded-full border border-line px-4 py-2.5 text-sm outline-none focus:border-ink"
+      />
+      <button class="rounded-full bg-ink px-5 text-sm font-semibold text-white">Search</button>
+    </form>
+    {term && (
+      <div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4">
+        {(page?.items ?? []).map((product) => <ProductCard product={product} />)}
+      </div>
+    )}
+    {term && (page?.items.length ?? 0) === 0 && (
+      <p class="mt-10 text-sm text-mute">Nothing matches “{term}”.</p>
+    )}
+  </section>
+</Base>

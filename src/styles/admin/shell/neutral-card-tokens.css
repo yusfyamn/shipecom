@@ -1,0 +1,54 @@
+/** Card/table CSS variables on .admin-root. */
+/* ══════════════════════════════════════
+ DESIGN TOKEN — Card system
+ Change in one place → updates all pages.
+
+ Structure:
+ .admin-card → outer gray chrome + border
+ .admin-card-title → header (gray header area)
+ .admin-card-inner → inset white box (no ring)
+ .admin-card-body → inner padding
+══════════════════════════════════════ */
+
+.admin-root {
+ /* One step under the content box (16px) and one step over a field (8px), so a
+ card reads as the surface between the page and what sits inside it. */
+ --card-radius: 12px;
+ --card-inner-radius: 12px;
+ /* A step sharper than the content box, which rounds at 16px. The card keeps
+ its own corner instead of borrowing the box's, and the inner radius follows
+ a step under it. */
+ --card-corner: 8px;
+ --card-bg-outer: var(--palette-neutral-0);
+ --card-bg-inner: var(--palette-neutral-0);
+ --card-border: rgba(0, 0, 0, 0.08);
+ --card-shell-border-color: color-mix(in srgb, var(--border-base) 68%, transparent);
+ --card-shell-border: 1px solid var(--card-shell-border-color);
+ /* The card's own edge, built the way a field's edge is: a hair of light along
+ the top, the line, and a short drop under it. The drop stays tighter than
+ the field's, because a card is large and the same drop would halo it. The
+ dark theme restates it, where the light flips. */
+ --card-edge:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.9) inset,
+ 0px 0px 0px 1px rgba(0, 0, 0, 0.08),
+ 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+ --card-inset-shadow:
+ 0 1px 2px rgba(0, 0, 0, 0.05),
+ 0 4px 12px -2px rgba(0, 0, 0, 0.08),
+ 0 1px 0 rgba(0, 0, 0, 0.04);
+ --card-shadow-hover:
+ 0 0 0 1px rgba(0,0,0,0.06),
+ 0 1px 2px rgba(0,0,0,0.05),
+ 0 4px 12px rgba(0,0,0,0.06),
+ inset 0 1px 0 rgba(255,255,255,0.5);
+ --card-padding-x: 1.25rem;
+ --card-padding-y: 0.875rem;
+ --card-header-px: 1.25rem;
+ --card-header-py: 0.75rem;
+ /* Table thead — one stop under the rows, the shell's own color, so it reads
+ as the table's frame the way it does in the dark theme. The color change is
+ the divider, so the line under the names goes. */
+ --table-header-bg: var(--palette-neutral-50);
+ --table-header-divider: transparent;
+ --table-row-divider: var(--admin-table-row-divider);
+}

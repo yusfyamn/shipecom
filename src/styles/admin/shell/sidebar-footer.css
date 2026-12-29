@@ -1,0 +1,15 @@
+/**
+ * Sidebar footer — only the slot the sidebar primitive owns.
+ *
+ * The user row and the account menu live on the nav-user components. What
+ * stays targets the primitive's own slots, which the component cannot reach.
+ */
+.admin-root [data-slot="sidebar-footer"] {
+ padding: 0;
+ background-color: var(--admin-sidebar-bg);
+ border-top: none;
+}
+
+.admin-root [data-slot="sidebar-container"] {
+ border-color: var(--admin-chrome-separator, var(--admin-sidebar-border));
+}

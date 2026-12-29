@@ -1,0 +1,68 @@
+.admin-modal-layer[data-open="true"] .admin-modal-layer__backdrop {
+ animation: admin-modal-fade-in 140ms ease;
+}
+
+.admin-modal-layer[data-open="false"] .admin-modal-layer__backdrop {
+ animation: admin-modal-fade-out 90ms ease forwards;
+}
+
+.admin-modal-layer[data-open="true"] .admin-modal {
+ animation: admin-modal-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-modal-layer[data-open="false"] .admin-modal {
+ animation: admin-modal-out 110ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes admin-modal-in {
+ from {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+ }
+}
+
+@keyframes admin-modal-out {
+ 45% {
+  opacity: 0;
+ }
+ to {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+ }
+}
+
+@keyframes admin-modal-fade-in {
+ from { opacity: 0; }
+}
+
+@keyframes admin-modal-fade-out {
+ to { opacity: 0; }
+}
+
+/* Keep the exit event that unmounts the portal even with reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+ .admin-modal-layer[data-open] .admin-modal,
+ .admin-modal-layer[data-open] .admin-modal-layer__backdrop {
+  animation-duration: 1ms;
+ }
+}
+
+.admin-root.admin-modal {
+ box-shadow: var(--elevation-modal);
+}
+
+.admin-root.admin-modal .admin-modal-cancel {
+ height: 28px;
+ padding: 0 0.5rem;
+ font-size: 13px;
+ line-height: 1;
+ color: var(--fg-subtle);
+}
+
+.admin-root.admin-modal .admin-modal-cancel:hover:not(:disabled) {
+ color: var(--fg-base);
+}
+
+.admin-root.admin-modal .admin-modal-cancel:disabled {
+ opacity: 0.5;
+}

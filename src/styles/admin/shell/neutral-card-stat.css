@@ -1,0 +1,31 @@
+/* ── Inner padding ── */
+.admin-root .admin-card-body {
+  padding: var(--card-padding-y) var(--card-padding-x);
+}
+
+/* ── Pagination footer (consistent with product pages) ── */
+.admin-root .admin-card-footer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.625rem var(--card-header-px);
+  background-color: var(--card-bg-outer);
+  border-bottom-left-radius: var(--card-radius);
+  border-bottom-right-radius: var(--card-radius);
+  font-size: var(--text-caption-1-regular);
+  line-height: var(--text-caption-1-regular--line-height);
+  font-weight: var(--text-caption-1-regular--font-weight);
+  letter-spacing: var(--text-caption-1-regular--letter-spacing);
+  color: var(--fg-muted);
+}
+
+.admin-root .admin-card-footer > * {
+  width: 100%;
+}
+
+/* ── Clickable card hover ── */
+.admin-root a.admin-card:hover,
+.admin-root button.admin-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+

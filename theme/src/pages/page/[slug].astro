@@ -1,0 +1,37 @@
+---
+import Base from "@/layouts/Base.astro"
+import { PAGES } from "@/lib/content"
+import { getSettings } from "@/lib/api"
+import { resolveStore } from "@/lib/settings"
+import { siteContainer } from "@/lib/layout"
+
+const slug = Astro.params.slug ?? ""
+const page = PAGES[slug]
+if (!page) return new Response(null, { status: 404 })
+const store = resolveStore(await getSettings())
+const pageForStore = {
+ ...page,
+ body: page.body.flatMap((paragraph) => {
+ if (!paragraph.includes("{email}")) return [paragraph]
+ return store.email ? [paragraph.replaceAll("{email}", store.email)] : []
+ }),
+}
+const body = (
+ slug === "shipping"
+ ? [store.policies.shippingDetail, ...pageForStore.body.slice(1)]
+ : slug === "returns"
+ ? [store.policies.returnsDetail, ...pageForStore.body.slice(1)]
+ : pageForStore.body
+).filter((paragraph) => paragraph.trim().length > 0)
+---
+
+<Base title={page.title}>
+  <section class={`${siteContainer} py-16`}>
+    <div class="mx-auto max-w-2xl">
+      <h1 class="font-display text-4xl font-medium tracking-tight">{page.title}</h1>
+      {body.map((paragraph) => (
+        <p class="mt-5 leading-relaxed text-[#404040]">{paragraph}</p>
+      ))}
+    </div>
+  </section>
+</Base>

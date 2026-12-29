@@ -1,0 +1,376 @@
+/**
+ * The sliding segmented control.
+ *
+ * Stays as CSS: the pill animates through @property, and the edges fade with
+ * a mask. The plain tab segments and choice chips are segmented-presets.css.
+ */
+@property --admin-seg-min {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --admin-seg-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --admin-seg-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.admin-root .admin-seg,
+.admin-user-menu .admin-seg {
+ --admin-seg-tray: var(--admin-seg-tray-bg);
+ --admin-seg-pill: var(--admin-seg-track);
+ --admin-seg-ink: var(--admin-seg-ink);
+ --admin-seg-text: var(--admin-seg-text-muted);
+ --admin-seg-soft: var(--admin-seg-text-muted);
+ --admin-seg-count: var(--admin-seg-count-bg);
+ --admin-seg-pill-shadow: var(--admin-seg-edge);
+ --admin-seg-focus: var(--admin-seg-focus-ring);
+  --admin-seg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --admin-seg-h: 26px;
+  --admin-seg-px: 10px;
+  --admin-seg-fs: 12.5px;
+  --admin-seg-r: 8px;
+ --admin-seg-pad: 3px;
+ box-sizing: border-box;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+ border-radius: var(--admin-seg-r);
+ background: var(--admin-seg-tray);
+ box-shadow: var(--admin-seg-edge);
+  font-family: inherit;
+  font-size: var(--admin-seg-fs);
+  line-height: 1;
+  color: var(--admin-seg-soft);
+  -webkit-font-smoothing: antialiased;
+}
+
+.admin-user-menu {
+ background-color: #fafafa;
+}
+html[data-admin-theme="dark"] .admin-user-menu {
+ background-color: var(--admin-sidebar-nav-hover-bg, var(--palette-neutral-100));
+}
+
+.admin-user-menu .admin-seg {
+ --admin-seg-pill: var(--admin-seg-pill-raised, var(--palette-neutral-0));
+ --admin-seg-pill-shadow: none;
+ --admin-seg-edge: none;
+ box-shadow: none;
+ border: none;
+}
+
+/* The frame is neutral-100, so a tray on that stop disappears. A short
+   step above it stays visible, and the selected pill sits on neutral-200. */
+html[data-admin-theme="dark"] .admin-user-menu .admin-seg {
+ --admin-seg-tray: color-mix(in srgb, var(--palette-neutral-200) 45%, var(--palette-neutral-100));
+ --admin-seg-pill: var(--palette-neutral-200);
+}
+
+/* On white surfaces (modals): gray track, white pill. The pill carries the same
+ hairline and soft drop the gray tray uses, so the two read as one family. */
+/* Slide in from the right, and back out the same way. No fade, so the text
+   leaves with the card. */
+.admin-notice-sheet {
+ width: 26rem !important;
+ max-width: calc(100vw - 1.5rem) !important;
+ transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.admin-notice-sheet[data-starting-style],
+.admin-notice-sheet[data-ending-style] {
+ opacity: 1 !important;
+ transform: translateX(108%) !important;
+}
+
+.admin-notice-sheet[data-ending-style] {
+ opacity: 0 !important;
+ transition: transform 110ms cubic-bezier(0.4, 0, 1, 1), opacity 60ms ease !important;
+}
+
+.admin-root .admin-notice-seg.admin-seg {
+ box-shadow: none;
+ border: none;
+ --admin-seg-pill-shadow: none;
+ --admin-seg-edge: none;
+}
+
+.admin-root .admin-seg--on-gray {
+ --admin-seg-tray: var(--admin-seg-track);
+ --admin-seg-pill: var(--admin-seg-pill-raised, var(--palette-neutral-0));
+  box-shadow: none;
+  border: none;
+  --admin-seg-pill-shadow: var(--buttons-neutral);
+}
+
+.admin-root .admin-product-form-steps.admin-seg {
+ --admin-seg-tray: var(--admin-seg-tray-bg);
+ /* White in the light theme. The dark theme lifts it a stop above the
+ panel, so it follows the token instead of the palette stop. */
+ --admin-seg-pill: var(--admin-seg-pill-raised, var(--palette-neutral-0));
+ --admin-seg-h: 32px;
+ --admin-seg-px: 14px;
+ --admin-seg-fs: 13.75px;
+ --admin-seg-pad: 4px;
+  --admin-seg-r: 11px;
+  box-shadow: none;
+  border: none;
+  --admin-seg-pill-shadow: var(--buttons-neutral);
+}
+
+.admin-root .admin-product-form-steps .admin-seg__icon {
+ display: inline-flex;
+ flex-shrink: 0;
+ align-items: center;
+ justify-content: center;
+}
+
+.admin-sheet-float.admin-root .admin-seg,
+.admin-root .admin-sheet-float .admin-seg,
+.admin-root .admin-list-filter-panel .admin-seg {
+ --admin-seg-tray: var(--admin-seg-tray-bg);
+ --admin-seg-pill: var(--admin-seg-pill-raised, var(--palette-neutral-0));
+  box-shadow: none;
+  border: none;
+  --admin-seg-pill-shadow: var(--buttons-neutral);
+}
+
+.admin-root .admin-seg[data-full],
+.admin-user-menu .admin-seg[data-full] {
+  display: flex;
+  width: 100%;
+}
+
+.admin-root .admin-seg[data-disabled],
+.admin-user-menu .admin-seg[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.admin-root .admin-seg *,
+.admin-root .admin-seg *::before,
+.admin-root .admin-seg *::after,
+.admin-user-menu .admin-seg *,
+.admin-user-menu .admin-seg *::before,
+.admin-user-menu .admin-seg *::after {
+  box-sizing: border-box;
+}
+
+.admin-root .admin-seg button,
+.admin-user-menu .admin-seg button {
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.admin-root .admin-seg__scroller,
+.admin-user-menu .admin-seg__scroller {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--admin-seg-pad);
+  border-radius: inherit;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--admin-seg-fade-l),
+    #000 calc(100% - var(--admin-seg-fade-r)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--admin-seg-fade-l),
+    #000 calc(100% - var(--admin-seg-fade-r)),
+    transparent
+  );
+  transition:
+    --admin-seg-fade-l 200ms ease,
+    --admin-seg-fade-r 200ms ease;
+}
+
+.admin-root .admin-seg__scroller::-webkit-scrollbar,
+.admin-user-menu .admin-seg__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-root .admin-seg__track,
+.admin-user-menu .admin-seg__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-root .admin-seg[data-overflow] .admin-seg__track {
+  touch-action: pan-x pan-y;
+}
+
+.admin-root .admin-seg[data-full] .admin-seg__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--admin-seg-min), 1fr);
+}
+
+.admin-root .admin-seg[data-ready] .admin-seg__track,
+.admin-user-menu .admin-seg[data-ready] .admin-seg__track {
+  transition: --admin-seg-min 320ms var(--admin-seg-ease);
+}
+
+.admin-root .admin-seg__opt,
+.admin-user-menu .admin-seg__opt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--admin-seg-h);
+  padding: 0 var(--admin-seg-px);
+  overflow: clip;
+  border-radius: calc(var(--admin-seg-r) - var(--admin-seg-pad));
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.admin-root .admin-seg[data-ready]:not([data-full]) .admin-seg__opt,
+.admin-user-menu .admin-seg[data-ready]:not([data-full]) .admin-seg__opt {
+  transition:
+    color 200ms ease,
+    width 320ms var(--admin-seg-ease);
+}
+
+.admin-root .admin-seg__opt[data-active],
+.admin-user-menu .admin-seg__opt[data-active] {
+  color: var(--admin-seg-ink);
+}
+
+.admin-root .admin-seg__opt:disabled,
+.admin-user-menu .admin-seg__opt:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.admin-root .admin-seg__opt:focus-visible,
+.admin-user-menu .admin-seg__opt:focus-visible {
+  outline: 2px solid var(--admin-seg-focus);
+  outline-offset: 0;
+}
+
+@media (hover: hover) {
+ .admin-root .admin-seg__opt:not([data-active]):not(:disabled):hover {
+ color: var(--admin-seg-text);
+ }
+}
+
+.admin-root .admin-seg__content,
+.admin-user-menu .admin-seg__content {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-root .admin-seg__label,
+.admin-user-menu .admin-seg__label {
+  display: grid;
+  justify-items: center;
+}
+
+.admin-root .admin-seg__text,
+.admin-user-menu .admin-seg__text {
+  grid-area: 1 / 1;
+  font-weight: 500;
+  transition: opacity 200ms ease;
+}
+
+.admin-root .admin-seg__text-bold,
+.admin-user-menu .admin-seg__text-bold {
+ font-weight: 500;
+ opacity: 0;
+}
+
+.admin-root .admin-seg__opt[data-active] .admin-seg__text,
+.admin-user-menu .admin-seg__opt[data-active] .admin-seg__text {
+ opacity: 1;
+ color: var(--palette-neutral-950);
+}
+
+.admin-root .admin-seg__opt[data-active] .admin-seg__text-bold,
+.admin-user-menu .admin-seg__opt[data-active] .admin-seg__text-bold {
+ opacity: 0;
+}
+
+.admin-root .admin-seg__count,
+.admin-user-menu .admin-seg__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--admin-seg-count);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--admin-seg-text);
+}
+
+.admin-root .admin-seg__pill,
+.admin-user-menu .admin-seg__pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 100%;
+  z-index: 0;
+  border-radius: calc(var(--admin-seg-r) - var(--admin-seg-pad));
+  background: var(--admin-seg-pill);
+  box-shadow: var(--admin-seg-pill-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 380ms var(--admin-seg-ease),
+    right 380ms var(--admin-seg-ease),
+    scale 200ms var(--admin-seg-ease),
+    opacity 160ms ease;
+}
+
+.admin-root .admin-seg__pill[data-dir="right"],
+.admin-user-menu .admin-seg__pill[data-dir="right"] {
+  transition-duration: 400ms, 270ms, 200ms, 160ms;
+}
+
+.admin-root .admin-seg__pill[data-dir="left"],
+.admin-user-menu .admin-seg__pill[data-dir="left"] {
+  transition-duration: 270ms, 400ms, 200ms, 160ms;
+}
+
+.admin-root .admin-seg[data-pressed] .admin-seg__pill,
+.admin-user-menu .admin-seg[data-pressed] .admin-seg__pill {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-root .admin-seg *,
+  .admin-root .admin-seg *::before,
+  .admin-root .admin-seg *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

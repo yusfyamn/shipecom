@@ -1,0 +1,24 @@
+/**
+ * Admin typography — aligned with reference panel.
+ * Body: Inter (next/font → --font-inter). Order no / ID: JetBrains Mono.
+ */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.admin-root .admin-order-no {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--fg-subtle);
+}
+
+.admin-root a.admin-order-no:hover {
+  color: var(--fg-base) !important;
+}

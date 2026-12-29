@@ -1,0 +1,59 @@
+---
+import { CartDrawer } from "@/islands/cart/CartDrawer"
+import { MobileMenu } from "@/islands/account/MobileMenu"
+import { SearchPanel } from "@/islands/shop/SearchPanel"
+import { Icon } from "@/components/Icon"
+import { STORE } from "@/lib/store"
+import { siteContainer } from "@/lib/layout"
+import type { Category } from "@/lib/types"
+
+interface Props {
+  categories?: Category[]
+  store?: typeof STORE
+}
+
+const { categories = [], store = STORE } = Astro.props
+
+const links = [
+ { label: "Shop", href: "/shop" },
+ { label: store.featuredCollectionTitle, href: `/collection/${store.featuredCollection}` },
+  ...categories.slice(0, 4).map((category) => ({
+    label: category.name,
+    href: `/shop/${category.handle}`,
+  })),
+]
+---
+
+<header transition:persist class="sticky top-0 z-30 bg-white">
+  <p class="bg-ink px-4 py-2 text-center text-xs tracking-wide text-white">
+    {store.announcement}
+  </p>
+ <div class={`${siteContainer} relative flex h-16 items-center justify-between gap-3`}>
+ <div class="flex shrink-0 items-center gap-0.5 text-ink sm:gap-1 md:hidden">
+ <MobileMenu client:idle links={links} />
+ <SearchPanel client:idle />
+ </div>
+ <a href="/" class="inline-block shrink-0 origin-left skew-x-[-8deg] font-display text-[20px] font-bold tracking-[0.12em] text-ink max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2 sm:text-[22px]">
+ {store.short}
+ </a>
+ <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm md:flex">
+ {links.map((link) => (
+ <a href={link.href} class="whitespace-nowrap text-mute transition-colors hover:text-ink">
+ {link.label}
+ </a>
+ ))}
+ </nav>
+ <div class="flex shrink-0 items-center gap-0.5 text-ink sm:gap-1">
+ <div class="hidden md:block">
+ <SearchPanel client:idle />
+ </div>
+ <a href="/account" aria-label="Account" class="rounded-full p-2 transition-colors hover:bg-black/5">
+ <Icon name="user" className="h-[21px] w-[21px]" />
+ </a>
+ <CartDrawer client:idle />
+ </div>
+  </div>
+ <div class={`${siteContainer}`}>
+ <div class="border-b border-line"></div>
+ </div>
+</header>

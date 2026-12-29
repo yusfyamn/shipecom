@@ -1,0 +1,37 @@
+/**
+ * Column widths for the orders table. They live next to the component that
+ * renders the columns, not in the shared admin CSS, because only this table
+ * uses them. A utility on the cell cannot say it: the width has to win on the
+ * <col>, the header and the cell together, and `!important` is what beats the
+ * table layout.
+ */
+
+.admin-orders-list-table col.admin-orders-list-col-date,
+.admin-orders-list-table td.admin-orders-list-col-date {
+ width: 12.25rem;
+ min-width: 12.25rem;
+ max-width: 12.25rem;
+ overflow: visible;
+ text-overflow: clip;
+ padding-right: 6px;
+}
+
+.admin-orders-list-table col.admin-orders-list-col-customer,
+.admin-orders-list-table th.admin-orders-list-col-customer,
+.admin-orders-list-table td.admin-orders-list-col-customer {
+ width: 13.5rem;
+ max-width: 13.5rem;
+ padding-left: 6px;
+ padding-right: 8px;
+}
+
+.admin-orders-list-table col.admin-orders-list-col-tight,
+.admin-orders-list-table td.admin-orders-list-col-tight {
+ width: 1%;
+ white-space: nowrap;
+}
+
+.admin-list-card--merged-header .admin-orders-list-table thead th {
+ vertical-align: middle;
+ overflow: visible;
+}

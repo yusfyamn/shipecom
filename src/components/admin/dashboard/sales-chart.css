@@ -1,0 +1,6 @@
+/* A click focuses the chart, and the browser draws its own ring around the
+ svg. That is the white frame. The keyboard ring stays: it only shows for
+ :focus-visible, which a pointer never sets. */
+.admin-root .admin-sales-chart .recharts-surface:focus:not(:focus-visible) {
+ outline: none;
+}

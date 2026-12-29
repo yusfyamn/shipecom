@@ -1,0 +1,61 @@
+---
+import Base from "@/layouts/Base.astro"
+import Listing from "@/components/listing/Listing.astro"
+import { listAllProducts, listCategories } from "@/lib/api"
+import { applyListing, optionsIn, flatten, PAGE_SIZE, readListingQuery } from "@/lib/listing"
+
+const handle = Astro.params.category ?? ""
+const query = readListingQuery(Astro.url.searchParams)
+const [products, categories] = await Promise.all([listAllProducts({ category: handle }).catch(() => null), listCategories()])
+if (!products || !categories) return new Response("Store temporarily unavailable. Please try again.", { status: 503 })
+const all = products
+
+const tree = categories?.categories ?? []
+const current = flatten(tree).find((category) => category.handle === handle)
+if (!current) return new Response(null, { status: 404 })
+
+const parent = current.parent ? flatten(tree).find((category) => category.handle === current.parent) : null
+const siblings = parent ? parent.category_children : tree.filter((category) => !category.parent_category_id)
+const children = current.category_children
+
+const pills = children.length
+  ? [
+      { label: "All", href: `/shop/${current.handle}`, active: true },
+      ...children.map((child) => ({ label: child.name, href: `/shop/${child.handle}`, active: false })),
+    ]
+  : parent
+    ? [
+        { label: "All", href: `/shop/${parent.handle}`, active: false },
+        ...siblings.map((sibling) => ({
+          label: sibling.name,
+          href: `/shop/${sibling.handle}`,
+          active: sibling.handle === current.handle,
+        })),
+      ]
+    : []
+
+const filtered = applyListing(all, query)
+const start = (query.page - 1) * PAGE_SIZE
+
+const crumbs = [{ label: "Home", href: "/" }, { label: "Shop", href: "/shop" }]
+if (parent) crumbs.push({ label: parent.name, href: `/shop/${parent.handle}` })
+crumbs.push({ label: current.name, href: "" })
+---
+
+<Base title={current.name}>
+  <Listing
+    crumbs={crumbs.map((crumb) => ({ label: crumb.label, href: crumb.href || undefined }))}
+    title={current.name}
+    intro={current.description ?? undefined}
+    pills={pills}
+    products={filtered.slice(start, start + PAGE_SIZE)}
+    total={filtered.length}
+    page={query.page}
+ colors={optionsIn(all, "color")}
+ activeColors={query.colors}
+ sizes={optionsIn(all, "size")}
+ activeSizes={query.sizes}
+    activePrice={query.price}
+    activeSort={query.sort}
+  />
+</Base>

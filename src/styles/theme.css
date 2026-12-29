@@ -1,0 +1,153 @@
+/* ---------------------------------------------------------------------------
+ * Tokens the panel still reads.
+ *
+ * Tailwind v4: values declared in @theme become utilities. Semantic names
+ * declared on :root need the @theme inline re-export below so classes like
+ * bg-status-lime-background resolve. Color source of truth is
+ * admin-theme/palette.css; this file only keeps what that layer does not.
+ * --------------------------------------------------------------------------- */
+
+@theme {
+  /* Accent 400 is the one stop that differs from Tailwind's default blue. */
+  --color-blue-400: #3392ff;
+
+  /* CTA hue. Buttons, focus rings and the date range read accent-* so the
+   * whole panel re-tints from these. */
+  --color-accent-100: var(--color-blue-100);
+  --color-accent-300: var(--color-blue-300);
+  --color-accent-400: var(--color-blue-400);
+  --color-accent-500: var(--color-blue-500);
+  --color-accent-600: var(--color-blue-600);
+  --color-accent-700: var(--color-blue-700);
+
+  /* Inter, loaded via next/font in app/layout.tsx. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Between lg (8) and xl (12). Date range chips. */
+  --radius-2lg: 10px;
+
+  /* Softer than Tailwind's defaults; these class names are used as-is. */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.10);
+  --shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.06), 0 4px 6px -1px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 4px 6px -2px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.10);
+  --shadow-dropdown:
+    0 1px 1px 0 rgb(0 0 0 / 0.04),
+    0 4px 4px 0 rgb(0 0 0 / 0.02);
+  --inset-shadow-xs: inset 0 1px 1px 0 rgb(0 0 0 / 0.05);
+  --inset-shadow-sm: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+}
+
+/* Semantic tokens. Values live here; @theme inline turns them into utilities.
+ * They read the panel palette, not Tailwind's own neutral scale, so the dark
+ * theme (palette-dark.css) recolors them by overriding --palette-* alone. */
+:root {
+ --color-foreground-icon-primary: var(--palette-neutral-950);
+
+ --color-text-primary: var(--palette-neutral-900);
+ --color-text-secondary: var(--palette-neutral-500);
+ --color-text-tertiary: var(--palette-neutral-400);
+
+ /* Fallback for --color-popover in globals.css. */
+ --color-background-full: var(--palette-neutral-0);
+ --color-background-primary-default: var(--palette-neutral-0);
+ --color-background-primary-hover: var(--palette-neutral-100);
+ --color-background-secondary-default: var(--palette-neutral-100);
+ --color-background-secondary-hover: var(--palette-neutral-200);
+ --color-background-tertiary-default: var(--palette-neutral-200);
+
+ --color-border-button-default: var(--palette-neutral-200);
+ --color-border-button-hover: var(--palette-neutral-300);
+ --color-border-button-active: var(--palette-neutral-400);
+  --color-border-focus-ring: var(--color-accent-500);
+
+ /* Status chips. The 100 stop fills the pill, the 800 writes on it, the 200
+ draws the hairline — one stop paler than the dashboard bars, which take the
+ 400, so a badge reads as the same color without competing with the bar. */
+ --color-status-lime-text: var(--color-lime-800);
+ --color-status-lime-background: var(--color-lime-100);
+ --color-status-lime-border: var(--color-lime-200);
+ --color-status-yellow-text: var(--color-yellow-800);
+ --color-status-yellow-background: var(--color-yellow-100);
+ --color-status-yellow-border: var(--color-yellow-200);
+ --color-status-rose-text: var(--color-rose-800);
+ --color-status-rose-background: var(--color-rose-100);
+ --color-status-rose-border: var(--color-rose-200);
+ --color-status-blue-text: var(--color-blue-800);
+ --color-status-blue-background: var(--color-blue-100);
+ --color-status-blue-border: var(--color-blue-200);
+ --color-status-purple-text: var(--color-purple-600);
+ --color-status-purple-background: var(--color-purple-100);
+ --color-status-purple-border: var(--color-purple-200);
+ --color-status-orange-text: var(--color-orange-800);
+ --color-status-orange-background: var(--color-orange-100);
+ --color-status-orange-border: var(--color-orange-200);
+ --color-status-cyan-text: var(--color-cyan-800);
+ --color-status-cyan-background: var(--color-cyan-100);
+ --color-status-cyan-border: var(--color-cyan-200);
+ /* The gray badge follows the panel neutrals, not a separate slate. */
+ --color-status-muted-text: var(--palette-neutral-600);
+ --color-status-muted-background: var(--palette-neutral-100);
+ --color-status-muted-border: var(--palette-neutral-200);
+
+  /* Date range: the band between the two selected days, and its caps. */
+  --color-date-range-background: var(--color-accent-100);
+  --color-date-range-edge-background: var(--color-accent-300);
+
+  /* Primary button. neutral-base.css overrides these inside .admin-root. */
+  --gradient-button-primary-default: linear-gradient(180deg, var(--color-accent-500) 0%, var(--color-accent-600) 100%);
+  --gradient-button-primary-hover: linear-gradient(180deg, var(--color-accent-400) 0%, var(--color-accent-500) 100%);
+  --gradient-button-primary-active: linear-gradient(180deg, var(--color-accent-600) 0%, var(--color-accent-700) 100%);
+  --gradient-button-primary-disabled: linear-gradient(180deg, var(--color-neutral-200) 0%, var(--color-neutral-300) 100%);
+}
+
+/* `inline` reads the current value, so a later override (neutral-base.css)
+ * wins without a rebuild. */
+@theme inline {
+  --color-foreground-icon-primary: var(--color-foreground-icon-primary);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+
+  --color-background-full: var(--color-background-full);
+  --color-background-primary-default: var(--color-background-primary-default);
+  --color-background-primary-hover: var(--color-background-primary-hover);
+  --color-background-secondary-default: var(--color-background-secondary-default);
+  --color-background-secondary-hover: var(--color-background-secondary-hover);
+  --color-background-tertiary-default: var(--color-background-tertiary-default);
+
+  --color-border-button-default: var(--color-border-button-default);
+  --color-border-button-hover: var(--color-border-button-hover);
+  --color-border-button-active: var(--color-border-button-active);
+  --color-border-focus-ring: var(--color-border-focus-ring);
+
+  --color-status-lime-background: var(--color-status-lime-background);
+  --color-status-lime-text: var(--color-status-lime-text);
+  --color-status-yellow-background: var(--color-status-yellow-background);
+  --color-status-yellow-text: var(--color-status-yellow-text);
+  --color-status-rose-background: var(--color-status-rose-background);
+  --color-status-rose-text: var(--color-status-rose-text);
+  --color-status-cyan-background: var(--color-status-cyan-background);
+  --color-status-cyan-text: var(--color-status-cyan-text);
+  --color-status-orange-background: var(--color-status-orange-background);
+  --color-status-orange-text: var(--color-status-orange-text);
+  --color-status-blue-background: var(--color-status-blue-background);
+  --color-status-blue-text: var(--color-status-blue-text);
+ --color-status-purple-background: var(--color-status-purple-background);
+ --color-status-purple-text: var(--color-status-purple-text);
+ --color-status-lime-border: var(--color-status-lime-border);
+ --color-status-yellow-border: var(--color-status-yellow-border);
+ --color-status-rose-border: var(--color-status-rose-border);
+ --color-status-blue-border: var(--color-status-blue-border);
+ --color-status-purple-border: var(--color-status-purple-border);
+ --color-status-orange-border: var(--color-status-orange-border);
+ --color-status-cyan-border: var(--color-status-cyan-border);
+ --color-status-muted-text: var(--color-status-muted-text);
+ --color-status-muted-background: var(--color-status-muted-background);
+ --color-status-muted-border: var(--color-status-muted-border);
+
+  --color-date-range-background: var(--color-date-range-background);
+  --color-date-range-edge-background: var(--color-date-range-edge-background);
+}

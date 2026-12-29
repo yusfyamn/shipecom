@@ -1,0 +1,118 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://shipecom:shipecom@127.0.0.1:5433/shipecom
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: shipecom
+          POSTGRES_PASSWORD: shipecom
+          POSTGRES_DB: shipecom
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U shipecom -d shipecom"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            theme/package-lock.json
+
+      - name: Install both packages
+        run: |
+          npm ci
+          npm ci --prefix theme
+
+      - name: Check agent tooling
+        run: npm run test:dev
+
+      - name: Test local project creator offline
+        if: hashFiles('cli/create.test.mjs') != ''
+        run: npm run test:cli
+
+      - name: Check discovery documents and evaluation
+        if: hashFiles('discovery/sync.mjs') != ''
+        run: npm run test:discovery
+
+      - name: Verify engine and theme
+        run: npm run verify
+
+      - name: Unit and isolated PostgreSQL integration tests
+        env:
+          TEST_DATABASE_URL: postgresql://shipecom:shipecom@127.0.0.1:5433/postgres
+        run: npm test
+
+  smoke:
+    name: Smoke (docker stack)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run the documented quick start
+        run: sh scripts/quickstart.sh
+
+      - name: Exercise panel, catalog, demo media, checkout, and customer auth
+        run: npm run smoke -- --demo
+
+      - name: Stack logs on failure
+        if: failure()
+        run: docker compose logs --tail=200
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+      - name: Install browser
+        run: |
+          npm ci
+          ./node_modules/.bin/playwright-core install --with-deps chromium
+      - name: Run disposable commerce flow
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure
+          path: |
+            .data/e2e/*/steps.json
+            .data/e2e/*/failure.png
+          include-hidden-files: true
+          retention-days: 3

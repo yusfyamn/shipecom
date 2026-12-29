@@ -1,0 +1,20 @@
+/** User-facing strings for the store settings page. */
+export const settingsCopy = {
+ title: "Store",
+ name: "Store name",
+ announcement: "Announcement bar",
+ currency: "Currency",
+ currencyHint: "Prices are stored in this currency. Changing it does not convert existing prices or past orders.",
+ featured: "Featured collection",
+ featuredHint: "Shown on the home page and in the navigation.",
+ featuredEmpty: "No collections yet",
+ email: "Contact email",
+ emailHint: "Printed on the policy pages and the footer. Leave empty to hide it.",
+ shippingFee: "Shipping fee",
+ shippingFeeHint: "Added to every checkout, on top of the products. The storefront cannot change it. 0 means free. Orders already placed keep the fee they were charged.",
+ shipping: "Shipping line",
+ returns: "Returns line",
+ save: "Save",
+ saving: "Saving…",
+ saved: "Settings saved",
+}

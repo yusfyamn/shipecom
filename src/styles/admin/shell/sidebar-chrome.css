@@ -1,0 +1,64 @@
+/** Sidebar container, header, chrome caption. */
+/* ── Sidebar container ── */
+.admin-root [data-sidebar="sidebar"] {
+ background-color: var(--admin-sidebar-bg) !important;
+ border-color: var(--admin-sidebar-border) !important;
+ --nav-outer-x: 0.625rem;
+ --nav-stack-gap: 0.3125rem; /* 5px — main menu row gap */
+ --nav-nest-stack-gap: 0.3125rem; /* submenu — selected/hover pill’leri ana menu gibi stay separate */
+ --nav-row-px: 0.5rem;
+ --nav-icon-box: 1.0625rem;
+ --nav-category-duration: 300ms;
+ --nav-category-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.admin-root .admin-chrome-caption {
+  font-size: var(--admin-chrome-font-size) !important;
+  line-height: var(--admin-chrome-line-height);
+  font-weight: var(--admin-chrome-font-weight);
+  letter-spacing: -0.022em;
+}
+
+/* ── Header (logo + store) — same height + border as SiteHeader ── */
+.admin-root [data-slot="sidebar-header"] {
+  height: var(--header-height, 3rem) !important;
+  min-height: var(--header-height, 3rem) !important;
+  padding: 0 var(--nav-outer-x, 0.5rem) !important;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  overflow: visible;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--admin-chrome-separator, var(--admin-sidebar-border));
+}
+
+.admin-root[data-layout="inset"] [data-slot="sidebar-header"] {
+  border-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .admin-root[data-layout="inset"] [data-slot="sidebar-container"] {
+    padding: 0 0.125rem 0.375rem !important;
+  }
+
+ .admin-root[data-layout="inset"] [data-slot="sidebar-header"] {
+ height: var(--header-height) !important;
+ min-height: var(--header-height) !important;
+ margin-top: var(--admin-chrome-row-offset) !important;
+ align-items: stretch !important;
+ }
+
+ /* The header already pads by --nav-outer-x, so this finishes the inset that
+ puts the toggle on the same center as the nav icons. */
+ .admin-root[data-layout="inset"] [data-collapsible="icon"] [data-slot="sidebar-header"] > div {
+ justify-content: flex-start;
+ padding-left: calc(var(--nav-row-px) + (var(--nav-icon-box) - 2rem) / 2);
+ }
+
+}
+
+.admin-root [data-slot="sidebar-header"] > * {
+ min-width: 0;
+ flex: 1;
+}
+

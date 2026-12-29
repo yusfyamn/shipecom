@@ -1,0 +1,39 @@
+/**
+ * The order detail card. The rules key off the card's own structure — whether
+ * it has a title, whether its body holds the status block — so a utility on
+ * one element cannot say them.
+ */
+
+/* The card is one surface, like the product and category form cards: the body
+ sits on the card itself instead of inside a second inset box. */
+.admin-root .admin-order-detail-card .admin-card-body:has(.admin-order-status-body),
+.admin-root .admin-order-detail-card .admin-card-body:has(.admin-order-tracking-body) {
+ display: flex !important;
+ flex-direction: column;
+ height: auto;
+ padding-top: 1.25rem;
+ padding-bottom: 1.25rem;
+}
+
+/* space-y adds the same margin below every child. The select appends a hidden
+ input and empty spans after the trigger, and the margin on the last of them
+ lands under the visible select, so the card grows by one gap when it opens.
+ Only the visible rows keep the gap. */
+.admin-root .admin-order-status-body > :not(ol, button) {
+ margin-bottom: 0 !important;
+}
+
+
+
+
+/* The global .admin-root label rule forces body size and weight 500 on every
+ label. These two are captions sitting above a field, so they stay small and
+ lighter than the input text. */
+.admin-root .admin-order-detail-card .admin-order-field-label {
+ display: block !important;
+ font-size: var(--text-caption-1-regular) !important;
+ font-weight: 400 !important;
+ line-height: 1 !important;
+ color: var(--fg-muted) !important;
+ margin-bottom: 8px !important;
+}

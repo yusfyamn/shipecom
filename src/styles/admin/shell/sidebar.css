@@ -1,0 +1,9 @@
+/**
+ * Sidebar. One barrel; the order is the cascade, so tokens come first and
+ * the nav, which restyles them, comes last.
+ */
+@import "./sidebar-tokens";
+@import "./sidebar-chrome";
+@import "./sidebar-site-switcher";
+@import "./sidebar-footer";
+@import "./sidebar-nav";

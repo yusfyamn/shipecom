@@ -1,0 +1,23 @@
+/**
+ * Tag + button surface/shadow tokens — palette / theme status colors.
+ * neutral-base.css inside do not redefine.
+ */
+.admin-root {
+ --button-danger: var(--palette-danger-border);
+ --button-transparent-hover: color-mix(in srgb, var(--palette-neutral-200) 55%, var(--palette-neutral-100));
+
+ --tag-neutral-bg: var(--palette-neutral-100);
+ /* Mostly the badge's own fill, so the edge reads as a hairline instead of a
+ second outline. */
+ --tag-neutral-border: color-mix(in srgb, var(--palette-neutral-200) 45%, var(--palette-neutral-100));
+ --tag-neutral-text: var(--palette-neutral-600);
+
+ --tag-red-bg: var(--color-status-rose-background);
+ --tag-red-border: color-mix(in srgb, var(--color-status-rose-background) 72%, var(--color-rose-300));
+ --tag-red-text: var(--color-status-rose-text);
+
+ /* Toolbar tabs (Filter, Date, Select, Refresh, ⋮) share the outline
+ button's edge. The selected state keeps it and only fills the hover gray. */
+ --buttons-tab: var(--buttons-neutral);
+ --buttons-tab-hover: var(--buttons-neutral-hover);
+}

@@ -1,0 +1,27 @@
+/**
+ * Admin sidebar — nav/aside tokens.
+ * Colors: admin/shell/neutral-base.css + admin-theme/palette.css
+ */
+
+/* ══════════════════════════════
+ Sidebar token mapping
+══════════════════════════════ */
+.admin-root {
+ /* Sidebar nav + top/left chrome (storefront, Store, user) */
+ --admin-chrome-font-size: var(--text-body-2-medium);
+ --admin-chrome-line-height: var(--text-body-2-medium--line-height);
+ --admin-chrome-font-weight: var(--text-body-2-medium--font-weight);
+ --admin-sidebar-bg: var(--admin-shell-bg);
+ --admin-sidebar-border: var(--admin-chrome-separator, color-mix(in srgb, var(--border-base) 65%, transparent));
+ --admin-sidebar-fg-muted: var(--fg-muted);
+ --admin-sidebar-fg-base: var(--fg-base);
+ --admin-sidebar-nav-hover-bg: color-mix(in srgb, var(--nx-100) 65%, var(--nx-200));
+ /* Halfway under the sidebar. The rail sits on neutral-100, so the full
+ next stop read as a hard patch. A mix of the two is enough to see. */
+ --admin-sidebar-nav-pill-hover: color-mix(in srgb, var(--palette-neutral-200) 45%, var(--palette-neutral-100));
+ --admin-sidebar-nav-pill-active: var(--palette-neutral-200);
+ --admin-sidebar-nav-active-fg: var(--fg-base);
+ --admin-nav-count-fg: var(--nx-700);
+ --admin-nav-count-bg: color-mix(in srgb, var(--nx-200) 72%, var(--nx-300));
+ --admin-shadow-borders-focus: var(--borders-focus);
+}

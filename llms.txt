@@ -1,0 +1,31 @@
+# shipecom
+
+> shipecom is an MIT-licensed, self-hosted TypeScript ecommerce engine for one merchant. The source includes a Next.js admin and Store API, an Astro storefront with React islands, PostgreSQL migrations and a demo catalog.
+
+Private preview. Ask the preview provider for source access. Open the folder containing AGENTS.md, package.json and theme/. The creator is not published on npm. The editable demo discards database changes on exit.
+
+Engine 1.0.0 · Storefront 0.1.0 · API contract 3239d5f9752d4ce5 · Docs e7ab5584088a6d13
+
+Compare these versions with the local package files and docs/openapi.json. If they differ, use the checkout’s AGENTS.md and local contracts. Read only the guide for the current task.
+
+## Guides
+
+- [Quickstart and local development](docs/QUICKSTART.md)
+- [From zero to your first sale](docs/FIRST_SALE.md)
+- [Troubleshooting by error code and symptom](docs/TROUBLESHOOTING.md)
+- [Architecture and data flow](docs/ARCHITECTURE.md)
+- [Testing and verification](docs/TESTING.md)
+- [First coding agent task](docs/AGENT_WORKFLOW.md)
+- [Task recipes](docs/recipes/index.md)
+- [Rebrand the storefront](docs/recipes/brand.md)
+- [Add a material field](docs/recipes/material.md)
+- [Filter orders by units](docs/recipes/orders.md)
+- [Build a low-stock screen](docs/recipes/stock.md)
+- [Admin theming and locale](docs/THEMING.md)
+- [Choosing the engine and starting a local demo](docs/START_HERE.md)
+- [Coding agent workflow and business rules](AGENTS.md)
+- [Store API and checkout examples](docs/STORE_API.md)
+- [Adding an admin module](docs/MODULE_RECIPE.md)
+- [Deployment and database upgrades](docs/DEPLOYMENT.md)
+- [License](LICENSE)
+- [OpenAPI 3.1](docs/openapi.json)

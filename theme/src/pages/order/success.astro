@@ -1,0 +1,11 @@
+---
+import Base from "@/layouts/Base.astro"
+import { OrderSuccess } from "@/islands/checkout/OrderSuccess"
+
+const displayId = Astro.url.searchParams.get("display_id") ?? ""
+const pending = Astro.url.searchParams.get("payment") === "pending"
+---
+
+<Base title={pending ? "Order received" : "Order confirmed"}>
+ <OrderSuccess client:load displayId={displayId} pending={pending} />
+</Base>

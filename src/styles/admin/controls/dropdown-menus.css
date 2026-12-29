@@ -1,0 +1,163 @@
+/**
+ * Flyout / dropdown. The menu renders in a portal on <body>, outside
+ * .admin-root, so every rule here is html:has(.admin-root). A copy scoped to
+ * .admin-root used to sit above these and never matched.
+ */
+
+/* Tokens live on .admin-root; use palette shadows here. */
+html:has(.admin-root) [data-slot="dropdown-menu-content"] {
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  background-color: var(--palette-popover-bg, var(--popover));
+  color: var(--palette-popover-fg, var(--popover-foreground));
+  border: none !important;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+ box-shadow: var(--palette-flyout-shadow) !important;
+  --tw-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --admin-dropdown-item-hover-bg: var(--palette-popover-hover);
+}
+
+html:has(.admin-root) [data-slot="dropdown-menu-item"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding: 6px 10px;
+  height: auto;
+  min-height: 0;
+  cursor: pointer;
+}
+
+html:has(.admin-root) [data-slot="dropdown-menu-item"][data-highlighted]:not([data-disabled]):not([data-variant="destructive"]),
+html:has(.admin-root) [data-slot="dropdown-menu-item"]:hover:not([data-disabled]):not([data-variant="destructive"]),
+html:has(.admin-root) [data-slot="dropdown-menu-item"]:focus-visible:not([data-disabled]):not([data-variant="destructive"]) {
+ background-color: var(--admin-dropdown-item-hover-bg) !important;
+ color: var(--fg-base) !important;
+}
+
+html:has(.admin-root) [data-slot="dropdown-menu-item"][data-variant="destructive"][data-highlighted]:not([data-disabled]),
+html:has(.admin-root) [data-slot="dropdown-menu-item"][data-variant="destructive"]:hover:not([data-disabled]),
+html:has(.admin-root) [data-slot="dropdown-menu-item"][data-variant="destructive"]:focus-visible:not([data-disabled]) {
+ background-color: color-mix(in srgb, var(--palette-danger-border) 12%, transparent) !important;
+ color: var(--palette-danger-border) !important;
+}
+
+html:has(.admin-root) [data-slot="dropdown-menu-separator"] {
+  margin-block: 2px;
+}
+
+/* List filter dropdown (orders, customers, …): gray shell, white admin-card-inner inset */
+html:has(.admin-root) [data-slot="dropdown-menu-content"].admin-list-filter-menu,
+.admin-list-filter-menu.admin-root[data-slot="dropdown-menu-content"] {
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: var(--admin-card-chrome-shell) !important;
+  color: var(--fg-base) !important;
+ border: none !important;
+ border-radius: 12px !important;
+ box-shadow: var(--palette-flyout-shadow) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+html:has(.admin-root) .admin-list-filter-menu .admin-list-filter-panel.admin-card,
+.admin-list-filter-menu.admin-root .admin-list-filter-panel.admin-card {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  background-color: var(--admin-card-chrome-shell) !important;
+}
+
+/* Row actions only. Width stays with the caller. */
+html:has(.admin-root) [data-slot="dropdown-menu-content"].admin-row-actions-menu {
+  border-radius: 12px;
+  padding: 5px;
+}
+
+html:has(.admin-root) .admin-row-actions-menu [data-slot="dropdown-menu-item"] {
+  font-size: 13px;
+  line-height: 20px;
+  min-height: 34px;
+  padding: 7px 10px;
+  gap: 10px;
+  border-radius: 7px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html:has(.admin-root) .admin-row-actions-menu [data-slot="dropdown-menu-item"] svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Filter panel choices. The panel is shared by every list, so it does not
+ * belong to the orders page. The menu is portaled, which is why the primary
+ * button is also restated under html:has(.admin-root). */
+.admin-root .admin-list-filter-panel .admin-card-inner {
+ width: calc(100% - 4px) !important;
+ margin: 2px 2px 3px !important;
+}
+
+/* The inset keeps its rounded bottom even with the footer under it, so the
+ white box reads as its own card instead of running into the gray strip. */
+.admin-root .admin-list-filter-panel > .admin-card-inner:has(+ .admin-list-filter-panel__footer) {
+ margin-bottom: 0 !important;
+ border-bottom-left-radius: var(--card-inner-radius, 12px) !important;
+ border-bottom-right-radius: var(--card-inner-radius, 12px) !important;
+ box-shadow: none !important;
+}
+
+.admin-root .admin-list-filter-panel [data-slot="dropdown-menu-item"][data-highlighted]:not(.is-selected),
+.admin-root .admin-list-filter-panel [data-slot="dropdown-menu-checkbox-item"][data-highlighted]:not(.is-selected),
+.admin-root .admin-list-filter-panel [data-slot="dropdown-menu-item"]:focus:not(.is-selected),
+.admin-root .admin-list-filter-panel [data-slot="dropdown-menu-checkbox-item"]:focus:not(.is-selected) {
+ background-color: var(--bg-component-hover) !important;
+ color: var(--fg-base) !important;
+}
+
+.admin-root .admin-list-filter-panel [data-highlighted] *,
+.admin-root .admin-list-filter-panel [data-slot="dropdown-menu-item"]:focus * {
+ color: var(--fg-base) !important;
+}
+
+/* Category picker sits on the white inset, so a step lighter than the field gray. */
+.admin-root .admin-list-filter-panel .admin-filter-picker {
+ background-color: var(--palette-neutral-50) !important;
+ border-color: color-mix(in srgb, var(--palette-neutral-900) 6%, transparent) !important;
+}
+
+.admin-root .admin-list-filter-panel .admin-btn-primary--sm,
+html:has(.admin-root) .admin-list-filter-panel .admin-btn-primary--sm {
+ height: 28px !important;
+ min-height: 28px !important;
+ max-height: 28px !important;
+ transition: transform 0.22s ease !important;
+}
+
+.admin-root .admin-list-filter-panel .is-selected,
+.admin-root .admin-list-filter-panel .is-selected:focus {
+ background-color: var(--admin-filter-choice-selected) !important;
+ font-weight: 400 !important;
+ color: var(--fg-base) !important;
+}
+
+.admin-root .admin-list-filter-panel .is-selected[data-highlighted] {
+ background-color: var(--admin-filter-choice-selected-highlight) !important;
+ font-weight: 400 !important;
+ color: var(--fg-base) !important;
+}
+
+html:has(.admin-root) .admin-row-actions-menu [data-slot="dropdown-menu-item"][data-variant="destructive"][data-highlighted]:not([data-disabled]),
+html:has(.admin-root) .admin-row-actions-menu [data-slot="dropdown-menu-item"][data-variant="destructive"]:hover:not([data-disabled]),
+.admin-row-actions-menu.admin-root [data-slot="dropdown-menu-item"][data-variant="destructive"][data-highlighted]:not([data-disabled]),
+.admin-row-actions-menu.admin-root [data-slot="dropdown-menu-item"][data-variant="destructive"]:hover:not([data-disabled]) {
+ background-color: color-mix(in srgb, var(--palette-danger-border) 12%, transparent) !important;
+ color: var(--palette-danger-border) !important;
+}

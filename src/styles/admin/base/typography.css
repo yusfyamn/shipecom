@@ -1,0 +1,46 @@
+/**
+ * Admin root default typography — composite Body Regular.
+ * Legacy text-xs / text-sm bridge removed; panel TSX + ui components directly token uses.
+ */
+
+/* The new theme reveals from the switch. The snapshot of the old theme is
+ what clips, so the live page is never animated. The circle starts inside the
+ keyframes, not on the element: a clip set outside the animation is dropped
+ for the first frame, which is the flash of the whole new theme. */
+::view-transition-old(root),
+::view-transition-new(root) {
+ animation: none;
+ mix-blend-mode: normal;
+}
+
+::view-transition-group(root) {
+ animation: none;
+}
+
+::view-transition-new(root) {
+ animation: admin-theme-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes admin-theme-reveal {
+ from {
+ clip-path: circle(0 at var(--admin-theme-x, 50%) var(--admin-theme-y, 0));
+ }
+ to {
+ clip-path: circle(var(--admin-theme-reach, 150%) at var(--admin-theme-x, 50%) var(--admin-theme-y, 0));
+ }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ html:has(.admin-root)::view-transition-new(root) {
+ animation: none;
+ }
+}
+
+@layer components {
+ .admin-root {
+ font-size: var(--text-body-regular);
+ line-height: var(--text-body-regular--line-height);
+ font-weight: var(--text-body-regular--font-weight);
+ letter-spacing: var(--text-body-regular--letter-spacing);
+ }
+}

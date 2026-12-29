@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["eslint.config.mjs", "src/app/**/*.{ts,tsx}"],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.sh"],
+  "ignore": ["eslint/rules/**", "src/components/ui/**", "src/lib/admin/icons/lucide-gate.ts"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": ["tw-animate-css", "@tailwindcss/postcss", "tailwindcss", "eslint-config-next", "postcss"],
+  "next": {
+    "entry": [
+      "next.config.{js,ts,cjs,mjs}",
+      "src/app/**/{page,layout,loading,error,not-found,global-error,route,default}.{js,jsx,ts,tsx}",
+      "src/app/**/opengraph-image.{js,jsx,ts,tsx}",
+      "src/middleware.{js,ts}"
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+/**
+ * Root chrome. Kills the focus ring Tailwind paints on everything, and sets
+ * the flat page background.
+ */
+.admin-root *,
+.admin-root *::before,
+.admin-root *::after {
+  outline-color: transparent;
+}
+
+.admin-root *:focus-visible {
+  outline: none;
+}
+
+/* ── Page background + global body letter-spacing override ── */
+.admin-root {
+  background-color: var(--bg-subtle);
+  color: var(--fg-base);
+  letter-spacing: normal;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.admin-root,
+.admin-root * {
+  letter-spacing: normal;
+}
+
+/* Panel uses a single family: Inter (next/font → --font-inter) */
+.admin-root {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ── Inset: outer canvas shell-bg; right content box neutral-0 ── */
+.admin-root[data-layout="inset"] [data-slot="sidebar-wrapper"] {
+ background-color: var(--palette-shell-bg, var(--admin-shell-bg));
+}
+
+.admin-root[data-layout="inset"] [data-slot="sidebar-inset"],
+.admin-root[data-layout="inset"] main {
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.admin-root[data-layout="inset"] .admin-inset-panel {
+  background-color: var(--bg-base);
+}
+
+/* Main column — navbar + scroll in one white panel (md+) */
+@media (min-width: 768px) {
+ .admin-root[data-layout="inset"] {
+ /* Gap between the viewport edge and the content box, on every side but the rail. */
+ --admin-chrome-row-offset: 0.5rem;
+ /* Collapsed rail: the icon's left inset, mirrored on the right. */
+ --admin-sidebar-collapsed-width: 3.5rem;
+ background-color: var(--palette-shell-bg, var(--admin-shell-bg));
+ }
+
+ /* The shell fills the viewport, so the sidebar sits on the left edge
+ instead of floating in a centered block with gaps on both sides. */
+ .admin-root[data-layout="inset"] [data-slot="sidebar-wrapper"] {
+ width: 100%;
+ max-width: none;
+ margin-inline: 0;
+ }
+
+ /* The rail stays pinned to the left edge and eases down to its icon
+ width instead of sliding off screen, so the icons remain reachable. */
+ .admin-root[data-layout="inset"] [data-slot="sidebar-container"] {
+ left: 0;
+ width: var(--sidebar-width);
+ transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+ }
+
+ .admin-root[data-layout="inset"] [data-slot="sidebar"][data-collapsible="icon"] [data-slot="sidebar-container"],
+ .admin-root[data-layout="inset"] [data-slot="sidebar"][data-collapsible="icon"] [data-slot="sidebar-gap"] {
+ width: var(--admin-sidebar-collapsed-width) !important;
+ }
+
+ .admin-root[data-layout="inset"] [data-slot="sidebar-gap"] {
+ /* The component sets a linear transition; the content box should ease
+ toward the rail the same way the rail itself closes. */
+ transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+ }
+
+ /* The menu stays at its open width and the shrinking rail clips it from the
+ right. Icons never move; the labels slide out of view and the content box
+ glides left onto the rail. */
+ .admin-root[data-layout="inset"] [data-sidebar="sidebar"] {
+ width: var(--sidebar-width);
+ }
+
+ .admin-root[data-layout="inset"] [data-slot="sidebar-inset"] {
+ /* The inset transitions every property, so while the rail closes its width
+ eases twice — once here, once with the gap — and the two curves fight.
+ Width follows the gap alone, the same curve in both directions. */
+ transition-property: margin, height, box-shadow, border-radius, background-color, color;
+ margin-block: var(--admin-chrome-row-offset);
+ margin-inline: 0 var(--admin-chrome-row-offset);
+ height: auto;
+ max-height: none;
+ min-height: calc(100svh - (var(--admin-chrome-row-offset) * 2)) !important;
+ padding: 0;
+ box-sizing: border-box;
+ border: none !important;
+ border-radius: 0;
+ box-shadow: none;
+ overflow: visible;
+ background-color: transparent;
+ }
+
+ .admin-root[data-layout="inset"] .admin-inset-panel {
+ /* The box is already a stop under the sidebar, so the edge only has to
+ mark that step. The old mix was nearly opaque and read as a second frame
+ on top of the cards' own borders. */
+ --admin-inset-cap-border: color-mix(in srgb, var(--border-base) 55%, transparent);
+ margin: 0;
+ flex: 1 1 auto;
+ align-self: stretch;
+ width: 100%;
+ max-width: none;
+ height: auto;
+ min-height: calc(100svh - (var(--admin-chrome-row-offset) * 2));
+ max-height: none;
+ box-sizing: border-box;
+ overflow: visible;
+ border: 1px solid var(--admin-inset-cap-border);
+ border-radius: 12px;
+ box-shadow: none;
+ background-color: var(--palette-inset-bg, var(--palette-neutral-0));
+ }
+
+ .admin-root[data-layout="inset"] .admin-inset-page-flow {
+ min-height: calc(100svh - (var(--admin-chrome-row-offset) * 2));
+ }
+
+ .admin-root[data-layout="inset"] .admin-inset-page-cap-top.admin-inset-header-box.admin-shell-header.admin-site-header {
+ margin: 0;
+ min-height: var(--header-height);
+ align-items: stretch;
+ background-color: var(--palette-inset-bg, var(--palette-neutral-0));
+ border: none;
+ border-bottom: 1px solid var(--admin-inset-cap-border);
+ border-radius: 12px 12px 0 0;
+ box-shadow: var(--admin-inset-header-rim, none);
+ position: static;
+ z-index: auto;
+ }
+
+ .admin-root[data-layout="inset"] .admin-inset-panel .admin-page {
+ flex: 0 0 auto;
+ padding-bottom: 1.25rem;
+ }
+
+}
+
+/* The panel edge. Nearly opaque in the light theme, which reads as a hard
+ line on a dark surface, so it drops back here. It sits outside the media
+ query above: a bare html selector is not valid inside one. */
+html[data-admin-theme="dark"] .admin-root[data-layout="inset"] .admin-inset-panel {
+ --admin-inset-cap-border: color-mix(in srgb, var(--palette-neutral-200) 40%, transparent);
+ /* The header paints over the panel's top corners, so the rim has to live on
+ the header too or the light stops where the navbar ends. */
+ --admin-inset-header-rim:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ -1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset;
+ --admin-inset-header-rim:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ -1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset;
+ /* The same rim the buttons wear: a thin line of light along every edge, so
+ the panel reads as raised off the canvas instead of outlined. */
+ box-shadow:
+ 0px 1px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ 0px -1px 0px 0px rgba(255, 255, 255, 0.03) inset,
+ 1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset,
+ -1px 0px 0px 0px rgba(255, 255, 255, 0.05) inset;
+}

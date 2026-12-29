@@ -1,0 +1,135 @@
+/**
+ * Checkbox, the dashed header rule and the select-column animation.
+ *
+ * The header, cell and row look lives on the table component now. What stays
+ * cannot: the dashed line is a ::after, and the select column opens and
+ * closes through a timed width transition.
+ */
+.admin-root [data-slot="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--border-strong) !important;
+  background-color: var(--bg-field) !important;
+}
+
+.admin-root [data-slot="checkbox"][data-state="checked"] {
+  background-color: var(--button-inverted) !important;
+  border-color: var(--button-inverted) !important;
+  color: var(--contrast-fg-primary) !important;
+}
+
+/* The dashed rule under the header. The component cannot draw a pseudo, and
+ * the line is positioned against the header, so the header stays relative. */
+.admin-root [data-slot="table-header"] {
+ position: relative;
+}
+
+.admin-root [data-slot="table-header"]::after,
+.admin-root thead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    var(--table-header-divider) 0,
+    var(--table-header-divider) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+}
+
+.admin-root td.p-0,
+.admin-root td[class*="p-0"] {
+  padding: 0 !important;
+}
+
+/* Checkbox column. Closed width is 0px, not 0fr: a fixed-width child leaks
+   through 0fr and pushes the label to the right even before Select is on. */
+.admin-root .admin-list-select-slot {
+ display: grid;
+ grid-template-columns: 0px;
+ overflow: hidden;
+ pointer-events: none;
+ transition: grid-template-columns 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-root .admin-list-select-slot--open {
+ grid-template-columns: 2rem;
+ pointer-events: auto;
+}
+
+.admin-root .admin-list-select-slot__inner {
+ display: flex;
+ align-items: center;
+ justify-content: flex-start;
+ width: 2rem;
+ min-width: 2rem;
+ opacity: 0;
+ transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-root .admin-list-select-slot--open .admin-list-select-slot__inner {
+ opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .admin-root .admin-list-select-slot,
+ .admin-root .admin-list-select-slot__inner {
+  transition: none;
+  transform: none;
+ }
+}
+
+/* List table — balanced inset when select column is open (shared orders/customers) */
+.admin-root .admin-list-table-select-shell {
+ width: 100%;
+ margin-inline: auto;
+ box-sizing: border-box;
+ transition: padding-inline 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.admin-root .admin-list-table-select-shell--active {
+  padding-inline: 0;
+}
+
+/* Actions (⋮) column — collapse when bulk select is on.
+ * Width is not animated. Shrinking it slides the row line and the button's
+ * light edge as two separate strokes. The column closes in place. */
+.admin-root .admin-list-actions-col {
+ max-width: 5rem;
+ transition: opacity 0.28s ease;
+}
+
+.admin-root .admin-list-table-select-shell--active .admin-list-actions-col {
+ max-width: 0 !important;
+ min-width: 0 !important;
+ width: 0 !important;
+ padding-left: 0 !important;
+ padding-right: 0 !important;
+ opacity: 0;
+ pointer-events: none;
+ border-width: 0;
+ border-bottom-color: transparent !important;
+}
+
+.admin-root .admin-list-table-select-shell col.admin-list-actions-col {
+ transition: none;
+}
+
+.admin-root .admin-list-table-select-shell--active col.admin-list-actions-col {
+ width: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .admin-root .admin-list-table-select-shell,
+ .admin-root .admin-list-actions-col,
+ .admin-root .admin-list-table-select-shell col.admin-list-actions-col {
+ transition: none;
+ }
+}

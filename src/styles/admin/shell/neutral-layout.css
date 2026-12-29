@@ -1,0 +1,63 @@
+/** Inset scroll shell, header, sidebar surface hook. */
+/* ── Admin shell: single scroll admin-main-scroll ── */
+.admin-root[data-layout="inset"] [data-slot="sidebar-wrapper"] {
+ height: auto;
+ min-height: 100svh;
+ overflow: visible;
+}
+
+.admin-root[data-layout="inset"] [data-slot="sidebar-inset"] {
+ display: flex;
+ flex-direction: column;
+ height: auto;
+ max-height: none;
+ min-height: 0;
+ overflow: visible;
+}
+
+.admin-root .admin-main-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* Navbar — same surface as sidebar top strip (flat); inset override below */
+.admin-root .admin-shell-header.admin-site-header {
+  position: relative;
+  z-index: 50;
+  flex-shrink: 0;
+  background-color: var(--admin-sidebar-bg, var(--bg-subtle));
+  border-bottom: none;
+}
+
+@media (min-width: 768px) {
+ .admin-root[data-layout="inset"] .admin-inset-page-cap-top .admin-site-header__inner {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
+  }
+}
+
+.admin-root[data-layout="inset"] main {
+ border-radius: 0;
+ box-shadow: none;
+ overflow: visible;
+}
+
+.admin-root[data-layout="inset"] .admin-shell-header.admin-site-header:not(.admin-inset-header-box) {
+  background-color: var(--admin-shell-bg, var(--bg-subtle)) !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ── Sidebar container ── */
+.admin-root [data-sidebar="sidebar"] {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-base);
+}

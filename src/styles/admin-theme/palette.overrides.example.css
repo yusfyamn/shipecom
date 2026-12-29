@@ -1,0 +1,11 @@
+/**
+ * Example: copy to `palette.overrides.css` as index.css last row of ekleyin:
+ *   @import "./palette.overrides.css";
+ *
+ * Sadece tokens you want to change --palette-* rows only.
+ */
+.admin-root {
+  /* --palette-brand-500: #2563eb; */
+  /* --palette-shell-bg: #f0f0f0; */
+  /* --palette-button-primary: hsl(220 15% 18%); */
+}

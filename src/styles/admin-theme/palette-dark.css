@@ -1,0 +1,56 @@
+/**
+ * Admin panel — dark palette.
+ *
+ * Overrides only the raw --palette-* values. Every surface, text, border and
+ * hover token derives from them (neutral-base.css, surfaces.css, compat.css),
+ * so flipping this scale is the whole theme. The numbered stops run dark to
+ * light here, the reverse of the light palette, because those files map low
+ * stops to backgrounds and high stops to text.
+ *
+ * Gray with the blue channel three units above the others, the same lift as
+ * the light theme's zinc. More than that and the dark surfaces read as navy.
+ * A flat #000 still reads as a hole, so the darkest stop stays lifted off it.
+ */
+
+/* On both <html> and .admin-root. The light palette declares these on
+ .admin-root itself, and a value set on the element beats one inherited from
+ <html>, so the dark values have to land on .admin-root to win. <html> keeps
+ them too: menus portal onto <body>, outside .admin-root. */
+html[data-admin-theme="dark"],
+html[data-admin-theme="dark"] .admin-root {
+ color-scheme: dark;
+
+ /* —— Neutral gray, reversed. The dark stops sit one step above the
+ base scale, so the canvas is not near-black. —— */
+ --palette-neutral-0: #161619;
+ --palette-neutral-50: #1c1c1f;
+ --palette-neutral-100: #232326;
+ --palette-neutral-200: #343437;
+ --palette-neutral-300: #464649;
+ --palette-neutral-400: #71717a;
+ --palette-neutral-500: #8b8d97;
+ --palette-neutral-600: #a1a1aa;
+ --palette-neutral-700: #c4c4cc;
+ --palette-neutral-800: #e4e4e7;
+ --palette-neutral-900: #f4f4f5;
+ --palette-neutral-950: #fafafa;
+
+ /* —— Shell. The sidebar sits one stop above the content box, the same step
+ the light theme takes, so the rail reads apart from the page. The box
+ stays on the darkest stop. —— */
+ --palette-shell-bg: #1d1d20;
+ --palette-inset-bg: #161619;
+
+ /* —— Brand accent. One step lighter so it holds on a dark surface. —— */
+ --palette-brand-400: #70b0ff;
+ --palette-brand-500: #4c97ff;
+ --palette-brand-600: #3b86f5;
+ --palette-brand-700: #2f74e0;
+
+ /* —— Primary button, inverted: light fill, dark label. A step under
+ the brightest stop, so it stays the loudest thing on the page without
+ reading as a white slab. —— */
+ --palette-button-primary: #a1a1aa;
+ --palette-button-primary-hover: #c4c4cc;
+ --palette-button-primary-active: #8b8d97;
+}

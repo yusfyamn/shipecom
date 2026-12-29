@@ -1,0 +1,70 @@
+---
+import Base from "@/layouts/Base.astro"
+import ProductCard from "@/components/ProductCard.astro"
+import { getSettings, listCategories, listProducts } from "@/lib/api"
+import { resolveStore } from "@/lib/settings"
+import { siteContainer } from "@/lib/layout"
+
+const store = resolveStore(await getSettings())
+const catalog = await listProducts({ limit: 8 }).catch(() => null)
+if (!catalog) return new Response("Store temporarily unavailable.", { status: 503 })
+const products = catalog.items
+
+const categories = ((await listCategories())?.categories ?? [])
+ .filter((category) => category.parent_category_id === null)
+ .sort((a, b) => a.rank - b.rank)
+
+const covers = await Promise.all(
+ categories.map((category) => listProducts({ category: category.handle, limit: 1 }).catch(() => null)),
+)
+const tiles = categories.map((category, index) => ({
+ title: category.name,
+ href: `/shop/${category.handle}`,
+ image: covers[index]?.items[0]?.thumbnail ?? null,
+}))
+---
+
+<Base>
+ <section class={`${siteContainer} py-16 sm:py-24`}>
+ <p class="text-xs font-semibold uppercase tracking-[0.2em] text-mute">New season</p>
+ <h1 class="mt-3 max-w-xl text-4xl font-medium leading-tight sm:text-5xl">
+ Few pieces.<br />Good cloth.
+ </h1>
+ <p class="mt-5 max-w-md text-base leading-relaxed text-mute">
+ Tees, shirts, trousers, coats and knitwear. A short run of colors and sizes, made to be worn across seasons.
+ </p>
+ <a href="/shop" class="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white">
+ Shop all
+ </a>
+ </section>
+
+ {tiles.length > 0 && (
+ <section class={`${siteContainer} grid grid-cols-2 gap-3 pb-16 lg:grid-cols-4`}>
+ {tiles.map((tile) => (
+ <a href={tile.href} class="group relative block aspect-[3/4] overflow-hidden rounded-lg bg-[#fafafa]">
+ {tile.image && (
+ <img src={tile.image} alt="" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+ )}
+ <span class="absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+ <span class="absolute inset-x-3 bottom-3 flex items-center gap-1">
+ <span class="flex h-11 grow items-center justify-center rounded-full bg-white text-sm text-[#0a0a0a]">{tile.title}</span>
+ <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#0a0a0a]" aria-hidden="true">↗</span>
+ </span>
+ </a>
+ ))}
+ </section>
+ )}
+
+ <section class={`${siteContainer} pb-8`}>
+ <div class="mb-8 flex items-baseline justify-between">
+ <h2 class="font-display text-2xl font-medium tracking-tight">{store.featuredCollectionTitle}</h2>
+ <a href={`/collection/${store.featuredCollection}`} class="text-sm text-mute hover:text-ink">View all</a>
+ </div>
+ <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4">
+ {products.map((product) => <ProductCard product={product} />)}
+ </div>
+ {products.length === 0 && (
+ <p class="py-20 text-center text-sm text-mute">No products yet.</p>
+ )}
+ </section>
+</Base>
