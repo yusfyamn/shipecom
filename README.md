@@ -12,13 +12,15 @@
 
 If setup fails, [find the first error code](docs/TROUBLESHOOTING.md).
 
-This preview uses a source checkout. If you need access, ask the person who shared the preview for the repository or source archive. Extract the archive if needed. Open the folder containing `AGENTS.md`, `package.json` and `theme/`. The creator is not published on npm.
+With Git, run the commands below. If you [download the source ZIP](https://github.com/yusfyamn/shipecom/archive/refs/heads/main.zip), open the extracted folder and run only the last command.
 
 Start with Node.js 22.23.4+
 and npm 9.6.5+ installed. Start Docker or use the embedded database on
 non-root macOS or Linux (arm64 or x64).
 
 ```sh
+git clone https://github.com/yusfyamn/shipecom.git
+cd shipecom
 npm run dev:agent
 ```
 

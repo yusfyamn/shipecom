@@ -4,7 +4,7 @@ Run VÄRN, the sample shipecom store, on your machine. Change a product in the a
 
 ## Before you start
 
-**Private preview.** Ask the person who shared the preview for repository access or a source archive. If you have an archive, extract it first. The creator is not published on npm.
+Clone the repository or [download the source ZIP](https://github.com/yusfyamn/shipecom/archive/refs/heads/main.zip) and extract it.
 
 Open the folder containing `AGENTS.md`, `package.json` and `theme/` in your terminal or coding editor. Run all commands from this folder. You need **Node.js 22.23.4+** and **npm 9.6.5+**.
 
@@ -19,7 +19,7 @@ npm run dev:agent
 ```
 
 ```text
-Read AGENTS.md and check my environment. Start the editable demo, keep it running and verify it with the session smoke check. Give me the storefront and admin URLs. Do not use an existing database.
+If this workspace does not contain shipecom, clone https://github.com/yusfyamn/shipecom.git into a new directory and open it. Read AGENTS.md and check my environment. Start the editable demo, keep it running and verify it with the session smoke check. Give me the storefront and admin URLs. Do not use an existing database.
 ```
 
 When the store is ready, the terminal prints two addresses. For example, you might see **Storefront** at `http://127.0.0.1:4322` and **Panel** at `http://127.0.0.1:3000/login`. Open the addresses printed by your session and keep the process running. Ports can change if another app is using them.

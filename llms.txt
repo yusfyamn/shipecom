@@ -2,9 +2,9 @@
 
 > shipecom is an MIT-licensed, self-hosted TypeScript ecommerce engine for one merchant. The source includes a Next.js admin and Store API, an Astro storefront with React islands, PostgreSQL migrations and a demo catalog.
 
-Private preview. Ask the preview provider for source access. Open the folder containing AGENTS.md, package.json and theme/. The creator is not published on npm. The editable demo discards database changes on exit.
+Source: https://github.com/yusfyamn/shipecom. Open the folder containing AGENTS.md, package.json and theme/. The creator is not published on npm. The editable demo discards database changes on exit.
 
-Engine 1.0.0 · Storefront 0.1.0 · API contract 3239d5f9752d4ce5 · Docs e7ab5584088a6d13
+Engine 1.0.0 · Storefront 0.1.0 · API contract 3239d5f9752d4ce5 · Docs 0e601e54e6632927
 
 Compare these versions with the local package files and docs/openapi.json. If they differ, use the checkout’s AGENTS.md and local contracts. Read only the guide for the current task.
 

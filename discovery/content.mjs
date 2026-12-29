@@ -46,7 +46,7 @@ export function content(identity = brand) {
     docsIndex: origin + "/docs/index.json",
     openapi: origin + "/openapi.json",
     schemaVersion: 1, name, site: origin, license: "MIT", summary,
-    distribution: { source: true, access: "private-preview", publicNpmRelease: false, localCreator: command },
+    distribution: { source: true, access: "public", repository: "https://github.com/yusfyamn/shipecom", publicNpmRelease: false, localCreator: command },
     runtime: { node: pkg.engines.node, npm: ">=9.6.5", database: "PostgreSQL 16", admin: "Next.js", storefront: "Astro + React" },
     scope: { storesPerInstallation: 1, currenciesPerStore: 1, shipping: "flat fee", payment: "Stripe Checkout",
       hosted: false, marketplace: false, subscriptions: false, modelKeyRequired: false },
@@ -58,7 +58,7 @@ export function content(identity = brand) {
   }
   const index = [
     "# " + name, "", "> " + summary, "",
-    "Private preview. Ask the preview provider for source access. Open the folder containing AGENTS.md, package.json and theme/. The creator is not published on npm. The editable demo discards database changes on exit.", "",
+    "Source: https://github.com/yusfyamn/shipecom. Open the folder containing AGENTS.md, package.json and theme/. The creator is not published on npm. The editable demo discards database changes on exit.", "",
     versions, "",
     "Compare these versions with the local package files and docs/openapi.json. If they differ, use the checkout’s AGENTS.md and local contracts. Read only the guide for the current task.", "",
     "## Guides", "",
